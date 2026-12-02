@@ -300,3 +300,110 @@ hr.sep { border:none; border-top:1px solid var(--bg-quaternary); margin:13px 0; 
 .stat-item { text-align:center; }
 .stat-value { font-size:24px; font-weight:bold; color:var(--accent); }
 .stat-label { font-size:11px; color:var(--text-secondary); text-transform:uppercase; }
+
+
+/* ═══ LAYOUT DEI TEMI ═══ */
+/* I temi modificano anche composizione, spaziature e componenti.
+   Le classi .tipo-* restano intenzionalmente definite sopra e non vengono sovrascritte. */
+
+/* 1. MATERIAL YOU — superfici ampie, elementi morbidi e navigazione ariosa */
+body.theme-you .header {
+    margin:14px 16px 18px; padding:14px 18px; border-radius:22px;
+    box-shadow:0 2px 10px rgba(40,55,35,.07);
+}
+body.theme-you .header h1 { font-size:23px; letter-spacing:-.6px; }
+body.theme-you .header-btn { padding:10px 17px; border-radius:14px; font-weight:600; }
+body.theme-you .table-header { margin:0 16px 8px; padding:12px 17px; border-radius:15px; }
+body.theme-you .scroll-container { padding:0 16px; }
+body.theme-you .catalog-row { padding:14px 17px; margin-bottom:7px; border-radius:16px; }
+body.theme-you .group-header { padding:12px 16px; margin:5px 0; border-radius:15px; }
+body.theme-you .footer { margin:8px 16px 14px; padding:12px 17px; border-radius:18px; }
+body.theme-you .footer button { padding:10px 17px; border-radius:13px; }
+body.theme-you .modal-content { padding:25px; border-radius:24px; }
+body.theme-you .btn-row button, body.theme-you .btn-full { border-radius:13px; padding-top:11px; padding-bottom:11px; }
+body.theme-you .selection-bar { left:16px; right:16px; bottom:14px; padding:13px 17px; border-radius:18px; }
+
+/* 2. MATERIAL 3 — barra superiore compatta, superfici tonali e controlli netti */
+body.theme-m3 .header {
+    margin:0 0 16px; padding:12px 20px; border-radius:0 0 18px 18px;
+    box-shadow:0 2px 5px rgba(25,45,75,.08);
+}
+body.theme-m3 .header h1 { font-size:21px; letter-spacing:0; }
+body.theme-m3 .header-btn { padding:9px 16px; border-radius:10px; font-weight:650; }
+body.theme-m3 .table-header { margin:0 12px 3px; padding:11px 14px; border-radius:12px 12px 5px 5px; }
+body.theme-m3 .scroll-container { padding:0 12px; }
+body.theme-m3 .catalog-row { padding:12px 14px; margin-bottom:3px; border-radius:9px; }
+body.theme-m3 .group-header { padding:10px 14px; margin-bottom:3px; border-radius:9px; }
+body.theme-m3 .footer { margin:7px 12px 12px; padding:10px 15px; border-radius:14px; }
+body.theme-m3 .footer button { border-radius:10px; padding:9px 16px; }
+body.theme-m3 .modal-content { border-radius:20px; padding:24px; }
+body.theme-m3 .fg input, body.theme-m3 .fg select, body.theme-m3 .fg textarea { border-radius:10px; padding:10px 12px; }
+body.theme-m3 .btn-row button, body.theme-m3 .btn-full { border-radius:10px; }
+body.theme-m3 .selection-bar { left:16px; right:16px; bottom:16px; border-radius:16px; padding:12px 16px; }
+
+/* 3. MINIMAL — pagina piatta, densità maggiore, separatori sottili */
+body.theme-minimal .header {
+    margin:0 0 12px; padding:10px 14px; border-bottom:1px solid var(--bg-quaternary);
+    border-radius:0; background:transparent;
+}
+body.theme-minimal .header h1 { font-size:19px; letter-spacing:-.7px; }
+body.theme-minimal .header-btn { padding:7px 11px; border-radius:5px; }
+body.theme-minimal .table-header { margin:0 10px; padding:8px 12px; border-radius:0; text-transform:uppercase; letter-spacing:.45px; font-size:10px; }
+body.theme-minimal .scroll-container { padding:0 10px; }
+body.theme-minimal .catalog-row { padding:9px 12px; margin:0; border-radius:0; border-bottom:1px solid var(--bg-tertiary); }
+body.theme-minimal .catalog-row:hover { transform:none; filter:none; background:var(--bg-tertiary); }
+body.theme-minimal .group-header { padding:8px 12px; margin:5px 0 0; border-radius:0; border-bottom:1px solid var(--bg-quaternary); }
+body.theme-minimal .footer { margin:6px 10px 8px; padding:8px 12px; border-top:1px solid var(--bg-quaternary); border-radius:0; background:transparent; }
+body.theme-minimal .footer button { padding:7px 12px; border-radius:5px; }
+body.theme-minimal .modal-content { padding:20px; border-radius:7px; box-shadow:0 12px 35px rgba(0,0,0,.15); }
+body.theme-minimal .btn-row button, body.theme-minimal .btn-full { border-radius:5px; }
+body.theme-minimal .selection-bar { left:0; right:0; bottom:0; border-radius:0; padding:12px 16px; }
+
+/* 4. SOFT PASTEL — impaginazione a schede, aria e gerarchia più giocosa */
+body.theme-pastel .header {
+    margin:14px 18px 20px; padding:15px 19px; border-radius:20px;
+    box-shadow:0 5px 18px rgba(105,65,90,.07);
+}
+body.theme-pastel .header h1 { font-size:22px; letter-spacing:-.7px; }
+body.theme-pastel .header-btn { padding:10px 15px; border-radius:12px; }
+body.theme-pastel .table-header { margin:0 18px 8px; padding:11px 15px; border-radius:13px; }
+body.theme-pastel .scroll-container { padding:0 18px; }
+body.theme-pastel .catalog-row { padding:13px 15px; margin-bottom:7px; border-radius:13px; box-shadow:0 2px 8px rgba(100,65,90,.045); }
+body.theme-pastel .group-header { padding:11px 15px; margin:5px 0; border-radius:13px; }
+body.theme-pastel .footer { margin:8px 18px 14px; padding:12px 16px; border-radius:16px; }
+body.theme-pastel .footer button { padding:9px 15px; border-radius:12px; }
+body.theme-pastel .modal-content { padding:24px; border-radius:22px; }
+body.theme-pastel .btn-row button, body.theme-pastel .btn-full { border-radius:12px; }
+body.theme-pastel .selection-bar { left:14px; right:14px; bottom:14px; border-radius:17px; padding:12px 16px; }
+
+/* 5. EDITORIAL — testata tipografica, righe lineari e controlli squadrati */
+body.theme-editorial { font-family:Georgia,"Times New Roman",serif; }
+body.theme-editorial .header {
+    margin:0 16px 18px; padding:17px 4px 13px; border-bottom:2px solid var(--text-primary);
+    border-radius:0; background:transparent;
+}
+body.theme-editorial .header h1 { font-family:Georgia,"Times New Roman",serif; font-size:25px; letter-spacing:-1px; }
+body.theme-editorial .header-btn { font-family:Arial,sans-serif; padding:8px 13px; border-radius:3px; text-transform:uppercase; letter-spacing:.35px; font-size:10px; }
+body.theme-editorial .table-header { margin:0 16px 4px; padding:10px 12px; border-radius:0; border-top:1px solid var(--text-primary); border-bottom:1px solid var(--text-primary); background:transparent; text-transform:uppercase; letter-spacing:.7px; font-size:10px; }
+body.theme-editorial .scroll-container { padding:0 16px; }
+body.theme-editorial .catalog-row { padding:12px; margin:0; border-radius:0; border-bottom:1px solid var(--bg-quaternary); font-family:Arial,sans-serif; }
+body.theme-editorial .catalog-row:hover { transform:none; filter:none; background:var(--bg-tertiary); }
+body.theme-editorial .group-header { padding:10px 12px; margin:8px 0 2px; border-radius:0; border-left:3px solid var(--accent); font-family:Arial,sans-serif; }
+body.theme-editorial .footer { margin:8px 16px 12px; padding:11px 12px; border-top:1px solid var(--text-primary); border-radius:0; background:transparent; }
+body.theme-editorial .footer button { padding:8px 13px; border-radius:3px; text-transform:uppercase; font-size:10px; }
+body.theme-editorial .modal-content { padding:24px; border-radius:3px; }
+body.theme-editorial .modal-header { font-family:Georgia,"Times New Roman",serif; font-size:22px; }
+body.theme-editorial .fg input, body.theme-editorial .fg select, body.theme-editorial .fg textarea { border-radius:2px; }
+body.theme-editorial .btn-row button, body.theme-editorial .btn-full { border-radius:3px; }
+body.theme-editorial .selection-bar { left:0; right:0; bottom:0; border-radius:0; padding:12px 16px; }
+
+@media(max-width:640px) {
+    body.theme-you .header, body.theme-pastel .header { margin:9px; padding:10px; }
+    body.theme-m3 .header { margin:0 0 10px; padding:9px; }
+    body.theme-editorial .header { margin:0 10px 12px; padding:12px 0 9px; }
+    body.theme-you .table-header, body.theme-you .scroll-container,
+    body.theme-pastel .table-header, body.theme-pastel .scroll-container { margin-left:0; margin-right:0; padding-left:9px; padding-right:9px; }
+    body.theme-you .catalog-row, body.theme-pastel .catalog-row { padding:11px 9px; }
+    body.theme-editorial .table-header, body.theme-editorial .scroll-container { margin-left:0; margin-right:0; padding-left:9px; padding-right:9px; }
+    body.theme-editorial .catalog-row { padding:10px 8px; }
+}
