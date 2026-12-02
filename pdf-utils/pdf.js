@@ -46,7 +46,7 @@ function buildGridPDF(items, title, colorize) {
     doc.text(title, pw/2, 14, {align:'center'});
     doc.setFontSize(8);
     doc.setTextColor(120,120,120);
-    doc.text(`${userProfile.username||'Utente'}  ·  ${items.length} elementi  ·  ${new Date().toLocaleDateString('it-IT')}`, pw/2, 20, {align:'center'});
+    doc.text(`Cataloghoo  ·  ${items.length} elementi  ·  ${new Date().toLocaleDateString('it-IT')}`, pw/2, 20, {align:'center'});
 
     // ── Calcola colonne basate sui dati reali
     const cols = buildPdfColumns(items);

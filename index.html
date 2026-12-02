@@ -6,7 +6,6 @@
 <title>Cataloghoo</title>
 <link rel="icon" href="icon.png">
 <meta name="theme-color" content="#141418">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
 /* ═══ RESET + VARIABLES ═══ */
@@ -330,7 +329,7 @@ hr.sep { border:none; border-top:1px solid var(--bg-quaternary); margin:13px 0; 
     </div>
     <div class="scroll-container" id="catalogContainer"></div>
     <div class="footer">
-        <div class="user-badge">Creato da 👤 Qc17 · Tu sei 👤 <strong id="footerUsername">—</strong></div>
+        <div class="user-badge">Cataloghoo · Il tuo catalogo personale</div>
         <button onclick="openFilterModal()">🔍 Filtra</button>
     </div>
 </div>
@@ -343,9 +342,9 @@ hr.sep { border:none; border-top:1px solid var(--bg-quaternary); margin:13px 0; 
          ondragleave="this.classList.remove('drag-over')"
          ondrop="ocHandleDrop(event)">
         <div class="upload-icon">📂</div>
-        <div class="upload-text">Apri un file .cic</div>
-        <div class="upload-hint">Clicca qui o trascina un file .cic per visualizzarlo</div>
-        <input type="file" id="ocFileInput" accept=".cic" style="display:none" onchange="ocHandleFile(event)">
+        <div class="upload-text">Apri un file .json</div>
+        <div class="upload-hint">Clicca qui o trascina un file .json per visualizzarlo</div>
+        <input type="file" id="ocFileInput" accept=".json" style="display:none" onchange="ocHandleFile(event)">
     </div>
     <div id="ocStats" class="stats" style="display:none">
         <div class="stat-item"><div class="stat-value" id="ocStatTotal">0</div><div class="stat-label">Elementi totali</div></div>
@@ -367,40 +366,6 @@ hr.sep { border:none; border-top:1px solid var(--bg-quaternary); margin:13px 0; 
 </div>
 
 <!-- ═══ MODALI ═══ -->
-
-<!-- SETUP UTENTE -->
-<div id="setupModal" class="modal">
-<div class="modal-content">
-    <div class="modal-header">👋 Benvenuto in Cataloghoo</div>
-    <p style="font-size:13px;margin-bottom:14px;color:var(--text-secondary);">
-        Prima di tutto crea il tuo account. Questi dati vengono salvati solo nel browser.
-    </p>
-    <div class="warning-box">
-        <strong>⚠ Attenzione:</strong> tutti i dati sono salvati nel localStorage di questo browser.
-        <strong>Non cancellare i dati dell'app</strong> altrimenti perdi tutto il catalogo.
-        Esporta periodicamente un file .cic come backup.
-    </div>
-    <div class="fg" style="margin-top:14px;">
-        <label>Username</label>
-        <input type="text" id="setupUsername" placeholder="Es. Mario">
-    </div>
-    <div class="fg">
-        <label>Password (per i file .cic)</label>
-        <div class="pwd-wrap">
-            <input type="password" id="setupPassword" placeholder="Scegli una password">
-            <span class="pwd-eye" onclick="togglePassword('setupPassword')">👁️</span>
-        </div>
-        <div class="hint">Viene usata di default quando esporti .cic</div>
-    </div>
-    <div class="fg">
-        <label>Conferma password</label>
-        <input type="password" id="setupPasswordConfirm">
-    </div>
-    <div class="btn-row">
-        <button class="btn-primary" onclick="confirmSetup()" style="width:100%">Inizia</button>
-    </div>
-</div>
-</div>
 
 <!-- AGGIUNGI / MODIFICA -->
 <div id="editModal" class="modal">
@@ -480,14 +445,13 @@ hr.sep { border:none; border-top:1px solid var(--bg-quaternary); margin:13px 0; 
     <button class="btn-full sec" onclick="downloadTXT()">📃 Scarica TXT</button>
     <button class="btn-full sec" onclick="copyCatalog()">📋 Copia catalogo</button>
     <hr class="sep">
-    <button class="btn-full" onclick="exportCIC()">💾 Esporta .cic</button>
+    <button class="btn-full" onclick="exportJSON()">💾 Esporta .json</button>
     <label class="btn-full sec" style="cursor:pointer">
-        📥 Importa .cic
-        <input type="file" id="importFile" accept=".cic" style="display:none" onchange="importCIC(event)">
+        📥 Importa .json
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
     </label>
-    <div class="info-text">File .cic criptati AES-256, protetti da password</div>
+    <div class="info-text">Backup in formato JSON, leggibile e modificabile.</div>
     <hr class="sep">
-    <button class="btn-full sec" onclick="openProfileModal()">👤 Profilo utente</button>
     <div class="btn-row">
         <button class="btn-secondary" onclick="closeModal('settingsModal')">Annulla</button>
         <button class="btn-primary" onclick="applySettings()">Applica e chiudi</button>
@@ -511,72 +475,6 @@ hr.sep { border:none; border-top:1px solid var(--bg-quaternary); margin:13px 0; 
     <div class="btn-row">
         <button class="btn-secondary" onclick="closeModal('filterModal');resetFilter()">Mostra tutti</button>
         <button class="btn-primary" onclick="applyFilter()">Applica</button>
-    </div>
-</div>
-</div>
-
-<!-- PASSWORD generica -->
-<div id="passwordModal" class="modal">
-<div class="modal-content">
-    <div class="modal-header" id="passwordTitle">Password</div>
-    <div class="fg">
-        <label id="passwordLabel">Password</label>
-        <div class="pwd-wrap">
-            <input type="password" id="passwordInput">
-            <span class="pwd-eye" onclick="togglePassword('passwordInput')">👁️</span>
-        </div>
-    </div>
-    <div class="fg" id="confirmPasswordGroup" style="display:none">
-        <label>Conferma password</label>
-        <div class="pwd-wrap">
-            <input type="password" id="confirmPasswordInput">
-            <span class="pwd-eye" onclick="togglePassword('confirmPasswordInput')">👁️</span>
-        </div>
-    </div>
-    <div class="btn-row">
-        <button class="btn-secondary" onclick="closeModal('passwordModal');cancelPasswordAction()">Annulla</button>
-        <button class="btn-primary" onclick="confirmPassword()">Conferma</button>
-    </div>
-</div>
-</div>
-
-<!-- PROFILO -->
-<div id="profileModal" class="modal">
-<div class="modal-content">
-    <div class="modal-header">👤 Profilo utente</div>
-    <div class="fg">
-        <label>Username</label>
-        <input type="text" id="profileUsername">
-    </div>
-    <div class="fg">
-        <label>Cambia password .cic</label>
-        <div class="pwd-wrap">
-            <input type="password" id="profilePassword" placeholder="Nuova password (opzionale)">
-            <span class="pwd-eye" onclick="togglePassword('profilePassword')">👁️</span>
-        </div>
-    </div>
-    <div class="warning-box">
-        <strong>⚠</strong> Cambiare la password non aggiorna i .cic già esportati.
-    </div>
-    <div class="btn-row">
-        <button class="btn-secondary" onclick="closeModal('profileModal')">Annulla</button>
-        <button class="btn-primary" onclick="saveProfile()">Salva</button>
-    </div>
-</div>
-</div>
-
-<!-- OPEN: PASSWORD MODAL -->
-<div id="ocPasswordModal" class="modal">
-<div class="modal-content">
-    <div class="modal-header">🔐 File protetto</div>
-    <p style="margin-bottom:15px;color:var(--text-secondary)">Questo file .cic è protetto da password.</p>
-    <div class="pwd-wrap">
-        <input type="password" id="ocPasswordInput" placeholder="Inserisci password">
-        <span class="pwd-eye" onclick="togglePassword('ocPasswordInput')">👁️</span>
-    </div>
-    <div class="btn-row">
-        <button class="btn-secondary" onclick="closeModal('ocPasswordModal');ocPendingData=null">Annulla</button>
-        <button class="btn-primary" onclick="ocDecrypt()">Sblocca</button>
     </div>
 </div>
 </div>
@@ -722,17 +620,14 @@ const TIPO_FIELDS = {
     ]
 };
 
-const MAGIC_STRING = '5EBAF12E';
 
 // ─── STATE ────────────────────────────────────────────────────
 let catalog   = [];
 let settings  = { orderField:'titolo', orderType:'alfabetico', colorize:true, theme:'dark', groupBy:true };
-let userProfile = { username:'', password:'' };
+let userProfile = { username:'Cataloghoo' };
 let currentItem  = null;
 let editingItem  = null;
 let filterActive = false;
-let pendingPasswordAction = null;
-let pendingPasswordData   = null;
 let groupOpenState = {};
 let selectionMode = false;
 let selectedItems = new Set();
@@ -741,7 +636,6 @@ let longPressTimer = null;
 // Open Cataloghoo state
 let ocCatalog = [];
 let ocCatalogOwner = '';
-let ocPendingData = null;
 
 // ─── PAGE SWITCH ──────────────────────────────────────────────
 function switchPage(page) {
@@ -836,52 +730,14 @@ function loadData(){
         if(s) settings = {...settings, ...JSON.parse(s)};
         const c = localStorage.getItem('catalogatore_data');
         if(c) catalog = JSON.parse(c);
-        const u = localStorage.getItem('catalogatore_user');
-        if(u) userProfile = JSON.parse(u);
     } catch(e){ console.error(e); }
     setTheme(settings.theme||'dark');
     updateSettingsUI();
-    updateFooterUser();
     refreshTable();
-    if(!userProfile.username) setTimeout(()=> openModal('setupModal'), 400);
 }
 function saveData(){ localStorage.setItem('catalogatore_data', JSON.stringify(catalog)); saveSettings(); }
 function saveSettings(){ localStorage.setItem('catalogatore_settings', JSON.stringify(settings)); }
-function saveUser(){ localStorage.setItem('catalogatore_user', JSON.stringify(userProfile)); updateFooterUser(); }
-function updateFooterUser(){ document.getElementById('footerUsername').textContent = userProfile.username || '—'; }
-
-// ─── SETUP ────────────────────────────────────────────────────
-function confirmSetup(){
-    const user = document.getElementById('setupUsername').value.trim();
-    const pwd  = document.getElementById('setupPassword').value;
-    const pwd2 = document.getElementById('setupPasswordConfirm').value;
-    if(!user){ alert('Inserisci un username.'); return; }
-    if(!pwd) { alert('Inserisci una password.'); return; }
-    if(pwd!==pwd2){ alert('Le password non coincidono.'); return; }
-    userProfile = { username: user, password: pwd };
-    saveUser();
-    closeModal('setupModal');
-}
-
-// ─── PROFILO ──────────────────────────────────────────────────
-function openProfileModal(){
-    closeModal('settingsModal');
-    document.getElementById('profileUsername').value = userProfile.username;
-    document.getElementById('profilePassword').value = '';
-    openModal('profileModal');
-}
-function saveProfile(){
-    const u = document.getElementById('profileUsername').value.trim();
-    if(!u){ alert('Username non vuoto.'); return; }
-    userProfile.username = u;
-    const p = document.getElementById('profilePassword').value;
-    if(p) userProfile.password = p;
-    saveUser();
-    closeModal('profileModal');
-}
-
 // ─── UTILITÀ ──────────────────────────────────────────────────
-function togglePassword(id){ const e=document.getElementById(id); e.type=e.type==='password'?'text':'password'; }
 function openModal(id){ document.getElementById(id).classList.add('active'); }
 function closeModal(id){ document.getElementById(id).classList.remove('active'); if(id==='editModal') editingItem=null; }
 window.onclick = e => {
@@ -1181,7 +1037,7 @@ function downloadTXT(){
         tracks:'Tracce', durata:'Durata', attori:'Attori', stato:'Stato', note:'Note'
     };
 
-    const nome = (userProfile.username || 'Il mio catalogo').toUpperCase();
+    const nome = 'CATALOGHOO';
     const data  = new Date().toLocaleDateString('it-IT',{day:'2-digit',month:'long',year:'numeric'});
     const LINE  = '═'.repeat(60);
     const line  = '─'.repeat(60);
@@ -1243,65 +1099,38 @@ function downloadTXT(){
 }
 
 
-function exportCIC(){
+function exportJSON(){
     if(!catalog.length){ alert('Catalogo vuoto.'); return; }
-    pendingPasswordAction='export';
-    document.getElementById('passwordTitle').textContent='Esporta .cic — Password';
-    document.getElementById('passwordLabel').textContent='Password (default: quella del profilo)';
-    document.getElementById('confirmPasswordGroup').style.display='block';
-    document.getElementById('passwordInput').value=userProfile.password||'';
-    document.getElementById('confirmPasswordInput').value=userProfile.password||'';
-    openModal('passwordModal');
+    try {
+        const payload = { format:'cataloghoo', version:1, exportedAt:new Date().toISOString(), catalog };
+        const blob = new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+        const a=document.createElement('a');
+        a.href=URL.createObjectURL(blob);
+        a.download='cataloghoo.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+    } catch(e){ alert('Errore durante l’esportazione: '+e.message); }
 }
-function importCIC(event){
+function importJSON(event){
     const file=event.target.files[0]; if(!file) return;
     const reader=new FileReader();
-    reader.onload=function(e){
-        pendingPasswordData=e.target.result;
-        pendingPasswordAction='import';
-        document.getElementById('passwordTitle').textContent='Importa .cic — Password';
-        document.getElementById('passwordLabel').textContent='Password';
-        document.getElementById('confirmPasswordGroup').style.display='none';
-        document.getElementById('passwordInput').value='';
-        openModal('passwordModal');
+    reader.onload=e=>{
+        try {
+            const data=JSON.parse(e.target.result);
+            const items=Array.isArray(data) ? data : data.catalog;
+            if(!Array.isArray(items)) throw new Error('Struttura JSON non riconosciuta.');
+            if(!items.every(item=>item && typeof item==='object' && !Array.isArray(item))) throw new Error('Il catalogo contiene elementi non validi.');
+            if(!confirm(`Importare ${items.length} elementi? Il catalogo attuale verrà sostituito.`)) return;
+            catalog=items;
+            saveData(); refreshTable();
+            alert('Catalogo importato correttamente!');
+        } catch(err){ alert('File JSON non valido: '+err.message); }
+        finally { event.target.value=''; }
     };
     reader.readAsText(file);
-    event.target.value='';
-}
-function confirmPassword(){
-    const pwd=document.getElementById('passwordInput').value;
-    if(!pwd){ alert('Inserisci una password.'); return; }
-    if(pendingPasswordAction==='export'){
-        if(pwd!==document.getElementById('confirmPasswordInput').value){ alert('Password non coincidono.'); return; }
-        performExport(pwd);
-    } else if(pendingPasswordAction==='import'){
-        performImport(pwd);
-    }
-    closeModal('passwordModal');
-}
-function cancelPasswordAction(){ pendingPasswordAction=null; pendingPasswordData=null; }
-function performExport(pwd){
-    try {
-        const enc=CryptoJS.AES.encrypt(JSON.stringify({catalog}),pwd).toString();
-        const blob=new Blob([MAGIC_STRING+enc],{type:'application/octet-stream'});
-        const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='cataloghoo.cic';
-        a.click(); URL.revokeObjectURL(a.href);
-        alert('File .cic esportato!');
-    } catch(e){ alert('Errore: '+e); }
-}
-function performImport(pwd){
-    try {
-        if(!pendingPasswordData.startsWith(MAGIC_STRING)){ alert('File non valido.'); return; }
-        const dec=CryptoJS.AES.decrypt(pendingPasswordData.substring(MAGIC_STRING.length),pwd);
-        const str=dec.toString(CryptoJS.enc.Utf8);
-        if(!str){ alert('Password errata o file corrotto.'); return; }
-        catalog=JSON.parse(str).catalog||[];
-        saveData(); refreshTable(); alert('Catalogo importato!');
-    } catch(e){ alert('Password errata o file corrotto.'); }
-    finally { pendingPasswordData=null; }
 }
 
-// ─── SELEZIONE MULTIPLA ───────────────────────────────────────
+// ─── SELEZIONE MULTIPLA// ─── SELEZIONE MULTIPLA ───────────────────────────────────────
 function enterSelectionMode(){
     selectionMode=true;
     document.getElementById('catalogContainer').classList.add('selection-mode');
@@ -1347,34 +1176,21 @@ function ocHandleFile(e){
     e.target.value='';
 }
 function ocLoadFile(file){
-    if(!file.name.endsWith('.cic')){ alert('File non valido. Seleziona un file .cic'); return; }
+    if(!file.name.toLowerCase().endsWith('.json')){ alert('File non valido. Seleziona un file .json'); return; }
     const reader = new FileReader();
     reader.onload = ev => {
-        ocPendingData = ev.target.result;
-        ocTryDecrypt('');
+        try {
+            const data=JSON.parse(ev.target.result);
+            const items=Array.isArray(data) ? data : data.catalog;
+            if(!Array.isArray(items) || !items.every(item=>item && typeof item==='object' && !Array.isArray(item))) {
+                throw new Error('Struttura JSON non riconosciuta.');
+            }
+            ocCatalog=items;
+            ocCatalogOwner='';
+            ocDisplayCatalog();
+        } catch(e){ alert('File JSON non valido: '+e.message); }
     };
     reader.readAsText(file);
-}
-function ocTryDecrypt(pwd){
-    try {
-        if(!ocPendingData.startsWith(MAGIC_STRING)){ alert('File .cic non valido'); return; }
-        const dec = CryptoJS.AES.decrypt(ocPendingData.substring(MAGIC_STRING.length), pwd);
-        const json = dec.toString(CryptoJS.enc.Utf8);
-        if(!json){ openModal('ocPasswordModal'); return; }
-        const data = JSON.parse(json);
-        ocCatalog = data.catalog || [];
-        ocCatalogOwner = '';
-        ocDisplayCatalog();
-        closeModal('ocPasswordModal');
-    } catch(e){
-        if(pwd==='') openModal('ocPasswordModal');
-        else alert('Password errata');
-    }
-}
-function ocDecrypt(){
-    const pwd = document.getElementById('ocPasswordInput').value;
-    if(!pwd){ alert('Inserisci la password'); return; }
-    ocTryDecrypt(pwd);
 }
 function ocDisplayCatalog(){
     document.getElementById('uploadArea').style.display='none';
