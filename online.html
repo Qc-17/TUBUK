@@ -86,6 +86,7 @@ body.online-page{background:var(--bg-primary);color:var(--text-primary)}
   <section class="online-panel" id="panel-register">
     <h2>Crea la tua utenza</h2>
     <p>Registra un account per pubblicare il tuo catalogo. La password viene gestita da Supabase Auth e non viene salvata nel catalogo.</p>
+    <p class="online-note">Prima di registrarti, consulta l’<a href="privacy.html">informativa sulla privacy</a>: spiega quali dati vengono trattati e come vengono utilizzati.</p>
     <form class="online-form" id="registerForm">
       <div class="fg"><label for="regEmail">Email</label><input id="regEmail" type="email" required autocomplete="email" placeholder="nome@esempio.it"></div>
       <div class="fg"><label for="regUsername">Nome utente</label><input id="regUsername" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocomplete="username" placeholder="3–24 caratteri: lettere, numeri e _"></div>
@@ -160,7 +161,7 @@ body.online-page{background:var(--bg-primary);color:var(--text-primary)}
 <p>Resta ferma ogni responsabilità che non può essere esclusa o limitata per legge, inclusi i casi di dolo o colpa grave e gli obblighi inderogabili. Questa clausola non limita i diritti inderogabili degli utenti.</p>
 <p class="online-note">Bozza informativa da sottoporre a verifica legale prima dell'uso come condizione contrattuale definitiva. L'accettazione è registrata con versione e data/ora.</p>
 </section>
-<footer class="online-footer">TUBUK · Il tuo catalogo personale</footer>
+<footer class="online-footer">TUBUK · Il tuo catalogo personale · <a href="privacy.html">Informativa privacy</a> · <a href="index.html">Home</a></footer>
 <script type="module" src="scripts/online.js"></script>
 </body>
 </html>
