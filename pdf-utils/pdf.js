@@ -17,8 +17,7 @@ function buildPdfColumns(items) {
                    'numero','titoloAlbo','tracks','durata','attori','stato','note'];
     const seen = new Set();
     items.forEach(item => {
-        const fs = TIPO_FIELDS[item.tipologia] || TIPO_FIELDS.Altro;
-        fs.forEach(f => { if(f.key !== 'numeri') seen.add(f.key); });
+        Object.keys(item).forEach(key => { if(ORDER.includes(key) && key !== 'numeri') seen.add(key); });
     });
     seen.add('tipologia');
     // Costruisci label map
@@ -149,7 +148,7 @@ function buildGridPDF(items, title, colorize) {
             const w = finalWidths[i];
             let val = '';
             if(col.key === 'titolo') {
-                val = getDisplayTitolo(item);
+                val = item.titoloAlbo ? ((item.titolo||'') + ' — ' + item.titoloAlbo) : (item.titolo||'');
             } else if(col.key === 'anno') {
                 val = (item.anno||'') + (item.ac?' a.C.':'');
             } else {
