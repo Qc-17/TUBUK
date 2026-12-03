@@ -12,19 +12,32 @@
 <body>
 
 <!-- ═══ HEADER ═══ -->
-<div class="header">
-    <div style="display:flex;gap:5px;" id="headerLeft">
-        <button class="header-btn" id="btnAddItem" onclick="openAddModal()">+ Aggiungi</button>
-        <button class="header-btn sec" id="btnOpenCatalog" onclick="switchPage('open')">🌐 Open</button>
+<header class="header">
+    <div class="brand-lockup" id="brandLockup">
+        <img src="logo.png" alt="Cataloghoo" class="brand-logo">
+        <div class="brand-copy"><span class="brand-name">Cataloghoo</span><span class="brand-tagline">La tua collezione, in ordine.</span></div>
     </div>
-    <h1 id="mainTitle">Cataloghoo</h1>
-    <div style="display:flex;align-items:center;gap:8px;" id="headerRight">
-        <button class="header-btn" id="btnSettings" onclick="openSettingsModal()">⚙ Impostazioni</button>
+    <div class="header-actions" id="headerLeft">
+        <button class="header-btn" id="btnAddItem" onclick="openAddModal()">＋ Aggiungi</button>
+        <button class="header-btn sec" id="btnOpenCatalog" onclick="switchPage('open')">↗ Open</button>
     </div>
-</div>
+    <div class="header-right" id="headerRight">
+        <button class="icon-btn" id="btnTheme" onclick="toggleTheme()" aria-label="Cambia tema" title="Cambia tema">☾</button>
+        <button class="header-btn sec" id="btnSettings" onclick="openSettingsModal()">Impostazioni</button>
+    </div>
+</header>
 
 <!-- ═══ PAGINA PRINCIPALE ═══ -->
 <div class="page active" id="pageCatalog">
+    <section class="home-intro" id="homeIntro">
+        <div class="home-intro-copy">
+            <span class="home-kicker">IL TUO SPAZIO PERSONALE</span>
+            <h2>Ogni collezione<br><em>ha una storia.</em></h2>
+            <p>Raccogli, organizza e ritrova ciò che ami. Dai libri ai vinili, tutto in un unico posto.</p>
+            <button class="intro-cta" onclick="openAddModal()">Aggiungi il primo elemento <span>↗</span></button>
+        </div>
+        <div class="home-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-stack"><span class="stack-book book-one"></span><span class="stack-book book-two"></span><span class="stack-book book-three"></span><span class="stack-disc"></span></div><span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✦</span></div>
+    </section>
     <div class="table-header" id="tableHeader">
         <div>Titolo</div><div>Autore / Artista</div><div>Anno</div><div>Editore / Etichetta</div><div>Tipologia</div>
     </div>
@@ -113,15 +126,11 @@
     <div class="settings-grid">
         <section class="settings-card settings-appearance">
             <div class="settings-card-heading"><span class="settings-icon">◐</span><div><h3>Aspetto</h3><p>Scegli lo stile visivo del catalogo.</p></div></div>
-            <div class="fg">
-                <label for="themeSelect">Tema</label>
-                <select id="themeSelect" onchange="setTheme(this.value)">
-                    <option value="you">Material You</option><option value="m3">Material 3</option>
-                    <option value="minimal">Minimal</option><option value="pastel">Soft Pastel</option>
-                    <option value="editorial">Editorial</option>
-                </select>
-                <div class="hint">La scelta viene salvata automaticamente.</div>
+            <div class="theme-choice" role="group" aria-label="Modalità colore">
+                <button type="button" class="theme-option" id="lightThemeOption" onclick="setTheme('light')">☀ Chiaro</button>
+                <button type="button" class="theme-option" id="darkThemeOption" onclick="setTheme('dark')">☾ Scuro</button>
             </div>
+            <div class="hint">La modalità viene salvata automaticamente.</div>
         </section>
         <section class="settings-card">
             <div class="settings-card-heading"><span class="settings-icon">↕</span><div><h3>Ordinamento</h3><p>Decidi come disporre gli elementi.</p></div></div>
@@ -318,7 +327,7 @@ const TIPO_FIELDS = {
 
 // ─── STATE ────────────────────────────────────────────────────
 let catalog   = [];
-let settings  = { orderField:'titolo', orderType:'alfabetico', colorize:true, theme:'you', groupBy:true };
+let settings  = { orderField:'titolo', orderType:'alfabetico', colorize:true, theme:'light', groupBy:true };
 let userProfile = { username:'Cataloghoo' };
 let currentItem  = null;
 let editingItem  = null;
@@ -415,17 +424,19 @@ function getDisplayTitolo(item){
 }
 
 // ─── TEMA ─────────────────────────────────────────────────────
-function setTheme(t){
-    const validThemes = ['you','m3','minimal','pastel','editorial'];
-    if(!validThemes.includes(t)) t = 'you';
-    settings.theme = t;
-    document.body.classList.add('light-theme');
-    document.body.classList.remove(...validThemes.map(name=>'theme-'+name));
-    document.body.classList.add('theme-'+t);
-    const selector = document.getElementById('themeSelect');
-    if(selector) selector.value = t;
+function setTheme(mode){
+    settings.theme = mode === 'dark' ? 'dark' : 'light';
+    document.body.classList.toggle('dark-theme', settings.theme === 'dark');
+    document.body.classList.toggle('light-theme', settings.theme === 'light');
+    const light = document.getElementById('lightThemeOption');
+    const dark = document.getElementById('darkThemeOption');
+    if(light) light.classList.toggle('active', settings.theme === 'light');
+    if(dark) dark.classList.toggle('active', settings.theme === 'dark');
+    const toggle = document.getElementById('btnTheme');
+    if(toggle){ toggle.textContent = settings.theme === 'dark' ? '☀' : '☾'; toggle.setAttribute('aria-label', settings.theme === 'dark' ? 'Attiva tema chiaro' : 'Attiva tema scuro'); }
     saveSettings();
 }
+function toggleTheme(){ setTheme(settings.theme === 'dark' ? 'light' : 'dark'); }
 
 // ─── PERSISTENZA ──────────────────────────────────────────────
 function loadData(){
@@ -435,7 +446,7 @@ function loadData(){
         const c = localStorage.getItem('catalogatore_data');
         if(c) catalog = JSON.parse(c);
     } catch(e){ console.error(e); }
-    setTheme(settings.theme||'dark');
+    setTheme(settings.theme === 'dark' ? 'dark' : 'light');
     updateSettingsUI();
     refreshTable();
 }
@@ -477,6 +488,36 @@ function refreshTable(items){
     const container = document.getElementById('catalogContainer');
     container.innerHTML = '';
     const data = items || sortCatalog(catalog);
+
+    if(!data.length){
+        document.getElementById('tableHeader').style.display='none';
+        const hasItems = catalog.length > 0;
+        container.innerHTML = hasItems ? `
+            <div class="empty-state compact-empty">
+                <div class="empty-illustration" aria-hidden="true">
+                    <svg viewBox="0 0 220 150" role="img"><path class="empty-ground" d="M32 126h156"/><path class="empty-box" d="M70 54h80v72H70z"/><path class="empty-box-top" d="m70 54 40-24 40 24-40 24z"/><path class="empty-flap" d="m70 54 40 24v48M150 54l-40 24"/><circle class="empty-search" cx="153" cy="48" r="17"/><path class="empty-search-handle" d="m165 60 12 12"/><path class="empty-spark" d="M48 38v10m-5-5h10M181 98v8m-4-4h8"/></svg>
+                </div>
+                <h3>Nessun risultato trovato</h3><p>Prova a cambiare i filtri o i criteri di ricerca.</p>
+            </div>` : `
+            <div class="empty-state">
+                <div class="empty-illustration" aria-hidden="true">
+                    <svg viewBox="0 0 240 180" role="img">
+                        <ellipse class="empty-shadow" cx="120" cy="153" rx="66" ry="8"/>
+                        <path class="empty-shelf" d="M45 145h150"/>
+                        <g class="empty-books"><path d="M67 83q0-5 5-5h23v66H72q-5 0-5-5z"/><path d="M98 68h25v76H98z"/><path d="M128 88h28v56h-28z"/></g>
+                        <path class="empty-book-lines" d="M74 91h14m-14 8h14m-14 8h14m17-26h9m-9 9h9m-9 9h9m21-2h14m-14 9h14"/>
+                        <path class="empty-plant" d="M177 145v-30m0 12q-19-3-17-20 17 1 17 20m0-7q1-19 17-22 2 17-17 22"/>
+                        <path class="empty-sparkle" d="M47 48v12m-6-6h12M181 40v10m-5-5h10"/>
+                        <circle class="empty-dot" cx="58" cy="119" r="3"/><circle class="empty-dot" cx="190" cy="82" r="3"/>
+                    </g></svg>
+                </div>
+                <span class="empty-eyebrow">SI PARTE DA QUI</span>
+                <h3>La tua collezione è una pagina bianca.</h3>
+                <p>Per ora è tutta da scrivere. Aggiungi il primo elemento e comincia a darle forma.</p>
+                <button class="empty-cta" onclick="openAddModal()">＋ Aggiungi il primo elemento</button>
+            </div>`;
+        return;
+    }
 
     if(!settings.groupBy){
         document.getElementById('tableHeader').style.display='grid';
@@ -697,14 +738,13 @@ document.getElementById('editForm').onsubmit=function(e){
 // ─── IMPOSTAZIONI ─────────────────────────────────────────────
 function openSettingsModal(){ switchPage('settings'); }
 function updateSettingsUI(){
-    document.getElementById('themeSelect').value=settings.theme||'you';
+    setTheme(settings.theme === 'dark' ? 'dark' : 'light');
     document.getElementById('orderField').value=settings.orderField;
     document.getElementById('orderType').value=settings.orderType;
     document.getElementById('colorizeSwitch').checked=settings.colorize;
     document.getElementById('groupSwitch').checked=settings.groupBy;
 }
 function applySettings(){
-    settings.theme=document.getElementById('themeSelect').value;
     settings.orderField=document.getElementById('orderField').value;
     settings.orderType=document.getElementById('orderType').value;
     settings.colorize=document.getElementById('colorizeSwitch').checked;
