@@ -39,6 +39,10 @@ body.online-page{background:var(--bg-primary);color:var(--text-primary)}
 .online-directory{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:13px}
 .online-directory button{background:var(--bg-tertiary);border:1px solid var(--bg-quaternary);border-radius:8px;padding:10px;text-align:left;color:var(--text-primary);cursor:pointer}
 .online-directory strong{display:block;font-size:13px}.online-directory small{display:block;color:var(--text-secondary);font-size:11px;margin-top:3px}
+.online-guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;margin-top:16px}
+.online-guide-grid article{padding:14px;border:1px solid var(--bg-quaternary);border-radius:10px;background:var(--bg-primary)}
+.online-guide-grid h3{font-size:14px;margin-bottom:6px}.online-guide-grid p{font-size:12px;line-height:1.55;color:var(--text-secondary)}
+#onlineLegal p{font-size:12px;line-height:1.6;color:var(--text-secondary);margin:10px 0}
 .online-note{font-size:11px!important;color:var(--text-secondary);margin-top:16px!important}
 .online-footer{text-align:center;color:var(--text-secondary);font-size:11px;padding:18px;border-top:1px solid var(--bg-quaternary)}
 @media(max-width:520px){.online-tabs{display:grid;grid-template-columns:1fr 1fr}.online-tab{padding:10px 7px}.online-panel{border-radius:10px}}
@@ -65,7 +69,7 @@ body.online-page{background:var(--bg-primary);color:var(--text-primary)}
     <h2>Cerca un catalogo</h2>
     <p>Inserisci il nome utente per trovare e scaricare il catalogo. I cataloghi inseriti nell'elenco pubblico sono consultabili anche qui sotto.</p>
     <form class="online-form" id="searchForm">
-      <div class="fg"><label for="searchUsername">Nome utente</label><input id="searchUsername" required minlength="3" maxlength="24" autocomplete="off" placeholder="es. qc17"></div>
+      <div class="fg"><label for="searchUsername">Nome utente</label><input id="searchUsername" required minlength="3" maxlength="24" autocomplete="off" placeholder="Inserisci un nome utente"></div>
       <div class="online-actions"><button type="submit">Cerca catalogo</button></div>
     </form>
     <div id="searchStatus" class="online-status" role="status" aria-live="polite"></div>
@@ -91,10 +95,11 @@ body.online-page{background:var(--bg-primary);color:var(--text-primary)}
         <label><input id="regHint" type="checkbox"> Inserisci il mio nome utente nell'elenco pubblico dei cataloghi.</label>
         <label><input id="regVisible" type="checkbox" checked> Mostra il mio nome nei risultati di ricerca.</label>
       </div>
+      <div class="online-checks"><label><input id="registerLegal" type="checkbox" required> Dichiaro di aver letto e accetto la nota sul ruolo di TUBUK e approvo specificamente la clausola di delimitazione della responsabilità riportata in fondo alla pagina.</label></div>
       <div class="online-actions"><button type="submit">Crea account</button></div>
     </form>
     <div id="registerStatus" class="online-status" role="status" aria-live="polite"></div>
-    <p class="online-note">Se la conferma email è attiva, dovrai verificare l'indirizzo prima di poter accedere. Il nome utente è pubblico e univoco.</p>
+    <p class="online-note">L'account è utilizzabile subito dopo la registrazione. Il nome utente è pubblico e univoco.</p>
   </section>
 
   <section class="online-panel" id="panel-update">
@@ -109,15 +114,22 @@ body.online-page{background:var(--bg-primary);color:var(--text-primary)}
     <div id="updateArea" hidden>
       <div class="online-result">
         <h3 id="loggedAs"></h3>
-        <p>Seleziona il backup JSON esportato dalle impostazioni di TUBUK oppure incolla il contenuto qui sotto.</p>
+        <p>Puoi caricare il catalogo salvato in questo browser, scegliere un file JSON dal dispositivo oppure incollare direttamente il contenuto.</p>
+        <div class="online-actions">
+          <button type="button" class="secondary" id="loadBrowserCatalog">Usa catalogo di questo browser</button>
+          <button type="button" class="secondary" id="chooseJsonFile">Scegli un file JSON</button>
+        </div>
+        <input id="jsonFile" type="file" accept=".json,application/json" hidden>
+        <p class="online-note">Il catalogo locale viene letto dalla memoria di TUBUK (catalogatore_data). Deve essere aperto nello stesso browser e sullo stesso indirizzo.</p>
         <div class="online-checks">
           <label><input id="settingHint" type="checkbox"> Mostra il mio nome utente nell'elenco pubblico.</label>
           <label><input id="settingVisible" type="checkbox"> Mostra il mio nome nei risultati.</label>
         </div>
         <div class="online-actions"><button type="button" class="secondary" id="saveVisibilitySettings">Salva visibilità</button></div>
         <div class="online-form">
-          <div class="fg"><label for="jsonFile">File backup .json</label><input id="jsonFile" type="file" accept=".json,application/json"></div>
+          
           <div class="fg"><label for="jsonEditor">Contenuto JSON</label><textarea id="jsonEditor" spellcheck="false" placeholder='[ { "ID": 1, "titolo": "..." } ]'></textarea></div>
+          <div class="online-checks"><label><input id="updateLegal" type="checkbox" required> Dichiaro di aver letto e accetto la nota sul ruolo di TUBUK e approvo specificamente la clausola di delimitazione della responsabilità riportata in fondo alla pagina.</label></div>
           <div class="online-actions">
             <button type="button" id="saveOnlineCatalog">Aggiorna catalogo online</button>
             <button type="button" class="secondary" id="logoutButton">Esci</button>
@@ -128,6 +140,26 @@ body.online-page{background:var(--bg-primary);color:var(--text-primary)}
     </div>
   </section>
 </main>
+
+<section class="online-panel" style="margin-top:18px">
+<h2>Un account pubblico: cosa puoi fare</h2>
+<p>Un piccolo opuscolo per capire cosa cambia quando condividi il tuo catalogo.</p>
+<div class="online-guide-grid">
+<article><h3>Catalogo online</h3><p>Carichi un catalogo JSON e chi conosce il tuo nome utente può consultarlo e scaricarlo, senza creare un account.</p></article>
+<article><h3>Nome utente</h3><p>Scegli un identificativo pubblico univoco. Puoi aggiungere un nome da mostrare nei risultati.</p></article>
+<article><h3>Visibilità indipendente</h3><p>Decidi separatamente se comparire nell'elenco pubblico e se mostrare il nome associato al profilo.</p></article>
+<article><h3>Condivisione</h3><p>Puoi condividere il tuo nome utente e farti contattare tramite canali esterni, ad esempio email. TUBUK non gestisce né verifica queste comunicazioni.</p></article>
+<article><h3>Aggiornamento</h3><p>Puoi sostituire il catalogo online dal browser o caricando un file esportato. Il catalogo locale resta separato.</p></article>
+<article><h3>Privacy</h3><p>Il JSON è pubblico: non inserire indirizzi, recapiti privati, dati sensibili o informazioni che non vuoi diffondere. Conserva una copia di backup.</p></article>
+</div>
+</section>
+<section class="online-panel" style="margin-top:18px" id="onlineLegal">
+<h2>Ruolo di TUBUK e comunicazioni tra utenti</h2>
+<p>TUBUK offre strumenti tecnici per pubblicare e consultare cataloghi. Non è parte dei rapporti tra gli utenti, non interviene nelle trattative, non verifica identità, contenuti, offerte o dichiarazioni e non gestisce la corrispondenza privata scambiata tramite email o altri canali esterni.</p>
+<p>Ogni utente è responsabile dei contenuti pubblicati, dei dati che decide di rendere pubblici e delle comunicazioni che intrattiene autonomamente con altri utenti. Accordi, promesse, contestazioni o controversie derivanti da tali comunicazioni o dai rapporti instaurati tra utenti restano estranei al servizio TUBUK. Nei limiti consentiti dalla legge, TUBUK non assume il ruolo di garante o mediatore e non risponde delle condotte o degli accordi conclusi direttamente tra gli utenti.</p>
+<p>Resta ferma ogni responsabilità che non può essere esclusa o limitata per legge, inclusi i casi di dolo o colpa grave e gli obblighi inderogabili. Questa clausola non limita i diritti inderogabili degli utenti.</p>
+<p class="online-note">Bozza informativa da sottoporre a verifica legale prima dell'uso come condizione contrattuale definitiva. L'accettazione è registrata con versione e data/ora.</p>
+</section>
 <footer class="online-footer">TUBUK · Il tuo catalogo personale</footer>
 <script type="module" src="scripts/online.js"></script>
 </body>
