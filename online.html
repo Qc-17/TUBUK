@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000080">
+<title>Cataloghi online · TUBUK</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="styles/cataloghoo.css">
+<style>
+body.online-page{background:var(--bg-primary);color:var(--text-primary)}
+.online-header{background:#000080;padding:9px 16px;display:flex;align-items:center;justify-content:space-between;min-height:68px}
+.online-header img{width:48px;height:48px;object-fit:contain}
+.online-header a{color:#fff;text-decoration:none;font-size:13px;font-weight:650}
+.online-main{width:min(900px,calc(100% - 30px));margin:35px auto 55px}
+.online-intro{margin-bottom:24px}.online-eyebrow{font-size:10px;letter-spacing:.18em;font-weight:800;color:var(--accent)}
+.online-intro h1{font-size:clamp(29px,6vw,42px);letter-spacing:-.04em;margin:8px 0}
+.online-intro p{color:var(--text-secondary);line-height:1.6;font-size:14px;max-width:650px}
+.online-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:22px 0}
+.online-tab{border:1px solid var(--bg-quaternary);background:var(--bg-secondary);color:var(--text-primary);padding:10px 15px;border-radius:8px;font-size:13px;font-weight:650;cursor:pointer}
+.online-tab.active{background:var(--accent);border-color:var(--accent);color:white}
+.online-panel{display:none;background:var(--bg-secondary);border:1px solid var(--bg-quaternary);border-radius:14px;padding:clamp(17px,4vw,25px);box-shadow:0 8px 24px #00000008}
+.online-panel.active{display:block}.online-panel h2{font-size:20px;margin-bottom:7px}
+.online-panel>p{font-size:13px;color:var(--text-secondary);line-height:1.55;margin-bottom:18px}
+.online-form{max-width:560px}.online-form .fg{margin-bottom:14px}
+.online-form .fg label{font-size:12px}.online-form input:not([type=checkbox]),.online-form textarea{padding:11px 12px;font-size:14px}
+.online-form textarea{min-height:220px;font-family:ui-monospace,monospace;font-size:12px;line-height:1.5}
+.online-checks{display:grid;gap:11px;margin:15px 0}
+.online-checks label{display:flex;gap:9px;align-items:flex-start;font-size:12px;line-height:1.45;color:var(--text-secondary)}
+.online-checks input{accent-color:var(--accent);margin-top:2px}
+.online-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.online-actions button{border:0;border-radius:7px;padding:11px 16px;background:var(--accent);color:white;font-size:13px;font-weight:650;cursor:pointer}
+.online-actions button.secondary{background:var(--bg-tertiary);color:var(--text-primary)}
+.online-actions button:disabled{opacity:.55;cursor:wait}
+.online-status{display:none;margin-top:15px;padding:11px 13px;border-radius:8px;font-size:12px;line-height:1.5;background:var(--bg-tertiary);color:var(--text-primary);overflow-wrap:anywhere}
+.online-status.show{display:block}.online-status.error{background:#fff0ef;color:#a52a20}.online-status.success{background:#edf8ef;color:#216b34}
+.online-result{margin-top:17px;border-top:1px solid var(--bg-quaternary);padding-top:16px}
+.online-result h3{font-size:16px;margin-bottom:5px}.online-result p{font-size:12px;color:var(--text-secondary);margin-bottom:12px}
+.online-directory{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-top:13px}
+.online-directory button{background:var(--bg-tertiary);border:1px solid var(--bg-quaternary);border-radius:8px;padding:10px;text-align:left;color:var(--text-primary);cursor:pointer}
+.online-directory strong{display:block;font-size:13px}.online-directory small{display:block;color:var(--text-secondary);font-size:11px;margin-top:3px}
+.online-note{font-size:11px!important;color:var(--text-secondary);margin-top:16px!important}
+.online-footer{text-align:center;color:var(--text-secondary);font-size:11px;padding:18px;border-top:1px solid var(--bg-quaternary)}
+@media(max-width:520px){.online-tabs{display:grid;grid-template-columns:1fr 1fr}.online-tab{padding:10px 7px}.online-panel{border-radius:10px}}
+</style>
+</head>
+<body class="online-page light-theme">
+<header class="online-header">
+  <a href="index.html" aria-label="Torna alla pagina iniziale"><img src="logo.png" alt="TUBUK"></a>
+  <a href="index.html">← Pagina iniziale</a>
+</header>
+<main class="online-main">
+  <section class="online-intro">
+    <span class="online-eyebrow">TUBUK · CONDIVISIONE</span>
+    <h1>Cataloghi online</h1>
+    <p>Trova i cataloghi condivisi, crea il tuo spazio online oppure aggiorna il catalogo già associato al tuo account.</p>
+  </section>
+  <nav class="online-tabs" aria-label="Funzioni cataloghi online">
+    <button class="online-tab active" data-tab="search">⌕ Cerca cataloghi</button>
+    <button class="online-tab" data-tab="register">＋ Crea utenza</button>
+    <button class="online-tab" data-tab="update">↻ Aggiorna catalogo</button>
+  </nav>
+
+  <section class="online-panel active" id="panel-search">
+    <h2>Cerca un catalogo</h2>
+    <p>Inserisci il nome utente per trovare e scaricare il catalogo. I cataloghi inseriti nell'elenco pubblico sono consultabili anche qui sotto.</p>
+    <form class="online-form" id="searchForm">
+      <div class="fg"><label for="searchUsername">Nome utente</label><input id="searchUsername" required minlength="3" maxlength="24" autocomplete="off" placeholder="es. qc17"></div>
+      <div class="online-actions"><button type="submit">Cerca catalogo</button></div>
+    </form>
+    <div id="searchStatus" class="online-status" role="status" aria-live="polite"></div>
+    <div id="searchResult" class="online-result" hidden></div>
+    <div class="online-result">
+      <h3>Cataloghi nell'elenco pubblico</h3>
+      <p>Qui compaiono solo gli utenti che hanno scelto di essere elencati.</p>
+      <div class="online-actions"><button type="button" class="secondary" id="loadDirectory">Mostra cataloghi pubblici</button></div>
+      <div id="directory" class="online-directory"></div>
+    </div>
+    <p class="online-note">Un catalogo trovato tramite nome utente è pubblico: non caricare dati personali o informazioni riservate nel file JSON.</p>
+  </section>
+
+  <section class="online-panel" id="panel-register">
+    <h2>Crea la tua utenza</h2>
+    <p>Registra un account per pubblicare il tuo catalogo. La password viene gestita da Supabase Auth e non viene salvata nel catalogo.</p>
+    <form class="online-form" id="registerForm">
+      <div class="fg"><label for="regEmail">Email</label><input id="regEmail" type="email" required autocomplete="email" placeholder="nome@esempio.it"></div>
+      <div class="fg"><label for="regUsername">Nome utente</label><input id="regUsername" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocomplete="username" placeholder="3–24 caratteri: lettere, numeri e _"></div>
+      <div class="fg"><label for="regName">Nome da mostrare</label><input id="regName" maxlength="80" autocomplete="name" placeholder="Nome (facoltativo)"></div>
+      <div class="fg"><label for="regPassword">Password</label><input id="regPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="Almeno 8 caratteri"></div>
+      <div class="online-checks">
+        <label><input id="regHint" type="checkbox"> Inserisci il mio nome utente nell'elenco pubblico dei cataloghi.</label>
+        <label><input id="regVisible" type="checkbox" checked> Mostra il mio nome nei risultati di ricerca.</label>
+      </div>
+      <div class="online-actions"><button type="submit">Crea account</button></div>
+    </form>
+    <div id="registerStatus" class="online-status" role="status" aria-live="polite"></div>
+    <p class="online-note">Se la conferma email è attiva, dovrai verificare l'indirizzo prima di poter accedere. Il nome utente è pubblico e univoco.</p>
+  </section>
+
+  <section class="online-panel" id="panel-update">
+    <h2>Aggiorna il tuo catalogo</h2>
+    <p>Accedi con email e password, verifica il tuo nome utente e carica il backup JSON esportato da TUBUK. L'aggiornamento sostituisce il catalogo online.</p>
+    <form class="online-form" id="loginForm">
+      <div class="fg"><label for="loginEmail">Email dell'account</label><input id="loginEmail" type="email" required autocomplete="email"></div>
+      <div class="fg"><label for="loginPassword">Password</label><input id="loginPassword" type="password" required autocomplete="current-password"></div>
+      <div class="online-actions"><button type="submit">Accedi</button></div>
+    </form>
+    <div id="loginStatus" class="online-status" role="status" aria-live="polite"></div>
+    <div id="updateArea" hidden>
+      <div class="online-result">
+        <h3 id="loggedAs"></h3>
+        <p>Seleziona il backup JSON esportato dalle impostazioni di TUBUK oppure incolla il contenuto qui sotto.</p>
+        <div class="online-form">
+          <div class="fg"><label for="jsonFile">File backup .json</label><input id="jsonFile" type="file" accept=".json,application/json"></div>
+          <div class="fg"><label for="jsonEditor">Contenuto JSON</label><textarea id="jsonEditor" spellcheck="false" placeholder='[ { "ID": 1, "titolo": "..." } ]'></textarea></div>
+          <div class="online-actions">
+            <button type="button" id="saveOnlineCatalog">Aggiorna catalogo online</button>
+            <button type="button" class="secondary" id="logoutButton">Esci</button>
+          </div>
+        </div>
+        <div id="updateStatus" class="online-status" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="online-footer">TUBUK · Il tuo catalogo personale</footer>
+<script type="module" src="scripts/online.js"></script>
+</body>
+</html>
