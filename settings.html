@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/images/logo.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="assets/css/cataloghoo.css?v=types-wizard-1">
-</head>
+  <link rel="manifest" href="manifest.webmanifest">\n  <meta name="theme-color" content="#000080">\n</head>
 <body class="settings-document">
 <header class="header settings-header">
   <a class="settings-back" href="tubuk.html" aria-label="Torna al catalogo">← Catalogo</a>
@@ -104,4 +104,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="assets/js/pdf.js"></script>
 <script src="assets/js/settings.js?v=types-wizard-1"></script>
-</body></html>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(error => console.error("TUBUK offline:", error));
+  });
+}
+</script>\n</body></html>
