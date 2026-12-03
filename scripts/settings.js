@@ -13,6 +13,42 @@
     $('darkThemeOption').classList.toggle('active',settings.theme==='dark');
     save();
   }
+  function renderCatalogInsight(){
+    let data=[];
+    try {
+      const parsed=JSON.parse(localStorage.getItem('catalogatore_data')||'[]');
+      if(Array.isArray(parsed)) data=parsed.filter(item=>item&&typeof item==='object');
+    } catch(e) {}
+    const counts={};
+    const creators={};
+    data.forEach(item=>{
+      const type=item.tipologia||'Altro';
+      counts[type]=(counts[type]||0)+1;
+      const creator=String(item.autore||'').trim();
+      if(creator) creators[creator]=(creators[creator]||0)+1;
+    });
+    const types=Object.keys(counts);
+    const topType=types.sort((a,b)=>counts[b]-counts[a]||a.localeCompare(b))[0];
+    const topCreator=Object.entries(creators).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0];
+    const metrics=$('catalogInsightMetrics');
+    const breakdown=$('catalogInsightBreakdown');
+    if(!data.length){
+      metrics.innerHTML='<div class="insight-empty">Il catalogo è ancora vuoto. Aggiungi il primo elemento per iniziare a vedere le statistiche.</div>';
+      breakdown.innerHTML='';
+      return;
+    }
+    const metric=(value,label)=>'<div class="insight-metric"><strong>'+value+'</strong><span>'+label+'</span></div>';
+    metrics.innerHTML=
+      metric(data.length,'elementi')+
+      metric(types.length,'tipologie')+
+      metric(topType||'—', 'più presente')+
+      metric(topCreator?topCreator[0]:'—','autore / artista più ricorrente');
+    const max=Math.max(...Object.values(counts));
+    breakdown.innerHTML='<div class="insight-breakdown-title">Composizione della raccolta</div>'+
+      Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([type,count])=>
+        '<div class="insight-type-row"><span>'+type+'</span><div class="insight-track"><i style="width:'+Math.round(count/max*100)+'%"></i></div><b>'+count+'</b></div>'
+      ).join('');
+  }
   function populate(){
     $('orderField').value=settings.orderField;
     $('orderType').value=settings.orderType;
@@ -87,4 +123,5 @@
     }catch(err){alert(err.message==='Malformed UTF-8 data'?'Password errata o file corrotto.':'Impossibile importare il backup: '+err.message);}
   });
   populate();
+  renderCatalogInsight();
 })();
