@@ -35,6 +35,13 @@
   $('lightThemeOption').addEventListener('click',()=>theme('light'));
   $('darkThemeOption').addEventListener('click',()=>theme('dark'));
   $('saveSettingsButton').addEventListener('click',collect);
+  $('downloadCompactPdfSettings').addEventListener('click',()=>{
+    if(!window.jspdf?.jsPDF){alert('Libreria PDF non caricata.');return;}
+    const data=JSON.parse(localStorage.getItem('catalogatore_data')||'[]');
+    if(!data.length){alert('Catalogo vuoto.');return;}
+    const doc=buildCompactPDF(data,'TUBUK');
+    if(doc)doc.save('tubuk-sintetico.pdf');
+  });
   $('downloadPdfSettings').addEventListener('click',()=>{if(!window.jspdf?.jsPDF){alert('Libreria PDF non caricata.');return;} if(!JSON.parse(localStorage.getItem('catalogatore_data')||'[]').length){alert('Catalogo vuoto.');return;} const data=JSON.parse(localStorage.getItem('catalogatore_data')||'[]'); const doc=buildGridPDF(data,'TUBUK',settings.colorize,settings.showTypeIcon); if(doc)doc.save('tubuk.pdf');});
   $('downloadTxtSettings').addEventListener('click',()=>{const data=JSON.parse(localStorage.getItem('catalogatore_data')||'[]');if(!data.length){alert('Catalogo vuoto.');return;}const lines=['TUBUK · Catalogo personale',''];data.forEach((item,i)=>{lines.push((i+1)+'. '+(item.titolo||''));Object.entries(item).forEach(([key,value])=>{if(key==='titolo'||value==null||value==='')return;const printable=Array.isArray(value)||typeof value==='object'?JSON.stringify(value):String(value);lines.push('   '+key+': '+printable);});lines.push('');});const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tubuk.txt';a.click();URL.revokeObjectURL(a.href);});
   $('copyCatalogSettings').addEventListener('click',async()=>{const data=JSON.parse(localStorage.getItem('catalogatore_data')||'[]');const txt=data.map(x=>[x.titolo||'',x.autore||'',x.anno||'',x.casa||'',x.tipologia||'',x.ID||''].join('\t')).join('\n');try{await navigator.clipboard.writeText(txt);$('settingsFeedback').textContent='Catalogo copiato.';}catch(e){alert('Impossibile copiare il catalogo.');}});
