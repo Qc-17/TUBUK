@@ -7,6 +7,7 @@
 <title>TUBUK · Il tuo catalogo personale</title>
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="styles/cataloghoo.css">
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
 body.landing{min-height:100vh;background:var(--bg-primary);color:var(--text-primary)}
 .landing-header{background:#000080;padding:12px 22px;display:flex;align-items:center;min-height:76px}
@@ -56,6 +57,7 @@ body.landing{min-height:100vh;background:var(--bg-primary);color:var(--text-prim
   <nav class="hero-actions" aria-label="Esplora TUBUK">
     <a class="hero-link primary" href="tubuk.html">Apri il mio catalogo&nbsp; →</a>
     <a class="hero-link secondary" href="open.html">Apri un catalogo ricevuto&nbsp; ↗</a>
+    <button class="hero-link secondary" type="button" onclick="openLandingScanner()">📷 Scansiona un codice</button>
   </nav>
 </section>
 <section class="features" aria-label="Funzionalità">
@@ -66,17 +68,73 @@ body.landing{min-height:100vh;background:var(--bg-primary);color:var(--text-prim
 <section class="home-guide" aria-labelledby="shareTitle">
   <div class="home-guide-head">
     <span class="home-guide-kicker">CONDIVISIONE</span>
-    <h2 id="shareTitle">Come scambiarsi i cataloghi</h2>
-    <p>TUBUK non ospita cataloghi online e non gestisce account o indirizzi email. I cataloghi si scambiano direttamente tra le persone, come normali file.</p>
+    <h2 id="shareTitle">Condividi un catalogo</h2>
+    <p>Esporta il backup JSON dalle Impostazioni e invia il file. Chi lo riceve può aprirlo con Open TUBUK o importarlo nel proprio catalogo.</p>
   </div>
-  <div class="share-steps">
-    <article class="share-step"><span class="num">01 · ESPORTA</span><h3>Prepara il file</h3><p>Apri il catalogo, entra in <strong>Impostazioni</strong> e scegli <strong>Esporta backup JSON</strong>. Verrà scaricato il file <code>tubuk-backup.json</code>.</p></article>
-    <article class="share-step"><span class="num">02 · INVIA</span><h3>Allega il catalogo</h3><p>Invia il file come allegato usando il tuo indirizzo email, un'app di messaggistica o un altro sistema di trasferimento.</p></article>
-    <article class="share-step"><span class="num">03 · APRI</span><h3>Consulta o importa</h3><p>Chi riceve il file può aprirlo da <a href="open.html">Open TUBUK</a>. Se vuole aggiungerlo al proprio catalogo, può usare <strong>Importa backup JSON</strong> nelle impostazioni.</p></article>
-  </div>
-  <div class="share-warning"><strong>Attenzione:</strong> l'importazione sostituisce il catalogo presente sul dispositivo. Prima di importare il catalogo di un'altra persona, esporta una copia del tuo. I file JSON non sono protetti da password: condividili soltanto con persone di cui ti fidi.</div>
+  <div class="share-warning"><strong>Nota:</strong> l'importazione sostituisce il catalogo esistente. Prima, esportane una copia.</div>
 </section>
 </main>
 <footer class="landing-footer">TUBUK · Il tuo catalogo personale</footer>
+<!-- SCANNER BARCODE HOME -->
+<div id="landingScannerModal" class="modal" aria-hidden="true">
+  <div class="modal-content" style="max-width:480px">
+    <div class="modal-header">📷 Scansiona un codice</div>
+    <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px">Inquadra il codice ISBN di un libro o il codice ID di un elemento TUBUK.</p>
+    <div id="landingScannerReader"></div>
+    <p id="landingScannerStatus" role="status" style="font-size:12px;color:var(--text-secondary);margin-top:12px">Avvio fotocamera…</p>
+    <div class="btn-row"><button class="btn-secondary" type="button" onclick="closeLandingScanner()">Chiudi</button></div>
+  </div>
+</div>
+<script>
+let landingQrScanner = null;
+function openLandingScanner(){
+  const modal=document.getElementById('landingScannerModal');
+  modal.classList.add('active');
+  modal.setAttribute('aria-hidden','false');
+  const status=document.getElementById('landingScannerStatus');
+  status.textContent='Avvio fotocamera…';
+  setTimeout(()=>{
+    if(typeof Html5Qrcode==='undefined'){status.textContent='Scanner non disponibile. Ricarica la pagina.';return;}
+    landingQrScanner=new Html5Qrcode('landingScannerReader');
+    landingQrScanner.start({facingMode:'environment'},{fps:10,qrbox:{width:260,height:130},formatsToSupport:[
+      Html5QrcodeSupportedFormats.EAN_13,Html5QrcodeSupportedFormats.EAN_8,
+      Html5QrcodeSupportedFormats.UPC_A,Html5QrcodeSupportedFormats.UPC_E,
+      Html5QrcodeSupportedFormats.CODE_128,Html5QrcodeSupportedFormats.CODE_39
+    ]},landingBarcodeFound,()=>{}).then(()=>{
+      status.textContent='Inquadra il codice a barre…';
+    }).catch(err=>{
+      status.textContent='Impossibile accedere alla fotocamera. Controlla i permessi del browser.';
+      console.error(err);
+    });
+  },180);
+}
+function closeLandingScanner(){
+  if(landingQrScanner){
+    const scanner=landingQrScanner;landingQrScanner=null;
+    scanner.stop().catch(()=>{}).finally(()=>scanner.clear());
+  }
+  const modal=document.getElementById('landingScannerModal');
+  modal.classList.remove('active');modal.setAttribute('aria-hidden','true');
+}
+function landingBarcodeFound(raw){
+  const code=String(raw||'').trim().replace(/\s/g,'');
+  let catalog=[];
+  try{catalog=JSON.parse(localStorage.getItem('catalogatore_data')||'[]');}catch(e){}
+  const idItem=catalog.find(item=>String(item.ID||'')===code);
+  if(idItem){closeLandingScanner();location.href='tubuk.html?id='+encodeURIComponent(code);return;}
+  const isbn=code.replace(/[^0-9X]/gi,'');
+  if((isbn.length===10||isbn.length===13) && (isbn.length!==13 || /^(978|979)/.test(isbn))){
+    closeLandingScanner();
+    const book=catalog.find(item=>String(item.isbn||'').replace(/[^0-9X]/gi,'')===isbn);
+    if(book){location.href='tubuk.html?isbn='+encodeURIComponent(isbn);}
+    else{location.href='https://openlibrary.org/isbn/'+encodeURIComponent(isbn);}
+    return;
+  }
+  document.getElementById('landingScannerStatus').textContent='Codice non riconosciuto come ISBN o ID TUBUK.';
+}
+document.getElementById('landingScannerModal').addEventListener('click',e=>{
+  if(e.target.id==='landingScannerModal')closeLandingScanner();
+});
+</script>
 </body>
 </html>
