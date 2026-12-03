@@ -331,7 +331,7 @@ function refreshTable(items){
             members.forEach(item => wrap.appendChild(makeRow(item)));
             container.appendChild(wrap);
         }
-        if(settings.viewMode === 'grid'){
+        if(settings.viewMode === 'grid' && members.length % 2 === 1){
             const groupBreak=document.createElement('div');
             groupBreak.className='catalog-grid-group-break';
             groupBreak.setAttribute('aria-hidden','true');
