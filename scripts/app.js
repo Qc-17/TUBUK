@@ -122,24 +122,7 @@ function switchPage(page) {
     ['catalog','open'].forEach(name =>
         document.getElementById('page'+name.charAt(0).toUpperCase()+name.slice(1)).classList.toggle('active', page===name)
     );
-    const add=document.getElementById('btnAddItem');
-    const open=document.getElementById('btnOpenCatalog');
-    const prefs=document.getElementById('btnSettings');
-    if(page==='catalog'){
-        add.style.display=''; open.style.display=''; prefs.style.display='';
-        open.textContent='↗ Open'; open.onclick=()=>switchPage('open');
-        prefs.textContent='⚙ Impostazioni'; prefs.onclick=openSettingsModal;
-        document.getElementById('mainTitle').textContent='TUBUK';
-    } else if(page==='open'){
-        add.style.display='none'; prefs.style.display='none'; open.style.display='';
-        open.textContent='← Catalogo'; open.onclick=()=>switchPage('catalog');
-        document.getElementById('mainTitle').textContent='Open TUBUK';
-    } else {
-        add.style.display='none'; open.style.display='none'; prefs.style.display='';
-        prefs.textContent='← Catalogo'; prefs.onclick=()=>switchPage('catalog');
-        document.getElementById('mainTitle').textContent='TUBUK';
-        updateSettingsUI();
-    }
+    document.getElementById('mainTitle').textContent = page==='open' ? 'Open TUBUK' : 'TUBUK';
 }
 
 // ─── ID a 14 CIFRE ────────────────────────────────────────────
@@ -1037,3 +1020,4 @@ function setField(id, value){
 
 // ─── INIT ─────────────────────────────────────────────────────
 loadData();
+if(new URLSearchParams(window.location.search).get('open')==='1') switchPage('open');
