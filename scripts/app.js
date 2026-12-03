@@ -440,6 +440,12 @@ function makeRow(item){
             row.appendChild(iconHolder.firstElementChild);
         }
         row.append(titleLine,fieldsWrap);
+        if(detailMode && item.ID){
+            const barcode=document.createElement('div');
+            barcode.className='detail-barcode-wrap';
+            barcode.innerHTML=createIdBarcode(item.ID);
+            if(barcode.innerHTML) row.appendChild(barcode);
+        }
         const selection = document.createElement('span');
         selection.className = 'selection-checkbox';
         row.appendChild(selection);
