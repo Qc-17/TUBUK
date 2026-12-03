@@ -649,6 +649,10 @@ body.light-theme .no-color { background:var(--bg-secondary); color:var(--text-pr
 }
 .settings-card .fg:last-child { margin-bottom:0; }
 .settings-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.transfer-group + .transfer-group { margin-top:17px; padding-top:15px; border-top:1px solid var(--line); }
+.transfer-group h4 { margin:0 0 9px; color:var(--text-secondary); font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+.transfer-group .settings-actions { gap:8px; }
+@media(max-width:420px) { .settings-actions { grid-template-columns:1fr; } }
 .settings-actions .btn-full { display:flex; align-items:center; justify-content:space-between; margin:0; }
 .settings-actions .import-label { position:relative; cursor:pointer; }
 .settings-actions .import-label input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
