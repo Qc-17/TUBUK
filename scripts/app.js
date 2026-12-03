@@ -344,7 +344,7 @@ function createIdBarcode(value){
         '8':'211211211','9':'112211211','*':'121121211'
     };
     const text=String(value||'');
-    if(!/^\\d+$/.test(text)) return '';
+    if(!/^\d+$/.test(text)) return '';
     const encoded='*'+text+'*';
     const narrow=1,wide=2.4,barHeight=34;
     let x=5,bars='';
