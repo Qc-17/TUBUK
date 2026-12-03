@@ -62,10 +62,19 @@
     const rows=[['Tipologia','Titolo','Autore / Artista','Anno','Editore / Etichetta','Genere','Lingua','Stato','ID','ISBN','Pagine','Numero','Titolo albo','Note']];
     data.forEach(x=>rows.push(['tipologia','titolo','autore','anno','casa','genere','lingua','stato','ID','isbn','pagine','numero','titoloAlbo','note'].map(k=>k==='anno'?clean(x[k])+(x.ac?' a.C.':''):clean(x[k]))));
     const xmlEscape=value=>String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+    const summaryRows=[['Indicatore','Valore'],['Elementi complessivi',data.length],['Tipologie presenti',types.length],['Autori / artisti distinti',authors.length],['Editori / etichette',publishers.length],['Completezza media',averageCompleteness+'%'],['Anno medio (senza a.C.)',avgYear],['Intervallo cronologico',minYear===null?'—':minYear+'–'+maxYear]];
+    const addDistribution=(label,entries)=>{summaryRows.push([label,'Elementi']);entries.forEach(([name,count])=>summaryRows.push([name,count]));};
+    addDistribution('Distribuzione per tipologia',types);
+    addDistribution('Distribuzione per stato',states);
+    addDistribution('Autori / artisti',authors);
+    addDistribution('Editori / etichette',publishers);
+    addDistribution('Generi',genres);
+    addDistribution('Lingue',languages);
+    addDistribution('Decenni',decades);
+    const sheetXml=(name,values)=>'<Worksheet ss:Name="'+name+'"><Table>'+values.map(row=>'<Row>'+row.map(value=>'<Cell><Data ss:Type="String">'+xmlEscape(value)+'</Data></Cell>').join('')+'</Row>').join('')+'</Table></Worksheet>';
     const xml='<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?>'+
       '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">'+
-      '<Worksheet ss:Name="Statistiche"><Table>'+rows.map(row=>'<Row>'+row.map(value=>'<Cell><Data ss:Type="String">'+xmlEscape(value)+'</Data></Cell>').join('')+'</Row>').join('')+
-      '</Table></Worksheet></Workbook>';
+      sheetXml('Statistiche',summaryRows)+sheetXml('Catalogo',rows)+'</Workbook>';
     const blob=new Blob(['\\ufeff',xml],{type:'application/vnd.ms-excel;charset=utf-8;'});
     const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='tubuk-statistiche.xls';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
