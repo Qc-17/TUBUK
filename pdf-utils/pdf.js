@@ -1,4 +1,4 @@
-/* Cataloghoo PDF utilities
+/* TUBUK PDF utilities
  * Separated from index.html. Requires jsPDF and the app globals declared by index.html.
  */
 
@@ -46,7 +46,7 @@ function buildGridPDF(items, title, colorize) {
     doc.text(title, pw/2, 14, {align:'center'});
     doc.setFontSize(8);
     doc.setTextColor(120,120,120);
-    doc.text(`Cataloghoo  ·  ${items.length} elementi  ·  ${new Date().toLocaleDateString('it-IT')}`, pw/2, 20, {align:'center'});
+    doc.text(`TUBUK  ·  ${items.length} elementi  ·  ${new Date().toLocaleDateString('it-IT')}`, pw/2, 20, {align:'center'});
 
     // ── Calcola colonne basate sui dati reali
     const cols = buildPdfColumns(items);
@@ -193,8 +193,8 @@ function downloadPDF(){
     if(!catalog.length){ alert('Catalogo vuoto.'); return; }
     try {
         const items = sortCatalog(catalog);
-        const doc = buildGridPDF(items, 'CATALOGHOO', settings.colorize);
-        if(doc) doc.save('cataloghoo.pdf');
+        const doc = buildGridPDF(items, 'TUBUK', settings.colorize);
+        if(doc) doc.save('tubuk.pdf');
     } catch(err){ alert('Errore PDF:\n'+err.message); }
 }
 
@@ -202,7 +202,7 @@ function downloadOpenPDF(){
     if(!ocCatalog.length){ alert('Catalogo vuoto'); return; }
     try {
         const items = ocCatalog.slice().sort((a,b)=>(a.titolo||'').localeCompare(b.titolo||''));
-        const doc = buildGridPDF(items, 'CATALOGHOO — Open', true);
-        if(doc) doc.save('cataloghoo-open.pdf');
+        const doc = buildGridPDF(items, 'TUBUK — Open', true);
+        if(doc) doc.save('tubuk-open.pdf');
     } catch(e){ alert('Errore: '+e.message); }
 }
