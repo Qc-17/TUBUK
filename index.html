@@ -103,65 +103,55 @@
 </div>
 </div>
 
-<!-- IMPOSTAZIONI -->
-<div id="settingsModal" class="modal">
-<div class="modal-content">
-    <div class="modal-header">⚙ Impostazioni</div>
-    <div class="fg">
-        <label for="themeSelect">Aspetto</label>
-        <select id="themeSelect" onchange="setTheme(this.value)">
-            <option value="you">Material You</option>
-            <option value="m3">Material 3</option>
-            <option value="minimal">Minimal</option>
-            <option value="pastel">Soft Pastel</option>
-            <option value="editorial">Editorial</option>
-        </select>
-        <div class="hint">Scegli la palette che preferisci. La scelta viene salvata automaticamente.</div>
+<!-- PAGINA IMPOSTAZIONI -->
+<div class="page settings-page" id="pageSettings">
+    <div class="settings-intro">
+        <span class="eyebrow">PERSONALIZZAZIONE</span>
+        <h2>Impostazioni</h2>
+        <p>Adatta Cataloghoo al tuo modo di organizzare le collezioni.</p>
     </div>
-    <hr class="sep" style="margin-top:4px">
-    <div class="fg">
-        <label>Ordina per</label>
-        <select id="orderField">
-            <option value="titolo">Titolo</option>
-            <option value="autore">Autore / Artista</option>
-            <option value="anno">Anno</option>
-            <option value="casa">Editore / Etichetta</option>
-            <option value="tipologia">Tipologia</option>
-        </select>
+    <div class="settings-grid">
+        <section class="settings-card settings-appearance">
+            <div class="settings-card-heading"><span class="settings-icon">◐</span><div><h3>Aspetto</h3><p>Scegli lo stile visivo del catalogo.</p></div></div>
+            <div class="fg">
+                <label for="themeSelect">Tema</label>
+                <select id="themeSelect" onchange="setTheme(this.value)">
+                    <option value="you">Material You</option><option value="m3">Material 3</option>
+                    <option value="minimal">Minimal</option><option value="pastel">Soft Pastel</option>
+                    <option value="editorial">Editorial</option>
+                </select>
+                <div class="hint">La scelta viene salvata automaticamente.</div>
+            </div>
+        </section>
+        <section class="settings-card">
+            <div class="settings-card-heading"><span class="settings-icon">↕</span><div><h3>Ordinamento</h3><p>Decidi come disporre gli elementi.</p></div></div>
+            <div class="fg"><label for="orderField">Ordina per</label><select id="orderField">
+                <option value="titolo">Titolo</option><option value="autore">Autore / Artista</option>
+                <option value="anno">Anno</option><option value="casa">Editore / Etichetta</option>
+                <option value="tipologia">Tipologia</option>
+            </select></div>
+            <div class="fg"><label for="orderType">Verso</label><select id="orderType">
+                <option value="alfabetico">A → Z</option><option value="antialfabetico">Z → A</option>
+            </select></div>
+        </section>
+        <section class="settings-card">
+            <div class="settings-card-heading"><span class="settings-icon">⚙</span><div><h3>Visualizzazione</h3><p>Gestisci le informazioni mostrate.</p></div></div>
+            <div class="switch-group"><div><strong>Colori per tipologia</strong><small>Riconosci subito libri, fumetti e altri supporti.</small></div><label class="switch"><input type="checkbox" id="colorizeSwitch" checked><span class="slider"></span></label></div>
+            <div class="switch-group"><div><strong>Raggruppamento automatico</strong><small>Raggruppa serie, artisti, registi e autori.</small></div><label class="switch"><input type="checkbox" id="groupSwitch" checked><span class="slider"></span></label></div>
+        </section>
+        <section class="settings-card">
+            <div class="settings-card-heading"><span class="settings-icon">⇧</span><div><h3>Esportazione</h3><p>Porta con te una copia del tuo catalogo.</p></div></div>
+            <div class="settings-actions">
+                <button class="btn-full" onclick="downloadPDF()">Scarica PDF <span>↗</span></button>
+                <button class="btn-full sec" onclick="downloadTXT()">Scarica TXT <span>↗</span></button>
+                <button class="btn-full sec" onclick="copyCatalog()">Copia catalogo <span>⧉</span></button>
+                <button class="btn-full" onclick="exportJSON()">Esporta backup JSON <span>↓</span></button>
+                <label class="btn-full sec import-label">Importa backup JSON <span>↑</span><input type="file" id="importFile" accept=".json" onchange="importJSON(event)"></label>
+            </div>
+            <p class="info-text">Il backup JSON è leggibile e modificabile. Conservalo in un luogo sicuro.</p>
+        </section>
     </div>
-    <div class="fg">
-        <label>Verso</label>
-        <select id="orderType">
-            <option value="alfabetico">A → Z</option>
-            <option value="antialfabetico">Z → A</option>
-        </select>
-    </div>
-    <div class="switch-group">
-        <label>Colori per tipologia</label>
-        <label class="switch"><input type="checkbox" id="colorizeSwitch" checked><span class="slider"></span></label>
-    </div>
-    <div class="switch-group">
-        <label>Raggruppamento automatico</label>
-        <label class="switch"><input type="checkbox" id="groupSwitch" checked><span class="slider"></span></label>
-    </div>
-    <div class="info-text" style="margin-top:-6px">Raggruppa serie, artisti, registi e autori. Clicca ▶ per espandere.</div>
-    <hr class="sep">
-    <button class="btn-full" onclick="downloadPDF()">📄 Scarica PDF</button>
-    <button class="btn-full sec" onclick="downloadTXT()">📃 Scarica TXT</button>
-    <button class="btn-full sec" onclick="copyCatalog()">📋 Copia catalogo</button>
-    <hr class="sep">
-    <button class="btn-full" onclick="exportJSON()">💾 Esporta .json</button>
-    <label class="btn-full sec" style="cursor:pointer">
-        📥 Importa .json
-        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)">
-    </label>
-    <div class="info-text">Backup in formato JSON, leggibile e modificabile.</div>
-    <hr class="sep">
-    <div class="btn-row">
-        <button class="btn-secondary" onclick="closeModal('settingsModal')">Annulla</button>
-        <button class="btn-primary" onclick="applySettings()">Applica e chiudi</button>
-    </div>
-</div>
+    <div class="settings-bottom"><span>Le modifiche alle preferenze vengono salvate sul dispositivo.</span><button class="btn-primary" onclick="applySettings()">Salva impostazioni</button></div>
 </div>
 
 <!-- FILTRO -->
@@ -344,21 +334,26 @@ let ocCatalogOwner = '';
 
 // ─── PAGE SWITCH ──────────────────────────────────────────────
 function switchPage(page) {
-    document.getElementById('pageCatalog').classList.toggle('active', page === 'catalog');
-    document.getElementById('pageOpen').classList.toggle('active', page === 'open');
-
-    if (page === 'open') {
-        document.getElementById('btnAddItem').style.display = 'none';
-        document.getElementById('btnOpenCatalog').textContent = '← Catalogo';
-        document.getElementById('btnOpenCatalog').onclick = () => switchPage('catalog');
-        document.getElementById('btnSettings').style.display = 'none';
-        document.getElementById('mainTitle').textContent = '📖 Open Cataloghoo';
+    ['catalog','open','settings'].forEach(name =>
+        document.getElementById('page'+name.charAt(0).toUpperCase()+name.slice(1)).classList.toggle('active', page===name)
+    );
+    const add=document.getElementById('btnAddItem');
+    const open=document.getElementById('btnOpenCatalog');
+    const prefs=document.getElementById('btnSettings');
+    if(page==='catalog'){
+        add.style.display=''; open.style.display=''; prefs.style.display='';
+        open.textContent='↗ Open'; open.onclick=()=>switchPage('open');
+        prefs.textContent='⚙ Impostazioni'; prefs.onclick=openSettingsModal;
+        document.getElementById('mainTitle').textContent='Cataloghoo';
+    } else if(page==='open'){
+        add.style.display='none'; prefs.style.display='none'; open.style.display='';
+        open.textContent='← Catalogo'; open.onclick=()=>switchPage('catalog');
+        document.getElementById('mainTitle').textContent='Open Cataloghoo';
     } else {
-        document.getElementById('btnAddItem').style.display = '';
-        document.getElementById('btnOpenCatalog').textContent = '🌐 Open';
-        document.getElementById('btnOpenCatalog').onclick = () => switchPage('open');
-        document.getElementById('btnSettings').style.display = '';
-        document.getElementById('mainTitle').textContent = 'Cataloghoo';
+        add.style.display='none'; open.style.display='none'; prefs.style.display='';
+        prefs.textContent='← Catalogo'; prefs.onclick=()=>switchPage('catalog');
+        document.getElementById('mainTitle').textContent='Cataloghoo';
+        updateSettingsUI();
     }
 }
 
@@ -700,7 +695,7 @@ document.getElementById('editForm').onsubmit=function(e){
 };
 
 // ─── IMPOSTAZIONI ─────────────────────────────────────────────
-function openSettingsModal(){ updateSettingsUI(); openModal('settingsModal'); }
+function openSettingsModal(){ switchPage('settings'); }
 function updateSettingsUI(){
     document.getElementById('themeSelect').value=settings.theme||'you';
     document.getElementById('orderField').value=settings.orderField;
@@ -714,7 +709,7 @@ function applySettings(){
     settings.orderType=document.getElementById('orderType').value;
     settings.colorize=document.getElementById('colorizeSwitch').checked;
     settings.groupBy=document.getElementById('groupSwitch').checked;
-    saveSettings(); refreshTable(); closeModal('settingsModal');
+    saveSettings(); refreshTable(); switchPage('catalog');
 }
 
 // ─── FILTRO ───────────────────────────────────────────────────
