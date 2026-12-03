@@ -225,7 +225,6 @@ function loadData(){
         if(c) catalog = JSON.parse(c);
     } catch(e){ console.error(e); }
     setTheme(settings.theme === 'dark' ? 'dark' : 'light');
-    updateSettingsUI();
     refreshTable();
 }
 function saveData(){ localStorage.setItem('catalogatore_data', JSON.stringify(catalog)); saveSettings(); }
@@ -542,8 +541,9 @@ document.getElementById('editForm').onsubmit=function(e){
 };
 
 // ─── IMPOSTAZIONI ─────────────────────────────────────────────
-function openSettingsModal(){ switchPage('settings'); }
+function openSettingsModal(){ window.location.href = 'settings.html'; }
 function updateSettingsUI(){
+    if(!document.getElementById('orderField')) return;
     setTheme(settings.theme === 'dark' ? 'dark' : 'light');
     document.getElementById('orderField').value=settings.orderField;
     document.getElementById('orderType').value=settings.orderType;
