@@ -163,8 +163,6 @@ $('registerForm').addEventListener('submit', async event => {
   if (data.session) {
     status('registerStatus', 'Account creato! Il tuo nome utente è @' + username + '. Puoi già accedere alla sezione Aggiorna catalogo.', 'success');
   } else {
-    status('registerStatus', 'Account creato. Puoi accedere subito con email e password. Il tuo nome utente è @' + username + '.', 'success');
-  } else {
     status('registerStatus', 'Supabase sta ancora richiedendo la conferma email. Per consentire l’accesso immediato occorre disattivare “Confirm email” nelle impostazioni del provider Email del progetto.', 'error');
   }
   $('registerForm').reset();
