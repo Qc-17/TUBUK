@@ -44,3 +44,17 @@ body.online-page{margin:0;background:var(--online-paper);color:var(--online-ink)
 .online-footer{text-align:center;border-top:1px solid var(--online-line);padding:22px;color:var(--online-muted);font-size:11px}
 .online-footer a{color:inherit}
 @media(max-width:620px){.online-shell{margin:30px auto 48px}.online-grid{grid-template-columns:1fr;gap:11px}.online-tile{min-height:145px;padding:18px}.online-page-head{flex-direction:column-reverse}.online-card{padding:17px}.online-top{height:60px}.online-brand span{display:none}}
+
+/* Scheda account pubblico */
+.online-account{padding:0;overflow:hidden;border-color:#dfe5f0;box-shadow:0 12px 32px #172b570d}
+.account-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 23px 18px;background:linear-gradient(125deg,#f7f9ff,#fff 72%);border-bottom:1px solid var(--online-line)}
+.account-eyebrow{display:block;color:var(--online-blue);font-size:9px;font-weight:850;letter-spacing:.18em;margin-bottom:8px}
+.account-identity h2{font-size:clamp(23px,4vw,30px);letter-spacing:-.045em;line-height:1.1;margin:0;color:var(--online-ink);overflow-wrap:anywhere}
+.account-display-name{margin:6px 0 0!important;color:var(--online-muted);font-size:13px!important}
+.account-count{flex:0 0 auto;min-width:76px;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #dfe6f5;border-radius:14px;background:#fff;color:var(--online-ink)}
+.account-count strong{font-size:25px;line-height:1;font-weight:800;letter-spacing:-.05em}.account-count span{font-size:10px;color:var(--online-muted);margin-top:5px}
+.account-contact{justify-content:space-between;margin:17px 22px 0;padding:13px 15px;background:#f4f6fb;border:1px solid #e8edf6;gap:12px}
+.account-contact>div{display:grid;gap:5px;min-width:0}.account-contact-label{font-size:9px;letter-spacing:.13em;font-weight:850;color:var(--online-muted)}
+.account-contact a{overflow-wrap:anywhere;text-decoration:none}.account-contact a:hover{text-decoration:underline}.account-mail-icon{font-size:18px;color:var(--online-blue);flex:0 0 auto}
+.account-actions{padding:0 22px 21px;margin-top:16px}.account-actions button{min-width:190px}
+@media(max-width:480px){.account-heading{padding:18px 16px}.account-count{min-width:64px;min-height:64px}.account-contact{margin:14px 16px 0}.account-actions{padding:0 16px 17px}.account-actions button{width:100%}}
