@@ -178,7 +178,7 @@ $('loginForm').addEventListener('submit', async event => {
   }
   const { data: profile, error: profileError } = await supabase
     .from('profiles')
-    .select('id, username, catalog')
+    .select('id, username, catalog, hint, visible')
     .eq('id', data.user.id)
     .single();
   if (profileError) {
@@ -188,8 +188,33 @@ $('loginForm').addEventListener('submit', async event => {
   signedInProfile = profile;
   $('loggedAs').textContent = 'Account: @' + profile.username;
   $('jsonEditor').value = JSON.stringify(profile.catalog, null, 2);
+  $('settingHint').checked = profile.hint;
+  $('settingVisible').checked = profile.visible;
   $('updateArea').hidden = false;
   status('loginStatus', 'Accesso effettuato. Il catalogo attualmente online è stato caricato nell’editor.', 'success');
+});
+
+
+$('saveVisibilitySettings').addEventListener('click', async () => {
+  if (!signedInProfile) return;
+  const button = $('saveVisibilitySettings');
+  setBusy(button, true, 'Salvataggio…');
+  const { error } = await supabase
+    .from('profiles')
+    .update({
+      hint: $('settingHint').checked,
+      visible: $('settingVisible').checked,
+      updated_at: new Date().toISOString()
+    })
+    .eq('id', signedInProfile.id);
+  setBusy(button, false);
+  if (error) {
+    status('updateStatus', 'Impossibile aggiornare le preferenze: ' + error.message, 'error');
+    return;
+  }
+  signedInProfile.hint = $('settingHint').checked;
+  signedInProfile.visible = $('settingVisible').checked;
+  status('updateStatus', 'Preferenze di visibilità aggiornate.', 'success');
 });
 
 $('jsonFile').addEventListener('change', async event => {
