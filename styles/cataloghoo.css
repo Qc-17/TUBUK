@@ -1124,3 +1124,11 @@ body.dark-theme {
     .catalog-strip .catalog-row > div:first-of-type { grid-column:2; }
     .catalog-strip .catalog-row .selection-checkbox { grid-column:3; }
 }
+
+/* Align table headings with the optional leading type icon. */
+#pageCatalog .table-header {
+    grid-template-columns:24px minmax(180px,2fr) minmax(120px,1.3fr) 76px minmax(130px,1.2fr) minmax(100px,1fr) 18px;
+}
+.catalog-grid .group-header,
+.catalog-grid .group-children { grid-column:1 / -1; }
+.catalog-grid .group-children { display:contents; }
