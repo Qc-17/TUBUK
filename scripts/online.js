@@ -63,7 +63,7 @@ async function searchCatalog(username) {
     return;
   }
   const { data, error } = await supabase
-    .from('profiles')
+    .from('catalogs_public')
     .select('username, display_name, visible, catalog')
     .eq('username', clean)
     .maybeSingle();
@@ -88,7 +88,7 @@ $('loadDirectory').addEventListener('click', async () => {
   const directory = $('directory');
   directory.replaceChildren();
   const { data, error } = await supabase
-    .from('profiles')
+    .from('catalogs_public')
     .select('username, display_name, visible')
     .eq('hint', true)
     .order('username')
