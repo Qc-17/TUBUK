@@ -283,7 +283,7 @@ function refreshTable(items){
     }
 
     if(!settings.groupBy){
-        document.getElementById('tableHeader').style.display = settings.viewMode === 'strip' ? 'grid' : 'none';
+        document.getElementById('tableHeader').style.display = 'none';
         data.forEach(item => container.appendChild(makeRow(item)));
         return;
     }
@@ -401,7 +401,6 @@ function makeRow(item){
             fieldsWrap.appendChild(cell);
         });
 
-        row.appendChild(document.createTextNode(''));
         if(icon){
             const iconHolder = document.createElement('span');
             iconHolder.innerHTML = icon;
