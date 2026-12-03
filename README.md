@@ -1,7 +1,7 @@
 # TUBUK
 
 **Your personal catalogue.**  
-A simple space to organize books, comics, magazines, music, films and other collections.
+A simple, local-first space to organize books, comics, magazines, music, films and other collections.
 
 ## Features
 
@@ -11,20 +11,29 @@ A simple space to organize books, comics, magazines, music, films and other coll
 - Light and dark appearance
 - Responsive interface for mobile and desktop
 - PDF, TXT and JSON export, plus backup import
-- Open and browse shared catalogues
+- Open and browse catalogues shared directly as files
 
 ## Getting started
 
 Open [TUBUK](https://qc-17.github.io/TUBUK/) in your browser and start adding items.
 
-Your catalogue and preferences are stored locally in the browser. Export a JSON backup before changing device or browser.
+Your catalogue and preferences are stored locally in your browser. Export a JSON or encrypted .cic backup regularly, especially before changing device or browser.
+
+## Sharing a catalogue
+
+1. In TUBUK, open **Settings** and choose **Export JSON backup**.
+2. Send the downloaded file as an email attachment or through another file-sharing service you choose.
+3. The recipient can inspect it with [Open TUBUK](https://qc-17.github.io/TUBUK/open.html).
+4. To add the received catalogue to their own collection, they can import the JSON file from Settings. Importing replaces the catalogue currently stored on that device, so they should export a backup first.
+
+TUBUK does not host online catalogues, manage user accounts, collect email addresses or send messages. Email and file transfer are handled directly by each user through their chosen provider.
 
 ---
 
 # TUBUK
 
 **Il tuo catalogo personale.**  
-Uno spazio semplice per organizzare libri, fumetti, riviste, musica, film e altre collezioni.
+Uno spazio semplice e locale per organizzare libri, fumetti, riviste, musica, film e altre collezioni.
 
 ## Funzionalità
 
@@ -34,13 +43,22 @@ Uno spazio semplice per organizzare libri, fumetti, riviste, musica, film e altr
 - Modalità chiara e scura
 - Interfaccia adattiva per smartphone e desktop
 - Esportazione PDF, TXT e JSON, con importazione dei backup
-- Apertura e consultazione di cataloghi condivisi
+- Apertura e consultazione di cataloghi condivisi direttamente come file
 
 ## Per iniziare
 
 Apri [TUBUK](https://qc-17.github.io/TUBUK/) nel browser e inizia ad aggiungere elementi.
 
-Il catalogo e le preferenze vengono salvati localmente nel browser. Esporta un backup JSON prima di cambiare dispositivo o browser.
+Il catalogo e le preferenze vengono salvati localmente nel browser. Esporta periodicamente un backup JSON o .cic, soprattutto prima di cambiare dispositivo o browser.
+
+## Condividere un catalogo
+
+1. In TUBUK, apri **Impostazioni** e scegli **Esporta backup JSON**.
+2. Invia il file scaricato come allegato email o tramite un altro servizio di trasferimento scelto da te.
+3. Il destinatario può consultarlo con [Open TUBUK](https://qc-17.github.io/TUBUK/open.html).
+4. Per aggiungerlo alla propria raccolta, può importare il file JSON dalle impostazioni. L'importazione sostituisce il catalogo presente sul dispositivo: è consigliabile esportare prima una copia di sicurezza.
+
+TUBUK non ospita cataloghi online, non gestisce account, non raccoglie indirizzi email e non invia messaggi. La posta elettronica e il trasferimento dei file sono gestiti direttamente da ciascun utente tramite il servizio che preferisce.
 
 ---
 
