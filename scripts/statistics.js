@@ -61,8 +61,12 @@
     if(!data.length){alert('Il catalogo è vuoto.');return;}
     const rows=[['Tipologia','Titolo','Autore / Artista','Anno','Editore / Etichetta','Genere','Lingua','Stato','ID','ISBN','Pagine','Numero','Titolo albo','Note']];
     data.forEach(x=>rows.push(['tipologia','titolo','autore','anno','casa','genere','lingua','stato','ID','isbn','pagine','numero','titoloAlbo','note'].map(k=>k==='anno'?clean(x[k])+(x.ac?' a.C.':''):clean(x[k]))));
-    const xml='\ufeff<html><head><meta charset="UTF-8"></head><body><table border="1">'+rows.map((r,i)=>'<tr>'+r.map(v=>'<'+(i===0?'th':'td')+'>'+esc(v)+'</'+(i===0?'th':'td')+'>').join('')+'</tr>').join('')+'</table></body></html>';
-    const blob=new Blob([xml],{type:'application/vnd.ms-excel;charset=utf-8;'});
+    const xmlEscape=value=>String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+    const xml='<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?>'+
+      '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">'+
+      '<Worksheet ss:Name="Statistiche"><Table>'+rows.map(row=>'<Row>'+row.map(value=>'<Cell><Data ss:Type="String">'+xmlEscape(value)+'</Data></Cell>').join('')+'</Row>').join('')+
+      '</Table></Worksheet></Workbook>';
+    const blob=new Blob(['\\ufeff',xml],{type:'application/vnd.ms-excel;charset=utf-8;'});
     const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='tubuk-statistiche.xls';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   function exportPdf(){
