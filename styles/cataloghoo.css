@@ -1425,3 +1425,46 @@ body:not(.settings-document) #btnSettings {
 @media(max-width:380px) {
     .catalog-detail-fields { grid-template-columns:1fr; }
 }
+
+
+/* Correzione definitiva layout Striscia: neutralizza le vecchie colonne della tabella. */
+.catalog-strip .catalog-row.catalog-strip-row {
+    grid-template-columns:24px minmax(0,1fr) 18px !important;
+    grid-template-areas:"icon title select" "icon fields select" !important;
+}
+.catalog-strip .catalog-strip-row > .type-icon {
+    grid-area:icon !important;
+    grid-column:1 !important;
+    grid-row:1 / span 2 !important;
+}
+.catalog-strip .catalog-strip-row > .strip-title {
+    grid-area:title !important;
+    grid-column:2 !important;
+    grid-row:1 !important;
+    display:flex !important;
+    min-width:0 !important;
+    width:100%;
+}
+.catalog-strip .catalog-strip-row > .strip-fields {
+    grid-area:fields !important;
+    grid-column:2 !important;
+    grid-row:2 !important;
+    display:flex !important;
+    min-width:0 !important;
+    width:100%;
+}
+.catalog-strip .catalog-strip-row > .selection-checkbox {
+    grid-area:select !important;
+    grid-column:3 !important;
+    grid-row:1 / span 2 !important;
+}
+.catalog-strip .catalog-strip-row > div:nth-of-type(n) {
+    display:flex !important;
+    min-width:0;
+}
+@media(max-width:760px) {
+    .catalog-strip .catalog-row.catalog-strip-row {
+        grid-template-columns:20px minmax(0,1fr) 18px !important;
+        grid-template-areas:"icon title select" "icon fields select" !important;
+    }
+}
