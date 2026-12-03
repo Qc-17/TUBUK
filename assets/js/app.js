@@ -495,7 +495,7 @@ function showDetail(item){
         if(f.key==='numeri') return;
         let v=item[f.key]||'';
         if(f.key==='anno'&&item.ac) v+=' a.C.';
-        if(v||f.required) html+=`<div class="detail-row"><strong>${f.label}:</strong><span>${v}</span></div>`;
+        if(v||f.required) html+=`<div class="detail-row"><strong>${escHtml(f.label)}:</strong><span>${escHtml(v)}</span></div>`;
     });
     document.getElementById('detailInfo').innerHTML=html;
     openModal('detailModal');
@@ -526,7 +526,7 @@ function rebuildForm(){
             container.innerHTML+=`<div class="optional-section"><div class="section-label">Campi opzionali</div>`;
         }
         if(f.type==='anno'){
-            container.innerHTML+=`<div class="fg"><label>${f.label}</label>
+            container.innerHTML+=`<div class="fg"><label>${escHtml(f.label)}</label>
                 <input type="text" id="field_anno" inputmode="numeric" maxlength="10" value="${editingItem?editingItem.anno||'':''}"></div>
                 <div class="fg"><div class="checkbox-row">
                 <input type="checkbox" id="field_ac" ${editingItem&&editingItem.ac?'checked':''}><label for="field_ac" style="margin:0">a.C.</label></div></div>`;
@@ -534,7 +534,7 @@ function rebuildForm(){
         }
         if(f.type==='numeri'){
             if(editingItem) return;
-            container.innerHTML+=`<div class="fg"><label>${f.label}</label>
+            container.innerHTML+=`<div class="fg"><label>${escHtml(f.label)}</label>
                 <input type="text" id="field_numeri" placeholder="Es. 1-15,17-19" value="">
                 <div class="hint" style="white-space:pre-line">${f.hint}</div>
                 <div class="hint" id="numeri_count" style="color:var(--accent);margin-top:4px"></div>
@@ -548,7 +548,7 @@ function rebuildForm(){
         else inp=`<input type="text" id="field_${f.key}" value="${editingItem?(editingItem[f.key]||'').replace(/"/g,'&quot;'):''}" ${f.required?'required':''}>`;
         const fetchBtn = (f.key==='isbn' && tipo==='Libro') ?
             `<button type="button" class="isbn-fetch-btn" onclick="fetchByIsbnField()" title="Cerca info libro">🔍 Cerca</button>` : '';
-        container.innerHTML+=`<div class="fg"><label>${f.label}${f.required?' *':''}${fetchBtn}</label>${inp}${f.hint&&f.type!=='numeri'?`<div class="hint">${f.hint}</div>`:''}</div>`;
+        container.innerHTML+=`<div class="fg"><label>${escHtml(f.label)}${f.required?' *':''}${fetchBtn}</label>${inp}${f.hint&&f.type!=='numeri'?`<div class="hint">${f.hint}</div>`:''}</div>`;
     });
     if(optOpen) container.innerHTML+='</div>';
 

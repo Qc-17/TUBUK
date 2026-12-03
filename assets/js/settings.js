@@ -52,10 +52,11 @@
     }
     body.innerHTML=content;
     $('typeWizardBack').hidden=s.step===0;
+    $('typeWizardNext').hidden=s.step===2;
     $('typeWizardNext').textContent=s.step===6?'Crea tipologia':'Avanti';
     if(s.step===2){
-      $('typeAddFieldsNo').onclick=()=>{s.step=4;renderTypeWizard();};
-      $('typeAddFieldsYes').onclick=()=>{s.step=3;renderTypeWizard();};
+      $('typeAddFieldsNo').onclick=()=>{s.skippedAdding=true;s.step=4;renderTypeWizard();};
+      $('typeAddFieldsYes').onclick=()=>{s.skippedAdding=false;s.step=3;renderTypeWizard();};
     }
     if(s.step===3){
       $('addNewField').onclick=()=>{
@@ -70,7 +71,7 @@
     }
   }
   function openTypeWizard(){
-    typeWizard={step:0,name:'',fields:[{...BASE_FIELDS[0],required:true}],icon:'bi-box'};
+    typeWizard={step:0,name:'',fields:[{...BASE_FIELDS[0],required:true}],icon:'bi-box',skippedAdding:false};
     $('typeWizardModal').classList.add('active');
     renderTypeWizard();
   }
@@ -111,7 +112,7 @@
   }
   $('addCustomTypeButton').addEventListener('click',openTypeWizard);
   $('typeWizardCancel').addEventListener('click',closeTypeWizard);
-  $('typeWizardBack').addEventListener('click',()=>{if(typeWizard&&typeWizard.step>0){typeWizard.step--;renderTypeWizard();}});
+  $('typeWizardBack').addEventListener('click',()=>{if(typeWizard&&typeWizard.step>0){typeWizard.step=(typeWizard.step===4&&typeWizard.skippedAdding)?2:typeWizard.step-1;renderTypeWizard();}});
   $('typeWizardNext').addEventListener('click',advanceTypeWizard);
   renderCustomTypes();
   function save(){ localStorage.setItem(KEY,JSON.stringify(settings)); }
