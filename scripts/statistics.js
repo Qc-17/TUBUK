@@ -22,7 +22,7 @@
   const completeness=completenessKeys.map(key=>({key,count:data.filter(x=>clean(x[key])).length}));
   const missing=data.reduce((sum,item)=>sum+completenessKeys.filter(k=>!clean(item[k])).length,0);
   const averageCompleteness=data.length?Math.round(completeness.reduce((s,x)=>s+x.count,0)/(data.length*completenessKeys.length)*100):0;
-  const yearValues=data.map(x=>parseInt(x.anno,10)).filter(n=>Number.isFinite(n)&&n>0&&!data.find(x=>parseInt(x.anno,10)===n&&x.ac));
+  const yearValues=data.filter(x=>!x.ac).map(x=>parseInt(x.anno,10)).filter(n=>Number.isFinite(n)&&n>0);
   const avgYear=yearValues.length?(yearValues.reduce((a,b)=>a+b,0)/yearValues.length).toFixed(0):'—';
   const minYear=yearValues.length?Math.min(...yearValues):null;
   const maxYear=yearValues.length?Math.max(...yearValues):null;
