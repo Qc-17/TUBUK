@@ -37,7 +37,8 @@
       breakdown.innerHTML='';
       return;
     }
-    const metric=(value,label)=>'<div class="insight-metric"><strong>'+value+'</strong><span>'+label+'</span></div>';
+    const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const metric=(value,label)=>'<div class="insight-metric"><strong>'+escapeHtml(value)+'</strong><span>'+escapeHtml(label)+'</span></div>';
     metrics.innerHTML=
       metric(data.length,'elementi')+
       metric(types.length,'tipologie')+
@@ -46,7 +47,7 @@
     const max=Math.max(...Object.values(counts));
     breakdown.innerHTML='<div class="insight-breakdown-title">Composizione della raccolta</div>'+
       Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([type,count])=>
-        '<div class="insight-type-row"><span>'+type+'</span><div class="insight-track"><i style="width:'+Math.round(count/max*100)+'%"></i></div><b>'+count+'</b></div>'
+        '<div class="insight-type-row"><span>'+escapeHtml(type)+'</span><div class="insight-track"><i style="width:'+Math.round(count/max*100)+'%"></i></div><b>'+count+'</b></div>'
       ).join('');
   }
   function populate(){
