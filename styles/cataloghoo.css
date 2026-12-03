@@ -1302,3 +1302,18 @@ body:not(.settings-document) #btnSettings {
     body:not(.settings-document) #btnSettings { min-height:39px; padding:8px 12px; font-size:12px; }
     .catalog-footer-actions { gap:6px; }
 }
+
+/* Trasferimento catalogo: gruppi distinti e respiro tra i comandi */
+.settings-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.transfer-group { padding:15px; border:1px solid var(--line); border-radius:14px; background:var(--bg-primary); }
+.transfer-group + .transfer-group { margin-top:14px; }
+.transfer-group h4 { margin:0 0 12px; color:var(--text-secondary); font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+.transfer-group .settings-actions { gap:10px; }
+.settings-actions .btn-full { min-height:44px; padding:11px 13px; border-radius:10px; }
+.settings-actions .import-label { position:relative; cursor:pointer; }
+.settings-actions .import-label input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+.import-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media(max-width:520px) {
+  .settings-actions,.import-actions { grid-template-columns:1fr; }
+  .transfer-group { padding:13px; }
+}
