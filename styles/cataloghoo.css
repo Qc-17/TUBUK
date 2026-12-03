@@ -1232,3 +1232,69 @@ body:not(.settings-document) .icon-btn { flex:0 0 40px; }
   body:not(.settings-document) #btnSettings { font-size:11px; padding:7px 8px; }
   body:not(.settings-document) .header-actions .header-btn { font-size:12px; }
 }
+
+
+/* Header compatto: marchio a sinistra, impostazioni a destra */
+body:not(.settings-document) .header {
+    display:flex !important;
+    justify-content:space-between;
+    align-items:center;
+    min-height:72px;
+    padding:9px 18px;
+}
+body:not(.settings-document) .brand-lockup {
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    width:52px;
+    height:52px;
+    flex:0 0 52px;
+}
+body:not(.settings-document) .brand-logo {
+    display:block !important;
+    width:38px !important;
+    height:38px !important;
+    max-width:38px;
+    max-height:38px;
+    object-fit:contain;
+}
+body:not(.settings-document) #btnSettings {
+    margin-left:auto;
+    text-decoration:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+}
+.catalog-footer-actions { display:flex; align-items:center; gap:8px; }
+.catalog-footer-actions button { min-height:38px; }
+.catalog-footer-actions .add-footer-btn { background:var(--bg-tertiary); color:var(--text-primary); }
+.catalog-footer-actions .add-footer-btn:hover { background:var(--bg-quaternary); }
+.settings-open-link {
+    display:inline-flex;
+    align-items:center;
+    margin-top:14px;
+    padding:10px 14px;
+    border-radius:10px;
+    background:var(--accent);
+    color:#fff;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:650;
+}
+.settings-open-link:hover { background:var(--accent-hover); }
+@media(max-width:760px) {
+    body:not(.settings-document) .header {
+        width:calc(100% - 20px);
+        min-height:62px;
+        margin:9px auto 14px;
+        padding:7px 12px;
+        gap:10px;
+    }
+    body:not(.settings-document) .brand-lockup { width:48px; height:48px; flex-basis:48px; }
+    body:not(.settings-document) .brand-logo {
+        width:35px !important; height:35px !important;
+        max-width:35px; max-height:35px;
+    }
+    body:not(.settings-document) #btnSettings { min-height:39px; padding:8px 12px; font-size:12px; }
+    .catalog-footer-actions { gap:6px; }
+}
