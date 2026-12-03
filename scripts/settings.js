@@ -39,6 +39,41 @@
   $('downloadTxtSettings').addEventListener('click',()=>{const data=JSON.parse(localStorage.getItem('catalogatore_data')||'[]');if(!data.length){alert('Catalogo vuoto.');return;}const lines=['TUBUK · Catalogo personale',''];data.forEach((x,i)=>lines.push((i+1)+'. '+(x.titolo||'')+'\n   Autore / Artista: '+(x.autore||'—')+'\n   Anno: '+(x.anno||'—')+'\n   Editore / Etichetta: '+(x.casa||'—')+'\n   Tipologia: '+(x.tipologia||'—')+'\n   ID: '+(x.ID||'—')+'\n'));const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tubuk.txt';a.click();URL.revokeObjectURL(a.href);});
   $('copyCatalogSettings').addEventListener('click',async()=>{const data=JSON.parse(localStorage.getItem('catalogatore_data')||'[]');const txt=data.map(x=>[x.titolo||'',x.autore||'',x.anno||'',x.casa||'',x.tipologia||'',x.ID||''].join('\t')).join('\n');try{await navigator.clipboard.writeText(txt);$('settingsFeedback').textContent='Catalogo copiato.';}catch(e){alert('Impossibile copiare il catalogo.');}});
   $('exportJsonSettings').addEventListener('click',()=>{const data=JSON.parse(localStorage.getItem('catalogatore_data')||'[]');const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tubuk-backup.json';a.click();URL.revokeObjectURL(a.href);});
-  $('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data))throw new Error('Formato non valido');localStorage.setItem('catalogatore_data',JSON.stringify(data));$('settingsFeedback').textContent='Backup importato. Torna al catalogo per visualizzarlo.';}catch(err){alert('Backup non valido: '+err.message);}e.target.value='';});
+  $('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data)||!data.every(x=>x&&typeof x==='object'&&!Array.isArray(x)))throw new Error('Formato non valido');if(!confirm('L’importazione sostituirà il catalogo attuale. Continuare?'))return;localStorage.setItem('catalogatore_data',JSON.stringify(data));$('settingsFeedback').textContent='Backup importato. Torna al catalogo per visualizzarlo.';}catch(err){alert('Backup non valido: '+err.message);}finally{e.target.value='';}});
+  function parseTxtCatalog(text){
+    const lines=text.replace(/^\\uFEFF/,'').replace(/\\r/g,'').split('\\n');
+    const items=[];let current=null;
+    const labels={
+      'autore / artista':'autore','autore':'autore','anno':'anno',
+      'editore / etichetta':'casa','casa editrice':'casa','tipologia':'tipologia','id':'ID'
+    };
+    for(const line of lines){
+      const start=line.match(/^\\s*\\d+\\.\\s*(.*)$/);
+      if(start){if(current)items.push(current);current={titolo:start[1].trim()};continue;}
+      if(!current)continue;
+      const field=line.match(/^\\s*([^:]+):\\s*(.*)$/);
+      if(!field)continue;
+      const key=labels[field[1].trim().toLowerCase()];
+      if(!key)continue;
+      const value=field[2].trim();
+      current[key]=value==='—'?'':value;
+    }
+    if(current)items.push(current);
+    if(items.length&&items.some(x=>x.titolo||x.autore||x.ID))return items;
+    const rows=lines.map(line=>line.split('\\t')).filter(row=>row.length>=5&&row.some(v=>v.trim()));
+    if(rows.length)return rows.map(row=>({titolo:row[0].trim(),autore:(row[1]||'').trim(),anno:(row[2]||'').trim(),casa:(row[3]||'').trim(),tipologia:(row[4]||'Altro').trim()||'Altro',ID:(row[5]||'').trim()}));
+    throw new Error('Nessun elemento riconosciuto. Usa un TXT esportato da TUBUK o il formato a colonne copiato dal catalogo.');
+  }
+  $('importTxtFile').addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f)return;
+    try{
+      const data=parseTxtCatalog(await f.text());
+      if(!data.length)throw new Error('Il file non contiene elementi.');
+      if(!confirm('Sono stati riconosciuti '+data.length+' elementi. L’importazione sostituirà il catalogo attuale. Continuare?'))return;
+      localStorage.setItem('catalogatore_data',JSON.stringify(data));
+      $('settingsFeedback').textContent=data.length+' elementi importati dal TXT. Torna al catalogo per visualizzarli.';
+    }catch(err){alert('Impossibile importare il TXT: '+err.message);}
+    finally{e.target.value='';}
+  });
   populate();
 })();
