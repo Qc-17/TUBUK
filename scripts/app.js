@@ -300,7 +300,7 @@ function refreshTable(items){
     }
 
     if(!settings.groupBy){
-        document.getElementById('tableHeader').style.display='grid';
+        document.getElementById('tableHeader').style.display = settings.viewMode === 'grid' ? 'none' : 'grid';
         data.forEach(item => container.appendChild(makeRow(item)));
         return;
     }
