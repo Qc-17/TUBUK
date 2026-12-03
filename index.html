@@ -14,18 +14,11 @@
 
 <!-- ═══ HEADER ═══ -->
 <header class="header">
-    <div class="brand-lockup" id="brandLockup" aria-label="TUBUK">
+    <a class="brand-lockup" id="brandLockup" href="index.html" aria-label="TUBUK">
         <img src="logo.png" alt="TUBUK" class="brand-logo">
         <h1 id="mainTitle" class="sr-only">TUBUK</h1>
-    </div>
-    <div class="header-actions" id="headerLeft">
-        <button class="header-btn" id="btnAddItem" onclick="openAddModal()">＋ Aggiungi</button>
-        <button class="header-btn sec" id="btnOpenCatalog" onclick="switchPage('open')">↗ Open</button>
-    </div>
-    <div class="header-right" id="headerRight">
-        <button class="icon-btn" id="btnTheme" onclick="toggleTheme()" aria-label="Cambia tema" title="Cambia tema">☾</button>
-        <button class="header-btn sec" id="btnSettings" onclick="openSettingsModal()">Impostazioni</button>
-    </div>
+    </a>
+    <a class="header-btn sec" id="btnSettings" href="settings.html">Impostazioni</a>
 </header>
 
 <!-- ═══ PAGINA PRINCIPALE ═══ -->
@@ -36,7 +29,10 @@
     <div class="scroll-container" id="catalogContainer"></div>
     <div class="footer" id="catalogFilterBar">
         <span class="filter-label">Catalogo</span>
-        <button onclick="openFilterModal()">⌕ Filtra</button>
+        <div class="catalog-footer-actions">
+            <button class="add-footer-btn" onclick="openAddModal()">＋ Aggiungi</button>
+            <button onclick="openFilterModal()">⌕ Filtra</button>
+        </div>
     </div>
 </div>
 
