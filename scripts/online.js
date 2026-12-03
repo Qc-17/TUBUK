@@ -141,6 +141,7 @@ $('registerForm').addEventListener('submit', async event => {
     email,
     password,
     options: {
+      emailRedirectTo: 'https://qc-17.github.io/TUBUK/online.html',
       data: {
         username,
         display_name: displayName,
