@@ -50,17 +50,36 @@
       </div>
       <div class="transfer-group">
         <h4>Importa catalogo</h4>
-        <div class="settings-actions">
+        <div class="settings-actions import-actions">
           <label class="btn-full sec import-label">Importa backup JSON <span>↑</span><input type="file" id="importFile" accept=".json"></label>
-          <label class="btn-full sec import-label">Importa catalogo TXT <span>↑</span><input type="file" id="importTxtFile" accept=".txt,text/plain"></label>
+          <label class="btn-full sec import-label">Importa backup .cic <span>🔐</span><input type="file" id="importCicFile" accept=".cic,application/octet-stream"></label>
         </div>
       </div>
-      <p class="info-text">Puoi importare un backup JSON oppure un catalogo TXT esportato da TUBUK. L'importazione sostituisce il catalogo attuale.</p>
+      <p class="info-text">I file .cic sono protetti da password e contengono una copia completa del catalogo. L'importazione sostituisce i dati attuali.</p>
     </section>
   </div>
   <div class="settings-bottom"><span>Le preferenze vengono salvate su questo dispositivo.</span><button class="btn-primary" id="saveSettingsButton">Salva impostazioni</button></div>
   <p class="settings-feedback" id="settingsFeedback" role="status" aria-live="polite"></p>
 </main>
+<div class="modal" id="cicPasswordModal">
+  <div class="modal-content">
+    <div class="modal-header">🔐 Importa backup .cic</div>
+    <p class="info-text" style="margin:0 0 14px">Inserisci la password usata per creare il file.</p>
+    <div class="fg">
+      <label for="cicPasswordInput">Password</label>
+      <div class="pwd-wrap">
+        <input type="password" id="cicPasswordInput" autocomplete="current-password" placeholder="Password del backup">
+        <span class="pwd-eye" id="toggleCicPassword">👁️</span>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn-secondary" id="cancelCicImport">Annulla</button>
+      <button type="button" class="btn-primary" id="confirmCicImport">Sblocca e importa</button>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="pdf-utils/pdf.js"></script>
 <script src="scripts/settings.js"></script>
