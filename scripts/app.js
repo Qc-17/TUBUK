@@ -202,7 +202,7 @@ function loadData(){
     try {
         const s = localStorage.getItem('catalogatore_settings');
         if(s) settings = {...settings, ...JSON.parse(s)};
-        if(!['strip','grid'].includes(settings.viewMode)) settings.viewMode='strip';
+        if(!['strip','grid','detail'].includes(settings.viewMode)) settings.viewMode='strip';
         if(typeof settings.showTypeIcon !== 'boolean') settings.showTypeIcon=true;
         const c = localStorage.getItem('catalogatore_data');
         if(c) catalog = JSON.parse(c);
@@ -249,7 +249,8 @@ function refreshTable(items){
     container.innerHTML = '';
     const data = items || sortCatalog(catalog);
     container.classList.toggle('catalog-grid', settings.viewMode === 'grid');
-    container.classList.toggle('catalog-strip', settings.viewMode !== 'grid');
+    container.classList.toggle('catalog-strip', settings.viewMode === 'strip');
+    container.classList.toggle('catalog-detail', settings.viewMode === 'detail');
 
     if(!data.length){
         document.getElementById('tableHeader').style.display='none';
@@ -282,7 +283,7 @@ function refreshTable(items){
     }
 
     if(!settings.groupBy){
-        document.getElementById('tableHeader').style.display = settings.viewMode === 'grid' ? 'none' : 'grid';
+        document.getElementById('tableHeader').style.display = settings.viewMode === 'strip' ? 'grid' : 'none';
         data.forEach(item => container.appendChild(makeRow(item)));
         return;
     }
@@ -339,25 +340,77 @@ function getTypeIcon(tipo){
 function makeRow(item){
     const row = document.createElement('div');
     const gridMode = settings.viewMode === 'grid';
+    const detailMode = settings.viewMode === 'detail';
     const tipoClass = settings.colorize && item.tipologia ? 'tipo-'+item.tipologia.toLowerCase() : 'no-color';
-    row.className = 'catalog-row ' + tipoClass + (gridMode ? ' catalog-card' : ' catalog-strip-row');
+    row.className = 'catalog-row ' + tipoClass +
+        (gridMode ? ' catalog-card' : detailMode ? ' catalog-detail-row' : ' catalog-strip-row');
     if(selectedItems.has(item.ID)) row.classList.add('selected');
+
     const title = getDisplayTitolo(item);
     const icon = settings.showTypeIcon !== false
         ? `<i class="bi ${getTypeIcon(item.tipologia)} type-icon" aria-hidden="true"></i>`
         : '';
+
     if(gridMode){
         row.innerHTML = `${icon}<span class="catalog-card-title"></span><span class="selection-checkbox"></span>`;
         row.querySelector('.catalog-card-title').textContent = title;
     } else {
-        const anno = (item.anno||'')+(item.ac?' a.C.':'');
-        row.innerHTML = `${icon}<div class="strip-title"></div><div></div><div></div><div></div><div></div><span class="selection-checkbox"></span>`;
-        const cells = row.querySelectorAll(':scope > div');
-        cells[0].textContent = title;
-        cells[1].textContent = item.autore||'';
-        cells[2].textContent = anno;
-        cells[3].textContent = item.casa||'';
-        cells[4].textContent = item.tipologia||'';
+        const fields = TIPO_FIELDS[item.tipologia] || TIPO_FIELDS.Altro;
+        const values = fields
+            .filter(field => field.key !== 'numeri' && field.key !== 'titolo')
+            .map(field => {
+                let value = item[field.key];
+                if(value === null || value === undefined || value === '') return null;
+                if(field.key === 'anno' && item.ac) value += ' a.C.';
+                if(Array.isArray(value)) value = value.join(', ');
+                else if(typeof value === 'object') value = JSON.stringify(value);
+                return { label:field.label, value:String(value) };
+            })
+            .filter(Boolean);
+
+        const titleLine = document.createElement('div');
+        titleLine.className = detailMode ? 'detail-card-heading' : 'strip-title';
+        const titleText = document.createElement('span');
+        titleText.className = 'row-title-text';
+        titleText.textContent = title;
+        titleLine.appendChild(titleText);
+
+        if(detailMode){
+            const type = document.createElement('span');
+            type.className = 'detail-type';
+            type.textContent = item.tipologia || 'Altro';
+            titleLine.appendChild(type);
+        }
+
+        const fieldsWrap = document.createElement('div');
+        fieldsWrap.className = detailMode ? 'catalog-detail-fields' : 'strip-fields';
+        const allValues = detailMode
+            ? [{label:'ID',value:String(item.ID || '—')}, ...values]
+            : values;
+
+        allValues.forEach(field => {
+            const cell = document.createElement('div');
+            cell.className = detailMode ? 'detail-field' : 'strip-field';
+            const label = document.createElement('span');
+            label.className = 'catalog-field-label';
+            label.textContent = field.label;
+            const value = document.createElement('span');
+            value.className = 'catalog-field-value';
+            value.textContent = field.value;
+            cell.append(label,value);
+            fieldsWrap.appendChild(cell);
+        });
+
+        row.appendChild(document.createTextNode(''));
+        if(icon){
+            const iconHolder = document.createElement('span');
+            iconHolder.innerHTML = icon;
+            row.appendChild(iconHolder.firstElementChild);
+        }
+        row.append(titleLine,fieldsWrap);
+        const selection = document.createElement('span');
+        selection.className = 'selection-checkbox';
+        row.appendChild(selection);
     }
 
     row.addEventListener('touchstart', ()=>{
@@ -368,7 +421,7 @@ function makeRow(item){
     row.onclick = (e)=>{
         e.stopPropagation();
         if(selectionMode){ toggleSelection(item.ID); }
-        else { showDetail(item); }
+        else if(!detailMode){ showDetail(item); }
     };
     return row;
 }
