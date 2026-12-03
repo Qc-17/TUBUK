@@ -243,3 +243,146 @@ function downloadOpenPDF(){
     if(doc)doc.save('tubuk-open.pdf');
   }catch(err){alert('Errore PDF: '+err.message);}
 }
+
+
+/* PDF sintetico: tabella essenziale con tipologia, titolo, autore e barcode ID. */
+function buildCompactPDF(items,title){
+  if(!window.jspdf || !window.jspdf.jsPDF){
+    alert('Libreria PDF non caricata. Ricarica la pagina.');
+    return null;
+  }
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
+  const pageW=doc.internal.pageSize.getWidth();
+  const pageH=doc.internal.pageSize.getHeight();
+  const margin=8;
+  const widths=[22,63,54,55];
+  const xs=[margin,margin+widths[0],margin+widths[0]+widths[1],margin+widths[0]+widths[1]+widths[2]];
+  const tableW=widths.reduce((a,b)=>a+b,0);
+  const headerH=7;
+  const rowMinH=10;
+  const barcodePatterns={
+    '0':'111221211','1':'211211112','2':'112211112','3':'212211111',
+    '4':'111221112','5':'211221111','6':'112221111','7':'111211212',
+    '8':'211211211','9':'112211211','-':'121111212','.':'221111211',
+    ' ':'112121211','$':'121212111','/':'121211121','+':'121112121',
+    '%':'111212121','*':'121121211'
+  };
+  const narrow=.13, wide=.32, barH=5.8;
+
+  function clean(value){
+    if(value===null||value===undefined) return '';
+    return String(value).replace(/\s+/g,' ').trim();
+  }
+  function barcodeWidth(value){
+    const encoded='*'+value+'*';
+    let total=0;
+    for(const ch of encoded){
+      const pattern=barcodePatterns[ch];
+      if(!pattern) return 0;
+      for(const digit of pattern) total+=(digit==='2'?wide:narrow);
+      total+=narrow;
+    }
+    return total;
+  }
+  function drawBarcode(value,x,top,maxW){
+    const encoded='*'+value+'*';
+    const total=barcodeWidth(value);
+    if(!total || total>maxW) return false;
+    let cursor=x+(maxW-total)/2;
+    for(const ch of encoded){
+      const pattern=barcodePatterns[ch];
+      for(let i=0;i<pattern.length;i++){
+        const w=pattern[i]==='2'?wide:narrow;
+        if(i%2===0) doc.rect(cursor,top,w,barH,'F');
+        cursor+=w;
+      }
+      cursor+=narrow;
+    }
+    return true;
+  }
+  function header(page){
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(13);
+    doc.setTextColor(25,35,55);
+    doc.text(String(title||'TUBUK'),margin,12);
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(7);
+    doc.setTextColor(110,118,130);
+    doc.text('CATALOGO SINTETICO  ·  '+items.length+' ELEMENTI',margin,16.5);
+    const top=20;
+    doc.setFillColor(238,240,243);
+    doc.rect(margin,top,tableW,headerH,'F');
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(6.7);
+    doc.setTextColor(45,52,65);
+    ['TIPO','TITOLO','AUTORE / ARTISTA','CODICE ID'].forEach((label,i)=>{
+      doc.text(label,xs[i]+2,top+4.7);
+    });
+    return top+headerH;
+  }
+
+  let page=1, y=header(page);
+  const bottom=pageH-9;
+  const sorted=typeof sortCatalog==='function'?sortCatalog(items):items.slice();
+  sorted.forEach((item,index)=>{
+    const type=clean(item.tipologia)||'Altro';
+    const titleText=clean(item.titolo);
+    const author=clean(item.autore);
+    const id=clean(item.ID);
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(7);
+    const titleLines=doc.splitTextToSize(titleText, widths[1]-4);
+    const authorLines=doc.splitTextToSize(author, widths[2]-4);
+    const textLines=Math.max(1,titleLines.length,authorLines.length);
+    const rowH=Math.max(rowMinH, textLines*3.1+3.4);
+    if(y+rowH>bottom){
+      doc.addPage();
+      page++;
+      y=header(page);
+    }
+    if(index%2===1){
+      doc.setFillColor(248,249,250);
+      doc.rect(margin,y,tableW,rowH,'F');
+    }
+    doc.setDrawColor(218,222,228);
+    doc.setLineWidth(.18);
+    doc.line(margin,y+rowH,margin+tableW,y+rowH);
+    for(let i=1;i<4;i++) doc.line(xs[i],y,xs[i],y+rowH);
+
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(6.8);
+    doc.setTextColor(55,62,72);
+    doc.text(doc.splitTextToSize(type,widths[0]-4),xs[0]+2,y+4.5);
+    doc.setFont('helvetica','bold');
+    doc.setFontSize(7);
+    doc.setTextColor(30,35,44);
+    doc.text(titleLines,xs[1]+2,y+4.5);
+    doc.setFont('helvetica','normal');
+    doc.setTextColor(55,62,72);
+    doc.text(authorLines,xs[2]+2,y+4.5);
+
+    if(id && drawBarcode(id,xs[3]+2,y+(rowH-barH-1)/2,widths[3]-4)){
+      doc.setFont('helvetica','normal');
+      doc.setFontSize(5.2);
+      doc.setTextColor(75,80,90);
+      doc.text(id,xs[3]+widths[3]/2,y+rowH-1.1,{align:'center'});
+    } else {
+      doc.setFont('helvetica','normal');
+      doc.setFontSize(6.3);
+      doc.setTextColor(65,72,82);
+      doc.text(id||'—',xs[3]+2,y+rowH/2+1);
+    }
+    y+=rowH;
+  });
+
+  const total=doc.getNumberOfPages();
+  for(let p=1;p<=total;p++){
+    doc.setPage(p);
+    doc.setFont('helvetica','normal');
+    doc.setFontSize(6);
+    doc.setTextColor(145,150,158);
+    doc.text(p+' / '+total,pageW-margin,pageH-4,{align:'right'});
+  }
+  return doc;
+}
