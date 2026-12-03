@@ -50,6 +50,12 @@
         '<div class="insight-type-row"><span>'+escapeHtml(type)+'</span><div class="insight-track"><i style="width:'+Math.round(count/max*100)+'%"></i></div><b>'+count+'</b></div>'
       ).join('');
   }
+  // Render immediato: l'insight resta visibile anche se un controllo successivo fallisce.
+  try { renderCatalogInsight(); }
+  catch(error) {
+    console.error('Insight catalogo:', error);
+    $('catalogInsightMetrics').innerHTML='<div class="insight-empty">Impossibile caricare le statistiche del catalogo.</div>';
+  }
   function populate(){
     $('orderField').value=settings.orderField;
     $('orderType').value=settings.orderType;
@@ -124,5 +130,4 @@
     }catch(err){alert(err.message==='Malformed UTF-8 data'?'Password errata o file corrotto.':'Impossibile importare il backup: '+err.message);}
   });
   populate();
-  renderCatalogInsight();
 })();
