@@ -110,6 +110,11 @@ body.online-page{background:var(--bg-primary);color:var(--text-primary)}
       <div class="online-result">
         <h3 id="loggedAs"></h3>
         <p>Seleziona il backup JSON esportato dalle impostazioni di TUBUK oppure incolla il contenuto qui sotto.</p>
+        <div class="online-checks">
+          <label><input id="settingHint" type="checkbox"> Mostra il mio nome utente nell'elenco pubblico.</label>
+          <label><input id="settingVisible" type="checkbox"> Mostra il mio nome nei risultati.</label>
+        </div>
+        <div class="online-actions"><button type="button" class="secondary" id="saveVisibilitySettings">Salva visibilità</button></div>
         <div class="online-form">
           <div class="fg"><label for="jsonFile">File backup .json</label><input id="jsonFile" type="file" accept=".json,application/json"></div>
           <div class="fg"><label for="jsonEditor">Contenuto JSON</label><textarea id="jsonEditor" spellcheck="false" placeholder='[ { "ID": 1, "titolo": "..." } ]'></textarea></div>
