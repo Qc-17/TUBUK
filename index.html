@@ -1,14 +1,83 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#000080"><title>TUBUK · Il tuo catalogo personale</title><link rel="icon" href="logo.png"><link rel="stylesheet" href="styles/cataloghoo.css"><style>
-body.landing{min-height:100vh;background:var(--bg-primary);color:var(--text-primary)}.landing-header{background:#000080;padding:12px 22px;display:flex;align-items:center;min-height:76px}.landing-header img{width:54px;height:54px;object-fit:contain}.landing-main{width:min(1080px,calc(100% - 34px));margin:0 auto}.hero{padding:clamp(55px,10vw,112px) 0 62px;text-align:center}.hero-mark{width:116px;height:116px;border-radius:28px;background:#000080;display:grid;place-items:center;margin:0 auto 25px;box-shadow:0 12px 32px #0000802b}.hero-mark img{width:92px;height:92px;object-fit:contain}.hero-kicker{font-size:11px;letter-spacing:.2em;font-weight:800;color:var(--accent);text-transform:uppercase}.hero h1{font-size:clamp(42px,8vw,72px);letter-spacing:-.055em;line-height:1;margin:13px 0 18px}.hero p{max-width:590px;margin:0 auto;color:var(--text-secondary);font-size:clamp(15px,2.2vw,18px);line-height:1.7}.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:32px}.hero-link{display:inline-flex;align-items:center;justify-content:center;min-width:190px;padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:750;font-size:14px;transition:transform .18s,box-shadow .18s}.hero-link:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0002}.hero-link.primary{background:var(--accent);color:#fff}.hero-link.secondary{background:var(--bg-secondary);color:var(--text-primary);border:1px solid var(--border)}.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;padding:8px 0 58px}.feature{background:var(--bg-secondary);border:1px solid var(--border);border-radius:16px;padding:22px}.feature-icon{font-size:23px}.feature h2{font-size:16px;margin:13px 0 7px}.feature p{font-size:13px;line-height:1.6;color:var(--text-secondary);margin:0}
-.home-guide{margin:0 0 48px;padding:clamp(20px,4vw,32px);border:1px solid var(--border);border-radius:20px;background:var(--bg-secondary)}.home-guide-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:19px}.home-guide-kicker{font-size:10px;letter-spacing:.18em;font-weight:800;color:var(--accent)}.home-guide h2{font-size:clamp(22px,4vw,29px);letter-spacing:-.035em;margin:7px 0 4px}.home-guide-head p{font-size:13px;line-height:1.55;color:var(--text-secondary);margin:0;max-width:520px}.guide-link{font-size:12px;font-weight:750;color:var(--accent);text-decoration:none;white-space:nowrap}.home-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.home-guide-item{padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--bg-primary)}.home-guide-item .num{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--accent)}.home-guide-item h3{font-size:14px;margin:8px 0 6px}.home-guide-item p{font-size:12px;line-height:1.6;color:var(--text-secondary);margin:0}.home-guide-item a{color:var(--accent);font-weight:700;text-decoration:none}.landing-footer{text-align:center;border-top:1px solid var(--border);padding:22px;color:var(--text-secondary);font-size:11px}.landing-footer a{color:var(--accent);text-decoration:none;margin:0 7px}
-@media(max-width:700px){.features{grid-template-columns:1fr;padding-bottom:38px}.feature{padding:19px}.hero{padding-top:48px}.landing-header{padding:9px 15px;min-height:64px}.landing-header img{width:48px;height:48px}.home-guide-head{display:block}.guide-link{display:inline-block;margin-top:12px}.home-guide-grid{grid-template-columns:1fr}}
-</style></head><body class="landing"><header class="landing-header"><img src="logo.png" alt="Logo TUBUK"></header><main class="landing-main"><section class="hero"><div class="hero-mark"><img src="logo.png" alt=""></div><div class="hero-kicker">Il tuo spazio, le tue collezioni</div><h1>TUBUK</h1><p>Un catalogo personale per raccogliere, organizzare e ritrovare ciò che ami. Libri, fumetti, musica e molto altro, tutto in un unico posto.</p><nav class="hero-actions" aria-label="Esplora TUBUK"><a class="hero-link primary" href="tubuk.html">Apri il mio catalogo&nbsp; →</a><a class="hero-link secondary" href="open.html">Apri un file JSON&nbsp; ↗</a><a class="hero-link secondary" href="online.html">Cataloghi online&nbsp; ↗</a></nav></section>
-<section class="home-guide" aria-labelledby="homeGuideTitle"><div class="home-guide-head"><div><span class="home-guide-kicker">GUIDA RAPIDA</span><h2 id="homeGuideTitle">Come funziona TUBUK</h2><p>Un piccolo opuscolo per orientarti tra catalogo locale, condivisione online e gestione dei tuoi dati.</p></div><a class="guide-link" href="privacy.html">Leggi l'informativa privacy ↗</a></div><div class="home-guide-grid">
-<article class="home-guide-item"><span class="num">01 · IN LOCALE</span><h3>Il tuo catalogo personale</h3><p>Crea e organizza la tua raccolta direttamente nel browser. Puoi esportarla in JSON e conservarne una copia sul dispositivo.</p></article>
-<article class="home-guide-item"><span class="num">02 · ONLINE</span><h3>Condividi, se vuoi</h3><p>Con un account puoi pubblicare un catalogo online. Chi conosce il tuo nome utente può consultarlo e scaricarlo.</p></article>
-<article class="home-guide-item"><span class="num">03 · VISIBILITÀ</span><h3>Decidi cosa mostrare</h3><p>Puoi scegliere se comparire nell'elenco pubblico e se mostrare il nome associato al profilo. Il catalogo resta comunque raggiungibile tramite username.</p></article>
-<article class="home-guide-item"><span class="num">04 · BACKUP</span><h3>Conserva una copia</h3><p>Esporta periodicamente il catalogo. L'archivio locale e quello online sono distinti: aggiornare uno non modifica automaticamente l'altro.</p></article>
-<article class="home-guide-item"><span class="num">05 · ATTENZIONE</span><h3>Pubblica con criterio</h3><p>I cataloghi online sono pubblici e scaricabili. Non inserire password, recapiti privati, dati sensibili o informazioni di altre persone.</p></article>
-<article class="home-guide-item"><span class="num">06 · PRIVACY</span><h3>Trasparenza sui dati</h3><p>Consulta l'<a href="privacy.html">informativa sulla privacy</a> per sapere quali dati vengono trattati, perché, da chi e per quanto tempo.</p></article>
-</div></section>
-<section class="features" aria-label="Funzionalità"><article class="feature"><div class="feature-icon">▤</div><h2>Un catalogo tutto tuo</h2><p>Inserisci e organizza i tuoi elementi con schede e informazioni dedicate.</p></article><article class="feature"><div class="feature-icon">⌕</div><h2>Ordina e ritrova</h2><p>Filtra, ordina e consulta facilmente ogni elemento della tua raccolta.</p></article><article class="feature"><div class="feature-icon">⇧</div><h2>Portalo con te</h2><p>Esporta il catalogo in JSON e riaprilo quando vuoi con Open TUBUK.</p></article></section></main><footer class="landing-footer">TUBUK · Il tuo catalogo personale · <a href="privacy.html">Privacy</a> · <a href="online.html">Cataloghi online</a></footer></body></html>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000080">
+<title>TUBUK · Il tuo catalogo personale</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="styles/cataloghoo.css">
+<style>
+body.landing{min-height:100vh;background:var(--bg-primary);color:var(--text-primary)}
+.landing-header{background:#000080;padding:12px 22px;display:flex;align-items:center;min-height:76px}
+.landing-header img{width:54px;height:54px;object-fit:contain}
+.landing-main{width:min(1080px,calc(100% - 34px));margin:0 auto}
+.hero{padding:clamp(55px,10vw,112px) 0 62px;text-align:center}
+.hero-mark{width:116px;height:116px;border-radius:28px;background:#000080;display:grid;place-items:center;margin:0 auto 25px;box-shadow:0 12px 32px #0000802b}
+.hero-mark img{width:92px;height:92px;object-fit:contain}
+.hero-kicker{font-size:11px;letter-spacing:.2em;font-weight:800;color:var(--accent);text-transform:uppercase}
+.hero h1{font-size:clamp(42px,8vw,72px);letter-spacing:-.055em;line-height:1;margin:13px 0 18px}
+.hero p{max-width:590px;margin:0 auto;color:var(--text-secondary);font-size:clamp(15px,2.2vw,18px);line-height:1.7}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero-link{display:inline-flex;align-items:center;justify-content:center;min-width:190px;padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:750;font-size:14px;transition:transform .18s,box-shadow .18s}
+.hero-link:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0002}
+.hero-link.primary{background:var(--accent);color:#fff}
+.hero-link.secondary{background:var(--bg-secondary);color:var(--text-primary);border:1px solid var(--border)}
+.features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;padding:8px 0 42px}
+.feature{background:var(--bg-secondary);border:1px solid var(--border);border-radius:16px;padding:22px}
+.feature-icon{font-size:23px}
+.feature h2{font-size:16px;margin:13px 0 7px}
+.feature p{font-size:13px;line-height:1.6;color:var(--text-secondary);margin:0}
+.home-guide{margin:0 0 48px;padding:clamp(20px,4vw,32px);border:1px solid var(--border);border-radius:20px;background:var(--bg-secondary)}
+.home-guide-head{margin-bottom:20px}
+.home-guide-kicker{font-size:10px;letter-spacing:.18em;font-weight:800;color:var(--accent)}
+.home-guide h2{font-size:clamp(22px,4vw,29px);letter-spacing:-.035em;margin:7px 0 4px}
+.home-guide-head p{font-size:13px;line-height:1.55;color:var(--text-secondary);margin:0;max-width:650px}
+.share-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.share-step{padding:18px;border:1px solid var(--border);border-radius:13px;background:var(--bg-primary)}
+.share-step .num{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+.share-step h3{font-size:14px;margin:8px 0 6px}
+.share-step p{font-size:12px;line-height:1.65;color:var(--text-secondary);margin:0}
+.share-step a{color:var(--accent);font-weight:700;text-decoration:none}
+.share-warning{margin-top:14px;padding:13px 15px;border:1px solid var(--border);border-radius:11px;font-size:12px;line-height:1.65;color:var(--text-secondary)}
+.share-warning strong{color:var(--text-primary)}
+.landing-footer{text-align:center;border-top:1px solid var(--border);padding:22px;color:var(--text-secondary);font-size:11px}
+.landing-footer a{color:var(--accent);text-decoration:none;margin:0 7px}
+@media(max-width:700px){.features,.share-steps{grid-template-columns:1fr}.feature{padding:19px}.hero{padding-top:48px}.landing-header{padding:9px 15px;min-height:64px}.landing-header img{width:48px;height:48px}}
+</style>
+</head>
+<body class="landing">
+<header class="landing-header"><img src="logo.png" alt="Logo TUBUK"></header>
+<main class="landing-main">
+<section class="hero">
+  <div class="hero-mark"><img src="logo.png" alt=""></div>
+  <div class="hero-kicker">Il tuo spazio, le tue collezioni</div>
+  <h1>TUBUK</h1>
+  <p>Un catalogo personale per raccogliere, organizzare e ritrovare ciò che ami. Libri, fumetti, musica e molto altro, tutto in un unico posto.</p>
+  <nav class="hero-actions" aria-label="Esplora TUBUK">
+    <a class="hero-link primary" href="tubuk.html">Apri il mio catalogo&nbsp; →</a>
+    <a class="hero-link secondary" href="open.html">Apri un catalogo ricevuto&nbsp; ↗</a>
+  </nav>
+</section>
+<section class="features" aria-label="Funzionalità">
+  <article class="feature"><div class="feature-icon">▤</div><h2>Un catalogo tutto tuo</h2><p>Inserisci e organizza i tuoi elementi con schede e informazioni dedicate. I dati restano nel browser del tuo dispositivo.</p></article>
+  <article class="feature"><div class="feature-icon">⌕</div><h2>Ordina e ritrova</h2><p>Filtra, ordina, raggruppa e consulta facilmente ogni elemento della tua raccolta.</p></article>
+  <article class="feature"><div class="feature-icon">⇧</div><h2>Condividi liberamente</h2><p>Esporta il catalogo in JSON e invialo con il tuo servizio email o con il metodo che preferisci.</p></article>
+</section>
+<section class="home-guide" aria-labelledby="shareTitle">
+  <div class="home-guide-head">
+    <span class="home-guide-kicker">CONDIVISIONE</span>
+    <h2 id="shareTitle">Come scambiarsi i cataloghi</h2>
+    <p>TUBUK non ospita cataloghi online e non gestisce account o indirizzi email. I cataloghi si scambiano direttamente tra le persone, come normali file.</p>
+  </div>
+  <div class="share-steps">
+    <article class="share-step"><span class="num">01 · ESPORTA</span><h3>Prepara il file</h3><p>Apri il catalogo, entra in <strong>Impostazioni</strong> e scegli <strong>Esporta backup JSON</strong>. Verrà scaricato il file <code>tubuk-backup.json</code>.</p></article>
+    <article class="share-step"><span class="num">02 · INVIA</span><h3>Allega il catalogo</h3><p>Invia il file come allegato usando il tuo indirizzo email, un'app di messaggistica o un altro sistema di trasferimento.</p></article>
+    <article class="share-step"><span class="num">03 · APRI</span><h3>Consulta o importa</h3><p>Chi riceve il file può aprirlo da <a href="open.html">Open TUBUK</a>. Se vuole aggiungerlo al proprio catalogo, può usare <strong>Importa backup JSON</strong> nelle impostazioni.</p></article>
+  </div>
+  <div class="share-warning"><strong>Attenzione:</strong> l'importazione sostituisce il catalogo presente sul dispositivo. Prima di importare il catalogo di un'altra persona, esporta una copia del tuo. I file JSON non sono protetti da password: condividili soltanto con persone di cui ti fidi.</div>
+</section>
+</main>
+<footer class="landing-footer">TUBUK · Il tuo catalogo personale · <a href="privacy.html">Privacy</a></footer>
+</body>
+</html>
