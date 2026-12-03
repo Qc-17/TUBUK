@@ -1549,3 +1549,13 @@ body:not(.settings-document) #btnSettings {
     .insight-metric strong { font-size:18px; }
     .insight-type-row { grid-template-columns:92px minmax(0,1fr) 24px; gap:7px; }
 }
+
+
+/* Striscia: limite visivo assoluto a un solo campo secondario oltre al titolo. */
+.catalog-strip .catalog-strip-row > .strip-fields > .strip-field:nth-child(n+2) {
+    display:none !important;
+}
+.catalog-strip .catalog-strip-row > .strip-fields {
+    grid-column:2 !important;
+    grid-row:2 !important;
+}
