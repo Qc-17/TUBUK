@@ -304,6 +304,12 @@ function refreshTable(items){
 
         if(members.length === 1){
             container.appendChild(makeRow(members[0]));
+            if(settings.viewMode === 'grid'){
+                const groupBreak=document.createElement('div');
+                groupBreak.className='catalog-grid-group-break';
+                groupBreak.setAttribute('aria-hidden','true');
+                container.appendChild(groupBreak);
+            }
             return;
         }
 
@@ -324,6 +330,12 @@ function refreshTable(items){
             wrap.style.paddingLeft = '12px';
             members.forEach(item => wrap.appendChild(makeRow(item)));
             container.appendChild(wrap);
+        }
+        if(settings.viewMode === 'grid'){
+            const groupBreak=document.createElement('div');
+            groupBreak.className='catalog-grid-group-break';
+            groupBreak.setAttribute('aria-hidden','true');
+            container.appendChild(groupBreak);
         }
     });
 }
@@ -1111,4 +1123,16 @@ function setField(id, value){
 
 // ─── INIT ─────────────────────────────────────────────────────
 loadData();
-if(new URLSearchParams(window.location.search).get('open')==='1') switchPage('open');
+const tubukParams = new URLSearchParams(window.location.search);
+if(tubukParams.get('open')==='1') switchPage('open');
+const requestedId = tubukParams.get('id');
+const requestedIsbn = tubukParams.get('isbn');
+if(requestedId || requestedIsbn){
+    const target = catalog.find(item =>
+        requestedId ? String(item.ID||'') === requestedId :
+        String(item.isbn||'').replace(/[^0-9X]/gi,'') === requestedIsbn.replace(/[^0-9X]/gi,'')
+    );
+    if(target) showDetail(target);
+    else if(requestedId) alert('Nessun elemento trovato con questo ID nel catalogo.');
+    else alert('Nessun libro con questo ISBN trovato nel catalogo.');
+}
