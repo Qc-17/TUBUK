@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TUBUK</title>
+<link rel="icon" href="logo.png">
+<meta name="theme-color" content="#000080">
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="styles/cataloghoo.css">
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="header" style="background:#000080;border-color:#000080;">
+    <a class="brand-lockup" id="brandLockup" href="tubuk.html" aria-label="TUBUK" style="background:transparent;box-shadow:none;width:62px;height:62px;flex:0 0 62px;">
+        <img src="logo.png" alt="TUBUK" class="brand-logo" style="width:50px !important;height:50px !important;max-width:50px;max-height:50px;">
+        <h1 id="mainTitle" class="sr-only">TUBUK</h1>
+    </a>
+</header>
+
+<!-- ═══ PAGINA PRINCIPALE ═══ -->
+<div class="page active" id="pageCatalog">
+    <div class="table-header" id="tableHeader">
+        <div>Titolo</div><div>Autore / Artista</div><div>Anno</div><div>Editore / Etichetta</div><div>Tipologia</div>
+    </div>
+    <div class="scroll-container" id="catalogContainer"></div>
+    <div class="footer" id="catalogFilterBar">
+        <div class="catalog-footer-actions" style="flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
+            <button style="width:100%;min-width:0 !important;min-height:40px;padding:8px 3px;font-size:12px;white-space:nowrap;" onclick="openAddModal()">＋ Aggiungi</button>
+            <button style="width:100%;min-width:0 !important;min-height:40px;padding:8px 3px;font-size:12px;white-space:nowrap;" onclick="openFilterModal()">⌕ Filtra</button>
+            <button style="width:100%;min-width:0 !important;min-height:40px;padding:8px 3px;font-size:12px;white-space:nowrap;" onclick="window.location.href='settings.html'">⚙ Impostazioni</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ PAGINA OPEN TUBUK ═══ -->
+<div class="page" id="pageOpen">
+    <div id="uploadArea" class="upload-area"
+         onclick="document.getElementById('ocFileInput').click()"
+         ondragover="event.preventDefault();this.classList.add('drag-over')"
+         ondragleave="this.classList.remove('drag-over')"
+         ondrop="ocHandleDrop(event)">
+        <div class="upload-icon">📂</div>
+        <div class="upload-text">Apri un file .json</div>
+        <div class="upload-hint">Clicca qui o trascina un file .json per visualizzarlo</div>
+        <input type="file" id="ocFileInput" accept=".json" style="display:none" onchange="ocHandleFile(event)">
+    </div>
+    <div id="ocStats" class="stats" style="display:none">
+        <div class="stat-item"><div class="stat-value" id="ocStatTotal">0</div><div class="stat-label">Elementi totali</div></div>
+        <div class="stat-item"><div class="stat-value" id="ocStatTypes">0</div><div class="stat-label">Tipologie</div></div>
+        <div class="stat-item"><div class="stat-value" id="ocStatOwner" style="font-size:16px">—</div></div>
+    </div>
+    <div class="scroll-container" id="ocCatalogContainer"></div>
+    <div class="bottom-bar">
+        <button id="ocPdfBtn" disabled onclick="downloadOpenPDF()">📄 Scarica PDF</button>
+    </div>
+</div>
+
+<!-- ═══ BARRA SELEZIONE ═══ -->
+<div class="selection-bar" id="selectionBar">
+    <div class="selection-bar-count" id="selectionCount">0 selezionati</div>
+    <button class="btn-sel-all" onclick="selectAll()">Seleziona tutti</button>
+    <button class="btn-desel-all" onclick="deselectAll()">Deseleziona</button>
+    <button class="btn-delete" onclick="deleteSelected()">🗑 Elimina</button>
+</div>
+
+<!-- ═══ MODALI ═══ -->
+
+<!-- AGGIUNGI / MODIFICA -->
+<div id="editModal" class="modal">
+<div class="modal-content">
+    <div class="modal-header" id="modalTitle">Aggiungi elemento</div>
+    <form id="editForm">
+        <div class="fg">
+            <label>Tipologia</label>
+            <select id="inputTipologia" onchange="rebuildForm()">
+                <option>Libro</option><option>Fumetto</option><option>Rivista</option>
+                <option>CD</option><option>DVD</option><option>Videocassetta</option>
+                <option>Musicassetta</option><option>Altro</option>
+            </select>
+        </div>
+        <div id="dynamicFields"></div>
+        <div class="btn-row">
+            <button type="button" class="btn-secondary" onclick="closeModal('editModal')">Annulla</button>
+            <button type="submit" class="btn-primary">Salva</button>
+        </div>
+    </form>
+</div>
+</div>
+
+<!-- DETTAGLI -->
+<div id="detailModal" class="modal">
+<div class="modal-content" style="max-width:540px">
+    <div class="modal-header">Dettagli elemento</div>
+    <div class="detail-info" id="detailInfo"></div>
+    <div class="btn-row">
+        <button class="btn-danger" onclick="deleteCurrentItem()">🗑 Elimina</button>
+        <button class="btn-secondary" onclick="editCurrentItem()">✏ Modifica</button>
+        <button class="btn-secondary" onclick="closeModal('detailModal')">Chiudi</button>
+    </div>
+</div>
+</div>
+
+<!-- FILTRO -->
+<div id="filterModal" class="modal">
+<div class="modal-content">
+    <div class="modal-header">🔍 Filtra catalogo</div>
+    <div class="fg">
+        <label>Campo</label>
+        <select id="filterCriteria">
+            <option value="ID">ID</option><option value="titolo">Titolo</option>
+            <option value="autore">Autore / Artista</option><option value="anno">Anno</option>
+            <option value="tipologia">Tipologia</option><option value="casa">Editore / Etichetta</option>
+        </select>
+    </div>
+    <div class="fg"><label>Valore</label><input type="text" id="filterValue"></div>
+    <div class="btn-row">
+        <button class="btn-secondary" onclick="closeModal('filterModal');resetFilter()">Mostra tutti</button>
+        <button class="btn-primary" onclick="applyFilter()">Applica</button>
+    </div>
+</div>
+</div>
+
+<!-- OPEN: DETAIL MODAL -->
+<div id="ocDetailModal" class="modal">
+<div class="modal-content" style="max-width:540px">
+    <div class="modal-header">Dettagli elemento</div>
+    <div class="detail-info" id="ocDetailInfo"></div>
+    <div class="btn-row">
+        <button class="btn-secondary" onclick="closeModal('ocDetailModal')">Chiudi</button>
+    </div>
+</div>
+</div>
+
+<!-- EASTER EGG -->
+<div id="easterEggModal" class="modal">
+<div class="modal-content" style="max-width:380px;text-align:center">
+    <div class="modal-header">🈚 Easter Egg</div>
+    <div style="font-size:90px;padding:24px 0">😈</div>
+    <p style="color:#dc2626;font-weight:bold;font-size:26px;margin-bottom:16px">666</p>
+    <button class="btn-secondary" onclick="closeModal('easterEggModal')" style="width:100%;padding:9px">Chiudi</button>
+</div>
+</div>
+
+<!-- SCANNER BARCODE -->
+<div id="scannerModal" class="modal">
+<div class="modal-content" style="max-width:480px">
+    <div class="modal-header">📷 Scansiona ISBN</div>
+    <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px">Inquadra il codice a barre sul retro del libro.</p>
+    <div class="scanner-wrap">
+        <div id="scannerReader"></div>
+        <div class="scanner-overlay"><div class="scanner-frame"><div class="scanner-line"></div></div></div>
+    </div>
+    <div class="scanner-status" id="scannerStatus">In attesa della fotocamera…</div>
+    <div class="btn-row">
+        <button class="btn-secondary" onclick="closeScanner()">Annulla</button>
+    </div>
+</div>
+</div>
+
+<!-- ═══ JAVASCRIPT ═══ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="pdf-utils/pdf.js"></script>
+<script src="scripts/app.js"></script>
+
+</body>
+</html>
