@@ -44,7 +44,7 @@ function showCatalog(profile) {
   heading.textContent = profile.username;
   const detail = document.createElement('p');
   const count = Array.isArray(profile.catalog) ? profile.catalog.length : 0;
-  detail.textContent = (profile.visible && profile.display_name ? profile.display_name + ' · ' : '') + count + (count === 1 ? ' elemento' : ' elementi');
+  detail.textContent = (profile.visible && profile.public_display_name ? profile.public_display_name + ' · ' : '') + count + (count === 1 ? ' elemento' : ' elementi');
   const button = document.createElement('button');
   button.type = 'button';
   button.textContent = 'Scarica catalogo JSON';
@@ -63,8 +63,8 @@ async function searchCatalog(username) {
     return;
   }
   const { data, error } = await supabase
-    .from('catalogs_public')
-    .select('username, display_name, visible, catalog')
+    .from('profiles')
+    .select('username, public_display_name, visible, catalog')
     .eq('username', clean)
     .maybeSingle();
   if (error) {
@@ -88,8 +88,8 @@ $('loadDirectory').addEventListener('click', async () => {
   const directory = $('directory');
   directory.replaceChildren();
   const { data, error } = await supabase
-    .from('catalogs_public')
-    .select('username, display_name, visible')
+    .from('profiles')
+    .select('username, public_display_name, visible')
     .eq('hint', true)
     .order('username')
     .limit(100);
@@ -112,7 +112,7 @@ $('loadDirectory').addEventListener('click', async () => {
     const name = document.createElement('strong');
     name.textContent = profile.username;
     const sub = document.createElement('small');
-    sub.textContent = profile.visible && profile.display_name ? profile.display_name : 'Catalogo pubblico';
+    sub.textContent = profile.visible && profile.public_display_name ? profile.public_display_name : 'Catalogo pubblico';
     item.append(name, sub);
     item.addEventListener('click', () => {
       $('searchUsername').value = profile.username;
@@ -178,7 +178,7 @@ $('loginForm').addEventListener('submit', async event => {
   }
   const { data: profile, error: profileError } = await supabase
     .from('profiles')
-    .select('id, username, display_name, catalog')
+    .select('id, username, catalog')
     .eq('id', data.user.id)
     .single();
   if (profileError) {
