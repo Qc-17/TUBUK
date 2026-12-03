@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f5ef">
+<title>Impostazioni · TUBUK</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="styles/cataloghoo.css">
+</head>
+<body class="settings-document">
+<header class="header settings-header">
+  <a class="settings-back" href="index.html" aria-label="Torna al catalogo">← Catalogo</a>
+  <a class="settings-brand" href="index.html"><img src="logo.png" alt="TUBUK"></a>
+  <span class="settings-header-spacer"></span>
+</header>
+<main class="settings-page" id="settingsPage">
+  <div class="settings-intro"><span class="eyebrow">PERSONALIZZAZIONE</span><h2>Impostazioni</h2><p>Personalizza l'aspetto e l'organizzazione del catalogo.</p></div>
+  <div class="settings-grid">
+    <section class="settings-card settings-appearance">
+      <div class="settings-card-heading"><span class="settings-icon">◐</span><div><h3>Aspetto</h3><p>Scegli la modalità colore.</p></div></div>
+      <div class="theme-choice" role="group" aria-label="Modalità colore">
+        <button type="button" class="theme-option" id="lightThemeOption">☀ Chiaro</button>
+        <button type="button" class="theme-option" id="darkThemeOption">☾ Scuro</button>
+      </div><div class="hint">La modalità viene salvata automaticamente.</div>
+    </section>
+    <section class="settings-card">
+      <div class="settings-card-heading"><span class="settings-icon">↕</span><div><h3>Ordinamento</h3><p>Decidi come disporre gli elementi.</p></div></div>
+      <div class="fg"><label for="orderField">Ordina per</label><select id="orderField"><option value="titolo">Titolo</option><option value="autore">Autore / Artista</option><option value="anno">Anno</option><option value="casa">Editore / Etichetta</option><option value="tipologia">Tipologia</option></select></div>
+      <div class="fg"><label for="orderType">Verso</label><select id="orderType"><option value="alfabetico">A → Z</option><option value="antialfabetico">Z → A</option></select></div>
+    </section>
+    <section class="settings-card">
+      <div class="settings-card-heading"><span class="settings-icon">⚙</span><div><h3>Visualizzazione</h3><p>Gestisci le informazioni mostrate.</p></div></div>
+      <div class="switch-group"><div><strong>Colore per tipo</strong><small>Applica un colore diverso a ogni tipologia.</small></div><label class="switch"><input type="checkbox" id="colorizeSwitch"><span class="slider"></span></label></div>
+      <div class="switch-group"><div><strong>Icona per tipo</strong><small>Mostra l'icona accanto agli elementi.</small></div><label class="switch"><input type="checkbox" id="typeIconSwitch"><span class="slider"></span></label></div>
+      <div class="fg view-mode-setting"><label for="viewModeSelect">Visualizzazione</label><select id="viewModeSelect"><option value="strip">Striscia</option><option value="grid">Riquadri</option></select><small>Riquadri mostra icona e titolo; Striscia mantiene la vista dettagliata.</small></div>
+      <div class="switch-group"><div><strong>Raggruppamento automatico</strong><small>Raggruppa serie, artisti, registi e autori.</small></div><label class="switch"><input type="checkbox" id="groupSwitch"><span class="slider"></span></label></div>
+    </section>
+    <section class="settings-card">
+      <div class="settings-card-heading"><span class="settings-icon">⇧</span><div><h3>Esportazione</h3><p>Porta con te una copia del catalogo.</p></div></div>
+      <div class="settings-actions">
+        <button class="btn-full" id="downloadPdfSettings">Scarica PDF <span>↗</span></button>
+        <button class="btn-full sec" id="downloadTxtSettings">Scarica TXT <span>↗</span></button>
+        <button class="btn-full sec" id="copyCatalogSettings">Copia catalogo <span>⧉</span></button>
+        <button class="btn-full" id="exportJsonSettings">Esporta backup JSON <span>↓</span></button>
+        <label class="btn-full sec import-label">Importa backup JSON <span>↑</span><input type="file" id="importFile" accept=".json"></label>
+      </div><p class="info-text">Il backup JSON è leggibile e modificabile. Conservalo in un luogo sicuro.</p>
+    </section>
+  </div>
+  <div class="settings-bottom"><span>Le preferenze vengono salvate su questo dispositivo.</span><button class="btn-primary" id="saveSettingsButton">Salva impostazioni</button></div>
+  <p class="settings-feedback" id="settingsFeedback" role="status" aria-live="polite"></p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="pdf-utils/pdf.js"></script>
+<script src="scripts/settings.js"></script>
+</body></html>
