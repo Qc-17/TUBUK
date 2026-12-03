@@ -356,23 +356,26 @@ function makeRow(item){
         row.querySelector('.catalog-card-title').textContent = title;
     } else {
         const fields = TIPO_FIELDS[item.tipologia] || TIPO_FIELDS.Altro;
-        // Striscia è volutamente sintetica: titolo + autore/artista/regista.
-        // La modalità Dettaglio continua invece a mostrare tutti i campi compilati.
-        const primaryKeys = detailMode
-            ? fields.filter(field => field.key !== 'numeri' && field.key !== 'titolo').map(field => field.key)
-            : ['autore'];
-        const values = primaryKeys
-            .map(key => fields.find(field => field.key === key))
-            .filter(Boolean)
-            .map(field => {
-                let value = item[field.key];
-                if(value === null || value === undefined || value === '') return null;
-                if(field.key === 'anno' && item.ac) value += ' a.C.';
-                if(Array.isArray(value)) value = value.join(', ');
-                else if(typeof value === 'object') value = JSON.stringify(value);
-                return { label:field.label, value:String(value) };
-            })
-            .filter(Boolean);
+        // Striscia: soltanto titolo + secondo campo principale della tipologia.
+        // Per Rivista e Altro, dove il creatore è facoltativo, si usa comunque autore se presente.
+        const secondaryField = detailMode
+            ? null
+            : (fields.find(field => field.key !== 'titolo' && field.required) ||
+               fields.find(field => field.key === 'autore'));
+        const values = detailMode
+            ? fields.filter(field => field.key !== 'numeri' && field.key !== 'titolo')
+                .map(field => {
+                    let value = item[field.key];
+                    if(value === null || value === undefined || value === '') return null;
+                    if(field.key === 'anno' && item.ac) value += ' a.C.';
+                    if(Array.isArray(value)) value = value.join(', ');
+                    else if(typeof value === 'object') value = JSON.stringify(value);
+                    return { label:field.label, value:String(value) };
+                }).filter(Boolean)
+            : (secondaryField && item[secondaryField.key] !== null &&
+               item[secondaryField.key] !== undefined && item[secondaryField.key] !== ''
+                ? [{ label:secondaryField.label, value:String(item[secondaryField.key]) }]
+                : []);
 
         const titleLine = document.createElement('div');
         titleLine.className = detailMode ? 'detail-card-heading' : 'strip-title';
