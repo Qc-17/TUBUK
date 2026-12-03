@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f5ef">
+<title>Statistiche · TUBUK</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="styles/cataloghoo.css?v=statistics-1">
+</head>
+<body class="settings-document">
+<header class="header settings-header">
+  <a class="settings-back" href="settings.html" aria-label="Torna alle impostazioni">← Impostazioni</a>
+  <a class="settings-brand" href="tubuk.html"><img src="logo.png" alt="TUBUK"></a>
+  <span class="settings-header-spacer"></span>
+</header>
+<main class="statistics-page">
+  <div class="statistics-header">
+    <div><span class="eyebrow">ANALISI DELLA RACCOLTA</span><h2>Statistiche</h2><p id="statisticsSubtitle">Una lettura dettagliata del tuo catalogo.</p></div>
+    <div class="statistics-actions">
+      <button type="button" id="downloadStatisticsPdf" class="primary">Scarica PDF</button>
+      <button type="button" id="downloadStatisticsXls">Scarica XLS</button>
+    </div>
+  </div>
+  <div id="statisticsContent" aria-live="polite"><div class="statistics-section statistics-empty">Caricamento delle statistiche…</div></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="scripts/statistics.js?v=statistics-1"></script>
+</body></html>
