@@ -119,7 +119,7 @@ let ocCatalogOwner = '';
 
 // ─── PAGE SWITCH ──────────────────────────────────────────────
 function switchPage(page) {
-    ['catalog','open','settings'].forEach(name =>
+    ['catalog','open'].forEach(name =>
         document.getElementById('page'+name.charAt(0).toUpperCase()+name.slice(1)).classList.toggle('active', page===name)
     );
     const add=document.getElementById('btnAddItem');
