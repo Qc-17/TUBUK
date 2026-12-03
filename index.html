@@ -61,7 +61,8 @@ body.landing{min-height:100vh;background:var(--bg-primary);color:var(--text-prim
 @media(max-width:560px){.github-project-inner{gap:14px}.github-mark{flex-basis:48px;width:48px;height:48px}.github-mark svg{width:32px;height:32px}.github-project-links{display:grid;grid-template-columns:1fr}.github-btn{width:100%}}
 
 </style>
-  <link rel="manifest" href="manifest.webmanifest">\n  <meta name="theme-color" content="#000080">\n</head>
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
 <body class="landing">
 <header class="landing-header"><img src="assets/images/logo.png" alt="Logo TUBUK"></header>
 <main class="landing-main">
@@ -179,5 +180,6 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(error => console.error("TUBUK offline:", error));
   });
 }
-</script>\n</body>
+</script>
+</body>
 </html>
