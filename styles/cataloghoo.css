@@ -1132,3 +1132,44 @@ body.dark-theme {
 .catalog-grid .group-header,
 .catalog-grid .group-children { grid-column:1 / -1; }
 .catalog-grid .group-children { display:contents; }
+
+/* TUBUK: colori tipologia coerenti in entrambe le viste */
+.catalog-row.tipo-libro { background:#dedfe3 !important; color:#20242c !important; }
+.catalog-row.tipo-fumetto { background:#f3c4c4 !important; color:#382020 !important; }
+.catalog-row.tipo-rivista { background:#c9e5cd !important; color:#203b26 !important; }
+.catalog-row.tipo-cd { background:#cbd2f0 !important; color:#20284d !important; }
+.catalog-row.tipo-dvd { background:#eee2b8 !important; color:#403719 !important; }
+.catalog-row.tipo-videocassetta { background:#c4e3e5 !important; color:#1e3c40 !important; }
+.catalog-row.tipo-musicassetta { background:#e5cbe5 !important; color:#402744 !important; }
+.catalog-row.tipo-altro { background:#d8dce2 !important; color:#29313d !important; }
+body.dark-theme .catalog-row.tipo-libro { background:#343b49 !important; color:#f1f3f7 !important; }
+body.dark-theme .catalog-row.tipo-fumetto { background:#633b43 !important; color:#fff0f0 !important; }
+body.dark-theme .catalog-row.tipo-rivista { background:#31513d !important; color:#effff2 !important; }
+body.dark-theme .catalog-row.tipo-cd { background:#343f70 !important; color:#f0f2ff !important; }
+body.dark-theme .catalog-row.tipo-dvd { background:#65552e !important; color:#fff8df !important; }
+body.dark-theme .catalog-row.tipo-videocassetta { background:#28545a !important; color:#eaffff !important; }
+body.dark-theme .catalog-row.tipo-musicassetta { background:#58375d !important; color:#fff0ff !important; }
+body.dark-theme .catalog-row.tipo-altro { background:#3c4655 !important; color:#f2f5fa !important; }
+.catalog-row.no-color { background:var(--bg-secondary) !important; color:var(--text-primary) !important; }
+.settings-document { min-height:100vh; }
+.settings-header { display:grid !important; grid-template-columns:1fr auto 1fr; }
+.settings-back { justify-self:start; color:var(--accent); text-decoration:none; font-weight:700; font-size:13px; }
+.settings-brand { grid-column:2; display:grid; place-items:center; width:44px; height:44px; border-radius:12px; background:#000080; }
+.settings-brand img { width:32px; height:32px; object-fit:contain; }
+.settings-header-spacer { justify-self:end; }
+.settings-document .settings-page { width:min(100% - 32px,1050px); margin:18px auto 50px; }
+.settings-feedback { text-align:center; color:var(--text-secondary); font-size:13px; margin-top:12px; min-height:18px; }
+@media(max-width:600px) {
+ .header { gap:8px; }
+ .header-actions { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; min-width:0; gap:7px; }
+ .header-actions .header-btn { min-width:0; width:100%; white-space:nowrap; padding:8px 5px; font-size:12px; }
+ .header-right { gap:5px; }
+ .header-right .header-btn { padding:7px 8px; font-size:11px; }
+ .settings-document .settings-page { width:calc(100% - 24px); margin:12px auto 32px; }
+ .settings-document .settings-bottom { flex-direction:column; align-items:stretch; }
+}
+@media(max-width:360px) {
+ .header { padding:7px 8px; }
+ .header-right .header-btn { font-size:10px; padding:6px; }
+ .header-actions .header-btn { font-size:11px; }
+}
