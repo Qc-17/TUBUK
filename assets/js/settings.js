@@ -4,6 +4,116 @@
   let settings={...DEFAULTS};
   try { settings={...DEFAULTS,...JSON.parse(localStorage.getItem(KEY)||'{}')}; } catch(e) {}
   const $=id=>document.getElementById(id);
+  const BASE_FIELDS=[
+    {key:'titolo',label:'Titolo',type:'text'},
+    {key:'autore',label:'Autore / Artista',type:'text'},
+    {key:'anno',label:'Anno',type:'anno'},
+    {key:'casa',label:'Editore / Etichetta',type:'text'},
+    {key:'isbn',label:'ISBN',type:'text'},
+    {key:'genere',label:'Genere',type:'text'},
+    {key:'pagine',label:'Pagine',type:'numero'},
+    {key:'lingua',label:'Lingua',type:'text'},
+    {key:'stato',label:'Stato',type:'select',options:['','Nuovo','Ottimo','Buono','Discreto','Consumato']},
+    {key:'note',label:'Note',type:'textarea'},
+    {key:'numero',label:'Numero',type:'numero'},
+    {key:'titoloAlbo',label:'Titolo albo',type:'text'},
+    {key:'tracks',label:'Numero tracce',type:'numero'},
+    {key:'durata',label:'Durata (min)',type:'numero'},
+    {key:'attori',label:'Attori principali',type:'text'}
+  ];
+  const TYPE_ICONS=['bi-box','bi-book','bi-book-half','bi-journal-richtext','bi-newspaper','bi-disc','bi-music-note-beamed','bi-film','bi-camera-reels','bi-controller','bi-collection','bi-archive','bi-bookmark-star','bi-star','bi-heart','bi-puzzle','bi-globe','bi-palette','bi-tools','bi-laptop','bi-phone','bi-car-front','bi-bicycle','bi-flower1','bi-cup-hot','bi-bag','bi-tag','bi-folder','bi-gift','bi-building'];
+  let typeWizard=null;
+  const escHtml=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  function renderCustomTypes(){
+    const host=$('customTypesList'); if(!host)return;
+    const types=settings.customTypes||[];
+    host.innerHTML=types.length?types.map(t=>'<span class="custom-type-chip"><i class="bi '+escHtml(t.icon||'bi-box')+'"></i>'+escHtml(t.name)+'</span>').join(''):'<span class="hint">Nessuna tipologia personalizzata.</span>';
+  }
+  function typeStepFrame(step,title,description,content){
+    return '<div class="type-wizard-step">Passaggio '+(step+1)+' di 7</div><h3 class="type-wizard-title">'+title+'</h3><p class="type-wizard-description">'+description+'</p>'+content;
+  }
+  function renderTypeWizard(){
+    const s=typeWizard, body=$('typeWizardBody');
+    let content='';
+    if(s.step===0){
+      content=typeStepFrame(0,'Come si chiamerà?','Scegli un nome breve e riconoscibile per la nuova tipologia.','<div class="fg"><label for="newTypeName">Nome del tipo</label><input id="newTypeName" maxlength="32" placeholder="Es. Vinile, Videogioco, Modellino" value="'+escHtml(s.name)+'"></div>');
+    } else if(s.step===1){
+      content=typeStepFrame(1,'Scegli i campi','Puoi riutilizzare i campi già presenti nelle altre tipologie. Il titolo resta sempre incluso.','<div>'+BASE_FIELDS.map(f=>'<label class="type-wizard-field"><input type="checkbox" name="typeExistingField" value="'+f.key+'" '+(s.fields.some(x=>x.key===f.key)?'checked':'')+' '+(f.key==='titolo'?'disabled':'')+'><span>'+escHtml(f.label)+'</span><small>'+escHtml(f.type)+'</small></label>').join('')+'</div>');
+    } else if(s.step===2){
+      content=typeStepFrame(2,'Aggiungiamo altri campi?','Puoi definire campi che non esistono ancora nelle tipologie standard.','<div class="btn-row"><button type="button" class="btn-secondary" id="typeAddFieldsNo">No, continua</button><button type="button" class="btn-primary" id="typeAddFieldsYes">Sì, aggiungi campi</button></div>');
+    } else if(s.step===3){
+      content=typeStepFrame(3,'Crea i nuovi campi','Inserisci i nomi dei campi aggiuntivi. Potrai rinominarli nel passaggio successivo.','<div class="type-wizard-inline"><input id="newFieldLabel" maxlength="40" placeholder="Es. Formato, Materiale, Provenienza"><button type="button" class="btn-secondary" id="addNewField">Aggiungi</button></div><div>'+s.fields.filter(f=>f.custom).map(f=>'<label class="type-wizard-field"><span>'+escHtml(f.label)+'</span><button type="button" class="type-wizard-remove" data-remove-field="'+escHtml(f.key)+'" aria-label="Rimuovi campo">×</button></label>').join('')+'</div>');
+    } else if(s.step===4){
+      content=typeStepFrame(4,'Rinomina i campi','Adatta le etichette al significato che avranno nella nuova tipologia.','<div>'+s.fields.map((f,i)=>'<div class="fg"><label for="renameField'+i+'">'+escHtml(f.key)+'</label><input id="renameField'+i+'" data-rename-index="'+i+'" maxlength="40" value="'+escHtml(f.label)+'"></div>').join('')+'</div>');
+    } else if(s.step===5){
+      content=typeStepFrame(5,'Quali campi sono obbligatori?','I campi selezionati dovranno essere compilati quando aggiungi un elemento.','<div>'+s.fields.map((f,i)=>'<label class="type-wizard-field"><input type="checkbox" data-required-index="'+i+'" '+(f.required?'checked':'')+' '+(f.key==='titolo'?'disabled checked':'')+'><span>'+escHtml(f.label)+'</span>'+(f.key==='titolo'?'<small>sempre obbligatorio</small>':'')+'</label>').join('')+'</div>');
+    } else {
+      content=typeStepFrame(6,'Scegli un’icona','Seleziona un’icona Bootstrap da associare alla tipologia.','<div class="type-icon-grid">'+TYPE_ICONS.map((icon,i)=>'<div class="type-icon-option"><input type="radio" name="typeIcon" id="typeIcon'+i+'" value="'+icon+'" '+(s.icon===icon?'checked':'')+'><label for="typeIcon'+i+'"><i class="bi '+icon+'"></i><span>'+icon.replace('bi-','')+'</span></label></div>').join('')+'</div>');
+    }
+    body.innerHTML=content;
+    $('typeWizardBack').hidden=s.step===0;
+    $('typeWizardNext').textContent=s.step===6?'Crea tipologia':'Avanti';
+    if(s.step===2){
+      $('typeAddFieldsNo').onclick=()=>{s.step=4;renderTypeWizard();};
+      $('typeAddFieldsYes').onclick=()=>{s.step=3;renderTypeWizard();};
+    }
+    if(s.step===3){
+      $('addNewField').onclick=()=>{
+        const label=$('newFieldLabel').value.trim();
+        if(!label){alert('Inserisci il nome del campo.');return;}
+        const key='custom_'+label.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+        if(s.fields.some(f=>f.key===key||f.label.toLowerCase()===label.toLowerCase())){alert('Questo campo è già presente.');return;}
+        s.fields.push({key,label,type:'text',custom:true,required:false});
+        renderTypeWizard();
+      };
+      body.querySelectorAll('[data-remove-field]').forEach(btn=>btn.onclick=()=>{s.fields=s.fields.filter(f=>f.key!==btn.dataset.removeField);renderTypeWizard();});
+    }
+  }
+  function openTypeWizard(){
+    typeWizard={step:0,name:'',fields:[{...BASE_FIELDS[0],required:true}],icon:'bi-box'};
+    $('typeWizardModal').classList.add('active');
+    renderTypeWizard();
+  }
+  function closeTypeWizard(){
+    $('typeWizardModal').classList.remove('active');typeWizard=null;
+  }
+  function advanceTypeWizard(){
+    const s=typeWizard;
+    if(s.step===0){
+      const name=$('newTypeName').value.trim();
+      if(!name){alert('Inserisci il nome della tipologia.');return;}
+      if(['Libro','Fumetto','Rivista','CD','DVD','Videocassetta','Musicassetta','Altro'].some(x=>x.toLowerCase()===name.toLowerCase())||(settings.customTypes||[]).some(x=>x.name.toLowerCase()===name.toLowerCase())){alert('Esiste già una tipologia con questo nome.');return;}
+      s.name=name;s.step=1;
+    } else if(s.step===1){
+      const chosen=Array.from(document.querySelectorAll('[name="typeExistingField"]:checked')).map(el=>el.value);
+      s.fields=BASE_FIELDS.filter(f=>chosen.includes(f.key)||f.key==='titolo').map(f=>({...f,required:f.key==='titolo'}));
+      s.step=2;
+    } else if(s.step===3){
+      if(!s.fields.some(f=>f.custom)){alert('Aggiungi almeno un campo oppure torna indietro e scegli “No”.');return;}
+      s.step=4;
+    } else if(s.step===4){
+      s.fields.forEach((f,i)=>{const el=$('renameField'+i);if(el)f.label=el.value.trim()||f.label;});
+      s.step=5;
+    } else if(s.step===5){
+      s.fields.forEach((f,i)=>{const el=document.querySelector('[data-required-index="'+i+'"]');f.required=f.key==='titolo'?true:!!el?.checked;});
+      s.step=6;
+    } else if(s.step===6){
+      const selected=document.querySelector('[name="typeIcon"]:checked');
+      if(!selected){alert('Scegli un’icona.');return;}
+      s.icon=selected.value;
+      settings.customTypes=settings.customTypes||[];
+      settings.customTypes.push({name:s.name,icon:s.icon,fields:s.fields.map(f=>({...f}))});
+      save();renderCustomTypes();closeTypeWizard();
+      $('settingsFeedback').textContent='Tipologia «'+s.name+'» creata. La troverai nel menu quando aggiungi un elemento.';
+      return;
+    }
+    renderTypeWizard();
+  }
+  $('addCustomTypeButton').addEventListener('click',openTypeWizard);
+  $('typeWizardCancel').addEventListener('click',closeTypeWizard);
+  $('typeWizardBack').addEventListener('click',()=>{if(typeWizard&&typeWizard.step>0){typeWizard.step--;renderTypeWizard();}});
+  $('typeWizardNext').addEventListener('click',advanceTypeWizard);
+  renderCustomTypes();
   function save(){ localStorage.setItem(KEY,JSON.stringify(settings)); }
   function theme(mode){
     settings.theme=mode==='dark'?'dark':'light';

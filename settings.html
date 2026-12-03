@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#f7f5ef">
 <title>Impostazioni · TUBUK</title>
 <link rel="icon" href="assets/images/logo.png">
-<link rel="stylesheet" href="assets/css/cataloghoo.css?v=statistics-1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="assets/css/cataloghoo.css?v=types-wizard-1">
 </head>
 <body class="settings-document">
 <header class="header settings-header">
@@ -22,6 +23,11 @@
     <a class="settings-open-link" href="statistics.html">Apri statistiche <span aria-hidden="true">↗</span></a>
   </section>
   <div class="settings-grid">
+    <section class="settings-card custom-types-card">
+      <div class="settings-card-heading"><span class="settings-icon">＋</span><div><h3>Tipologie personalizzate</h3><p>Crea nuovi tipi di elementi scegliendo campi, obbligatorietà e icona.</p></div></div>
+      <button type="button" class="btn-full" id="addCustomTypeButton">＋ Aggiungi tipo</button>
+      <div id="customTypesList" class="custom-types-list"></div>
+    </section>
     <section class="settings-card settings-appearance">
       <div class="settings-card-heading"><span class="settings-icon">◐</span><div><h3>Aspetto</h3><p>Scegli la modalità colore.</p></div></div>
       <div class="theme-choice" role="group" aria-label="Modalità colore">
@@ -66,6 +72,17 @@
   <div class="settings-bottom"><span>Le preferenze vengono salvate su questo dispositivo.</span><button class="btn-primary" id="saveSettingsButton">Salva impostazioni</button></div>
   <p class="settings-feedback" id="settingsFeedback" role="status" aria-live="polite"></p>
 </main>
+<div class="modal" id="typeWizardModal">
+  <div class="modal-content type-wizard-content">
+    <div class="modal-header">＋ Crea una nuova tipologia</div>
+    <div id="typeWizardBody"></div>
+    <div class="btn-row type-wizard-actions">
+      <button type="button" class="btn-secondary" id="typeWizardCancel">Annulla</button>
+      <div><button type="button" class="btn-secondary" id="typeWizardBack" hidden>Indietro</button>
+      <button type="button" class="btn-primary" id="typeWizardNext">Avanti</button></div>
+    </div>
+  </div>
+</div>
 <div class="modal" id="cicPasswordModal">
   <div class="modal-content">
     <div class="modal-header">🔐 Importa backup .cic</div>
@@ -86,5 +103,5 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="assets/js/pdf.js"></script>
-<script src="assets/js/settings.js?v=statistics-1"></script>
+<script src="assets/js/settings.js?v=types-wizard-1"></script>
 </body></html>

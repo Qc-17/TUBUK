@@ -198,10 +198,30 @@ function setTheme(mode){
 function toggleTheme(){ setTheme(settings.theme === 'dark' ? 'light' : 'dark'); }
 
 // ─── PERSISTENZA ──────────────────────────────────────────────
+function isCustomType(tipo){ return (settings.customTypes||[]).some(t=>t.name===tipo); }
+function applyCustomTypes(){
+    (settings.customTypes||[]).forEach(type=>{
+        if(!type || !type.name || !Array.isArray(type.fields) || TIPO_FIELDS[type.name]) return;
+        TIPO_FIELDS[type.name]=type.fields.map(field=>({...field}));
+    });
+    const select=document.getElementById('inputTipologia');
+    if(select){
+        const known=new Set(Array.from(select.options).map(option=>option.value));
+        (settings.customTypes||[]).forEach(type=>{
+            if(type.name && !known.has(type.name)){
+                const option=document.createElement('option');
+                option.value=type.name; option.textContent=type.name;
+                select.appendChild(option);
+            }
+        });
+    }
+}
 function loadData(){
     try {
         const s = localStorage.getItem('catalogatore_settings');
         if(s) settings = {...settings, ...JSON.parse(s)};
+        if(!Array.isArray(settings.customTypes)) settings.customTypes=[];
+        applyCustomTypes();
         if(!['strip','grid','detail'].includes(settings.viewMode)) settings.viewMode='strip';
         if(typeof settings.showTypeIcon !== 'boolean') settings.showTypeIcon=true;
         const c = localStorage.getItem('catalogatore_data');
@@ -304,18 +324,12 @@ function refreshTable(items){
 
         if(members.length === 1){
             container.appendChild(makeRow(members[0]));
-            if(settings.viewMode === 'grid'){
-                const groupBreak=document.createElement('div');
-                groupBreak.className='catalog-grid-group-break';
-                groupBreak.setAttribute('aria-hidden','true');
-                container.appendChild(groupBreak);
-            }
             return;
         }
 
         const isOpen = groupOpenState[gk] !== false;
         const header = document.createElement('div');
-        header.className = 'group-header ' + (settings.colorize ? 'tipo-'+tipo.toLowerCase() : 'no-color');
+        header.className = 'group-header ' + (settings.colorize && !isCustomType(tipo) ? 'tipo-'+tipo.toLowerCase() : 'no-color');
         header.innerHTML =
             `<span class="group-arrow ${isOpen?'open':''}">▶</span>` +
             `<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${nome}</span>` +
@@ -331,16 +345,12 @@ function refreshTable(items){
             members.forEach(item => wrap.appendChild(makeRow(item)));
             container.appendChild(wrap);
         }
-        if(settings.viewMode === 'grid' && members.length % 2 === 1){
-            const groupBreak=document.createElement('div');
-            groupBreak.className='catalog-grid-group-break';
-            groupBreak.setAttribute('aria-hidden','true');
-            container.appendChild(groupBreak);
-        }
     });
 }
 
 function getTypeIcon(tipo){
+    const custom=(settings.customTypes||[]).find(type=>type.name===tipo);
+    if(custom && custom.icon) return custom.icon;
     const icons = {
         Libro:'bi-book', Fumetto:'bi-book-half', Rivista:'bi-journal-richtext',
         CD:'bi-disc', DVD:'bi-film', Videocassetta:'bi-camera-reels',
@@ -377,7 +387,7 @@ function makeRow(item){
     const row = document.createElement('div');
     const gridMode = settings.viewMode === 'grid';
     const detailMode = settings.viewMode === 'detail';
-    const tipoClass = settings.colorize && item.tipologia ? 'tipo-'+item.tipologia.toLowerCase() : 'no-color';
+    const tipoClass = settings.colorize && item.tipologia && !isCustomType(item.tipologia) ? 'tipo-'+item.tipologia.toLowerCase() : 'no-color';
     row.className = 'catalog-row ' + tipoClass +
         (gridMode ? ' catalog-card' : detailMode ? ' catalog-detail-row' : ' catalog-strip-row');
     if(selectedItems.has(item.ID)) row.classList.add('selected');
@@ -583,8 +593,17 @@ document.getElementById('editForm').onsubmit=function(e){
     const tipo=document.getElementById('inputTipologia').value;
     const fields=TIPO_FIELDS[tipo]||TIPO_FIELDS.Altro;
     const titoloEl=document.getElementById('field_titolo');
-    if(!titoloEl||!titoloEl.value.trim()){ alert('Il titolo non può essere vuoto.'); return; }
     const annoEl=document.getElementById('field_anno');
+    for(const field of fields.filter(f=>f.required)){
+        const fieldEl=document.getElementById('field_'+field.key);
+        const value=field.type==='anno' ? (annoEl?.value||'') : (fieldEl?.value||'');
+        if(!String(value).trim()){
+            alert('Il campo «'+field.label+'» è obbligatorio.');
+            fieldEl?.focus();
+            return;
+        }
+    }
+    if(!titoloEl||!titoloEl.value.trim()){ alert('Il titolo non può essere vuoto.'); return; }
     if(annoEl&&annoEl.value.trim()&&!/^[0-9?~]*$/.test(annoEl.value.trim())){ alert('Anno non valido.'); return; }
     if(annoEl&&annoEl.value.trim()==='666') openModal('easterEggModal');
 
