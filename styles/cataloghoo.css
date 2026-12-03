@@ -1136,6 +1136,13 @@ body.dark-theme {
 .catalog-grid .group-header,
 .catalog-grid .group-children { grid-column:1 / -1; }
 .catalog-grid .group-children { display:contents; }
+.catalog-grid .catalog-grid-group-break {
+    grid-column:1 / -1;
+    width:100%;
+    height:0;
+    min-height:0;
+    pointer-events:none;
+}
 
 /* TUBUK: colori tipologia coerenti in entrambe le viste */
 .catalog-row.tipo-libro { background:#dedfe3 !important; color:#20242c !important; }
