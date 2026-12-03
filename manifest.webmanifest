@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "TUBUK · Il tuo catalogo personale",
+  "short_name": "TUBUK",
+  "description": "Il tuo catalogo personale.",
+  "lang": "it-IT",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#000080",
+  "theme_color": "#000080",
+  "icons": [
+    {
+      "src": "assets/images/pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
