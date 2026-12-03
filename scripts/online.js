@@ -22,8 +22,12 @@ function setBusy(button, busy, label) {
   button.disabled = busy;
   button.textContent = busy ? label : button.dataset.label;
 }
-function validCatalog(data) {
-  return Array.isArray(data) && data.every(item => item && typeof item === 'object' && !Array.isArray(item));
+function extractCatalog(data) {
+  const items = Array.isArray(data) ? data : data && Array.isArray(data.catalog) ? data.catalog : null;
+  if (!items || !items.every(item => item && typeof item === 'object' && !Array.isArray(item))) {
+    throw new Error('Il JSON deve contenere un array di elementi TUBUK o un backup esportato da TUBUK.');
+  }
+  return items;
 }
 function downloadCatalog(username, catalog) {
   const blob = new Blob([JSON.stringify(catalog, null, 2)], { type: 'application/json' });
@@ -132,6 +136,7 @@ $('registerForm').addEventListener('submit', async event => {
   const username = $('regUsername').value.trim();
   const displayName = $('regName').value.trim();
   const password = $('regPassword').value;
+  if (!$('registerLegal').checked) { status('registerStatus', 'Devi accettare la nota sul ruolo di TUBUK.', 'error'); setBusy(button, false); return; }
   if (!/^[A-Za-z0-9_]{3,24}$/.test(username)) {
     status('registerStatus', 'Nome utente non valido: usa 3–24 lettere, numeri o underscore.', 'error');
     setBusy(button, false);
@@ -141,12 +146,12 @@ $('registerForm').addEventListener('submit', async event => {
     email,
     password,
     options: {
-      emailRedirectTo: 'https://qc-17.github.io/TUBUK/online.html',
       data: {
         username,
         display_name: displayName,
         hint: $('regHint').checked,
-        visible: $('regVisible').checked
+        visible: $('regVisible').checked,
+        terms_version: '2026-12-03-v1'
       }
     }
   });
@@ -158,7 +163,7 @@ $('registerForm').addEventListener('submit', async event => {
   if (data.session) {
     status('registerStatus', 'Account creato! Il tuo nome utente è @' + username + '. Puoi già accedere alla sezione Aggiorna catalogo.', 'success');
   } else {
-    status('registerStatus', 'Richiesta di registrazione inviata. Controlla la casella email di ' + email + ' per confermare l’account. Il nome utente scelto è @' + username + '.', 'success');
+    status('registerStatus', 'Account creato. Puoi accedere subito con email e password. Il tuo nome utente è @' + username + '.', 'success');
   }
   $('registerForm').reset();
 });
@@ -218,15 +223,28 @@ $('saveVisibilitySettings').addEventListener('click', async () => {
   status('updateStatus', 'Preferenze di visibilità aggiornate.', 'success');
 });
 
+
+$('chooseJsonFile').addEventListener('click', () => $('jsonFile').click());
+$('loadBrowserCatalog').addEventListener('click', () => {
+  try {
+    const raw = localStorage.getItem('catalogatore_data');
+    if (!raw) throw new Error('Non trovo un catalogo salvato in questo browser. Apri prima TUBUK e salva almeno un elemento.');
+    const items = extractCatalog(JSON.parse(raw));
+    $('jsonEditor').value = JSON.stringify(items, null, 2);
+    status('updateStatus', 'Catalogo locale caricato: ' + items.length + ' elementi. Premi “Aggiorna catalogo online” per pubblicarlo.', 'success');
+  } catch (error) {
+    status('updateStatus', 'Impossibile caricare il catalogo locale: ' + error.message, 'error');
+  }
+});
 $('jsonFile').addEventListener('change', async event => {
   const file = event.target.files?.[0];
   if (!file) return;
   try {
     const text = await file.text();
     const parsed = JSON.parse(text);
-    if (!validCatalog(parsed)) throw new Error('Il file deve contenere un array JSON di elementi TUBUK.');
-    $('jsonEditor').value = JSON.stringify(parsed, null, 2);
-    status('updateStatus', 'Backup caricato: ' + parsed.length + ' elementi. Premi “Aggiorna catalogo online” per salvare.', 'success');
+    const items = extractCatalog(parsed);
+    $('jsonEditor').value = JSON.stringify(items, null, 2);
+    status('updateStatus', 'Backup caricato: ' + items.length + ' elementi. Premi “Aggiorna catalogo online” per salvare.', 'success');
   } catch (error) {
     status('updateStatus', 'File non valido: ' + error.message, 'error');
   } finally {
@@ -239,10 +257,10 @@ $('saveOnlineCatalog').addEventListener('click', async () => {
     status('updateStatus', 'Effettua prima l’accesso.', 'error');
     return;
   }
+  if (!$('updateLegal').checked) { status('updateStatus', 'Devi accettare la nota sul ruolo di TUBUK.', 'error'); return; }
   let catalog;
   try {
-    catalog = JSON.parse($('jsonEditor').value);
-    if (!validCatalog(catalog)) throw new Error('Il JSON deve essere un array di oggetti, come il backup esportato da TUBUK.');
+    catalog = extractCatalog(JSON.parse($('jsonEditor').value));
   } catch (error) {
     status('updateStatus', 'JSON non valido: ' + error.message, 'error');
     return;
@@ -259,7 +277,7 @@ $('saveOnlineCatalog').addEventListener('click', async () => {
   }
   const { error } = await supabase
     .from('profiles')
-    .update({ catalog, updated_at: new Date().toISOString() })
+    .update({ catalog, updated_at: new Date().toISOString(), terms_version: '2026-12-03-v1', terms_accepted_at: new Date().toISOString() })
     .eq('id', signedInProfile.id);
   setBusy(button, false);
   if (error) {
