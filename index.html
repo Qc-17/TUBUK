@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#000080">
 <title>TUBUK · Il tuo catalogo personale</title>
-<link rel="icon" href="logo.png">
-<link rel="stylesheet" href="styles/cataloghoo.css">
+<link rel="icon" href="assets/images/logo.png">
+<link rel="stylesheet" href="assets/css/cataloghoo.css">
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
 body.landing{min-height:100vh;background:var(--bg-primary);color:var(--text-primary)}
@@ -44,13 +44,22 @@ body.landing{min-height:100vh;background:var(--bg-primary);color:var(--text-prim
 .share-warning strong{color:var(--text-primary)}
 .landing-footer{text-align:center;border-top:1px solid var(--border);padding:22px;color:var(--text-secondary);font-size:11px}
 @media(max-width:700px){.features,.share-steps{grid-template-columns:1fr}.feature{padding:19px}.hero{padding-top:48px}.landing-header{padding:9px 15px;min-height:64px}.landing-header img{width:48px;height:48px}}
+
+.project-info{margin:0 0 48px;padding:clamp(22px,4vw,34px);border:1px solid var(--border);border-radius:20px;background:var(--bg-secondary);text-align:center}
+.project-info h2{font-size:clamp(22px,4vw,29px);letter-spacing:-.035em;margin:7px 0 9px}
+.project-info p{max-width:680px;margin:0 auto;color:var(--text-secondary);font-size:13px;line-height:1.65}
+.project-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+.project-links .hero-link{min-width:170px}
+.project-license{display:block;margin-top:16px;color:var(--text-secondary);font-size:11px;line-height:1.6}
+.project-license a{color:var(--accent);font-weight:700;text-decoration:none}
+
 </style>
 </head>
 <body class="landing">
-<header class="landing-header"><img src="logo.png" alt="Logo TUBUK"></header>
+<header class="landing-header"><img src="assets/images/logo.png" alt="Logo TUBUK"></header>
 <main class="landing-main">
 <section class="hero">
-  <div class="hero-mark"><img src="logo.png" alt=""></div>
+  <div class="hero-mark"><img src="assets/images/logo.png" alt=""></div>
   <div class="hero-kicker">Il tuo spazio, le tue collezioni</div>
   <h1>TUBUK</h1>
   <p>Un catalogo personale per raccogliere, organizzare e ritrovare ciò che ami. Libri, fumetti, musica e molto altro, tutto in un unico posto.</p>
@@ -73,8 +82,21 @@ body.landing{min-height:100vh;background:var(--bg-primary);color:var(--text-prim
   </div>
   <div class="share-warning"><strong>Nota:</strong> l'importazione sostituisce il catalogo esistente. Prima, esportane una copia.</div>
 </section>
+
+<section class="project-info" aria-labelledby="projectTitle">
+  <span class="home-guide-kicker">PROGETTO OPEN SOURCE</span>
+  <h2 id="projectTitle">TUBUK è libero</h2>
+  <p>Il codice sorgente è pubblico: puoi consultarlo, scaricarlo, modificarlo e ridistribuirlo nel rispetto della GNU General Public License versione 3.0.</p>
+  <div class="project-links">
+    <a class="hero-link secondary" href="https://github.com/Qc-17/TUBUK" target="_blank" rel="noopener noreferrer">Repository GitHub ↗</a>
+    <a class="hero-link secondary" href="https://github.com/Qc-17/TUBUK/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Leggi la licenza</a>
+    <a class="hero-link primary" href="https://github.com/Qc-17/TUBUK/archive/refs/heads/main.zip">Scarica il sito (.zip) ↓</a>
+  </div>
+  <small class="project-license">Distribuito secondo la <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GNU GPL-3.0</a>. La licenza completa è inclusa nel pacchetto ZIP.</small>
+</section>
+
 </main>
-<footer class="landing-footer">TUBUK · Il tuo catalogo personale</footer>
+<footer class="landing-footer">TUBUK · Il tuo catalogo personale · Software libero GPL-3.0</footer>
 <!-- SCANNER BARCODE HOME -->
 <div id="landingScannerModal" class="modal" aria-hidden="true">
   <div class="modal-content" style="max-width:480px">

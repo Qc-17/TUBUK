@@ -64,3 +64,38 @@ TUBUK non ospita cataloghi online, non gestisce account, non raccoglie indirizzi
 
 **License / Licenza:** [GNU General Public License v3.0](LICENSE)  
 **Repository:** [Qc-17/TUBUK](https://github.com/Qc-17/TUBUK)
+
+
+## Struttura del progetto
+
+```text
+TUBUK/
+├── index.html              # Homepage
+├── tubuk.html               # Catalogo personale
+├── open.html                # Apertura cataloghi condivisi
+├── settings.html            # Impostazioni
+├── statistics.html          # Statistiche
+├── assets/
+│   ├── css/
+│   │   └── cataloghoo.css
+│   ├── images/
+│   │   └── logo.png
+│   └── js/
+│       ├── app.js
+│       ├── open.js
+│       ├── settings.js
+│       ├── statistics.js
+│       └── pdf.js
+├── LICENSE
+└── README.md
+```
+
+Le pagine HTML restano nella cartella principale per mantenere semplici gli indirizzi di GitHub Pages; fogli di stile, script e immagini sono raccolti in `assets/`.
+
+## Codice sorgente e licenza
+
+TUBUK è distribuito secondo la **GNU General Public License v3.0 (GPL-3.0)**. Puoi consultare, scaricare, modificare e ridistribuire il progetto nel rispetto dei termini della licenza.
+
+- [Repository GitHub](https://github.com/Qc-17/TUBUK)
+- [Scarica il codice sorgente in ZIP](https://github.com/Qc-17/TUBUK/archive/refs/heads/main.zip)
+- [Testo completo della GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html)
