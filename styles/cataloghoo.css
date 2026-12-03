@@ -1559,3 +1559,45 @@ body:not(.settings-document) #btnSettings {
     grid-column:2 !important;
     grid-row:2 !important;
 }
+
+
+/* TUBUK · Pagina statistiche */
+.statistics-link-card { margin:0 0 18px; }
+.statistics-page { width:min(1120px,calc(100% - 28px)); margin:24px auto 50px; color:var(--text-primary); }
+.statistics-header { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:22px; }
+.statistics-header h2 { margin:4px 0 5px; font-size:clamp(23px,4vw,32px); }
+.statistics-header p { margin:0; color:var(--text-secondary); font-size:13px; }
+.statistics-actions { display:flex; gap:9px; flex-wrap:wrap; }
+.statistics-actions button,.statistics-back { min-height:40px; padding:9px 14px; border:1px solid var(--line); border-radius:10px; background:var(--bg-secondary); color:var(--text-primary); font:inherit; font-size:12px; font-weight:700; text-decoration:none; cursor:pointer; }
+.statistics-actions button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+.statistics-section { margin:17px 0; padding:18px; border:1px solid var(--line); border-radius:15px; background:var(--bg-secondary); }
+.statistics-section h3 { margin:0 0 14px; font-size:15px; }
+.statistics-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.statistics-kpi { min-width:0; padding:15px; border:1px solid var(--line); border-radius:12px; background:var(--bg-primary); }
+.statistics-kpi strong { display:block; color:var(--accent); font-size:25px; line-height:1.2; overflow-wrap:anywhere; }
+.statistics-kpi span { display:block; margin-top:5px; color:var(--text-secondary); font-size:11px; }
+.statistics-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.statistics-bars { display:flex; flex-direction:column; gap:11px; }
+.statistics-bar-row { display:grid; grid-template-columns:minmax(90px,150px) minmax(0,1fr) 42px; align-items:center; gap:9px; font-size:12px; }
+.statistics-bar-label { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.statistics-bar-track { height:8px; overflow:hidden; border-radius:20px; background:var(--bg-tertiary); }
+.statistics-bar-track i { display:block; height:100%; border-radius:inherit; background:var(--accent); }
+.statistics-bar-value { text-align:right; color:var(--text-secondary); font-variant-numeric:tabular-nums; }
+.statistics-table-wrap { overflow-x:auto; }
+.statistics-table { width:100%; border-collapse:collapse; font-size:12px; }
+.statistics-table th,.statistics-table td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; }
+.statistics-table th { color:var(--text-secondary); font-size:10px; text-transform:uppercase; letter-spacing:.06em; }
+.statistics-empty { color:var(--text-secondary); font-size:13px; padding:12px 0; }
+.statistics-note { color:var(--text-secondary); font-size:11px; margin:10px 0 0; }
+.detail-barcode-wrap { grid-column:2; grid-row:3; min-width:0; margin-top:2px; }
+.detail-id-barcode { width:min(100%,290px); padding:7px 10px 3px; border:1px solid var(--line); border-radius:9px; background:var(--bg-primary); color:var(--text-primary); }
+.detail-id-barcode svg { display:block; width:100%; height:auto; max-height:62px; }
+@media(max-width:760px) {
+ .statistics-page { width:calc(100% - 20px); margin:16px auto 35px; }
+ .statistics-header { align-items:flex-start; flex-direction:column; }
+ .statistics-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .statistics-grid { grid-template-columns:1fr; }
+ .statistics-section { padding:14px; }
+ .statistics-bar-row { grid-template-columns:85px minmax(0,1fr) 32px; gap:7px; }
+ .detail-barcode-wrap { grid-column:2; grid-row:3; }
+}
