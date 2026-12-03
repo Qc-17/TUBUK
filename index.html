@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cataloghoo</title>
+<title>TUBUK</title>
 <link rel="icon" href="logo.png">
 <meta name="theme-color" content="#f3f5f0">
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
@@ -14,9 +14,9 @@
 <!-- ═══ HEADER ═══ -->
 <header class="header">
     <div class="brand-lockup" id="brandLockup">
-        <img src="logo.png" alt="Cataloghoo" class="brand-logo">
-        <div class="brand-copy"><span class="brand-name">Cataloghoo</span><span class="brand-tagline">La tua collezione, in ordine.</span></div>
-    <h1 id="mainTitle" class="sr-only">Cataloghoo</h1>
+        <img src="logo.png" alt="TUBUK" class="brand-logo">
+        <span class="brand-name">TUBUK</span>
+        <h1 id="mainTitle" class="sr-only">TUBUK</h1>
     </div>
     <div class="header-actions" id="headerLeft">
         <button class="header-btn" id="btnAddItem" onclick="openAddModal()">＋ Aggiungi</button>
@@ -30,26 +30,18 @@
 
 <!-- ═══ PAGINA PRINCIPALE ═══ -->
 <div class="page active" id="pageCatalog">
-    <section class="home-intro" id="homeIntro">
-        <div class="home-intro-copy">
-            <span class="home-kicker">IL TUO SPAZIO PERSONALE</span>
-            <h2>Ogni collezione<br><em>ha una storia.</em></h2>
-            <p>Raccogli, organizza e ritrova ciò che ami. Dai libri ai vinili, tutto in un unico posto.</p>
-            <button class="intro-cta" onclick="openAddModal()">Aggiungi il primo elemento <span>↗</span></button>
-        </div>
-        <div class="home-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-stack"><span class="stack-book book-one"></span><span class="stack-book book-two"></span><span class="stack-book book-three"></span><span class="stack-disc"></span></div><span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✦</span></div>
-    </section>
+ion>
     <div class="table-header" id="tableHeader">
         <div>Titolo</div><div>Autore / Artista</div><div>Anno</div><div>Editore / Etichetta</div><div>Tipologia</div>
     </div>
     <div class="scroll-container" id="catalogContainer"></div>
-    <div class="footer">
-        <div class="user-badge">Cataloghoo · Il tuo catalogo personale</div>
-        <button onclick="openFilterModal()">🔍 Filtra</button>
+    <div class="footer" id="catalogFilterBar">
+        <span class="filter-label">Catalogo</span>
+        <button onclick="openFilterModal()">⌕ Filtra</button>
     </div>
 </div>
 
-<!-- ═══ PAGINA OPEN CATALOGHOO ═══ -->
+<!-- ═══ PAGINA OPEN TUBUK ═══ -->
 <div class="page" id="pageOpen">
     <div id="uploadArea" class="upload-area"
          onclick="document.getElementById('ocFileInput').click()"
@@ -122,7 +114,7 @@
     <div class="settings-intro">
         <span class="eyebrow">PERSONALIZZAZIONE</span>
         <h2>Impostazioni</h2>
-        <p>Adatta Cataloghoo al tuo modo di organizzare le collezioni.</p>
+        <p>Adatta TUBUK al tuo modo di organizzare le collezioni.</p>
     </div>
     <div class="settings-grid">
         <section class="settings-card settings-appearance">
@@ -329,7 +321,7 @@ const TIPO_FIELDS = {
 // ─── STATE ────────────────────────────────────────────────────
 let catalog   = [];
 let settings  = { orderField:'titolo', orderType:'alfabetico', colorize:true, theme:'light', groupBy:true };
-let userProfile = { username:'Cataloghoo' };
+let userProfile = { username:'TUBUK' };
 let currentItem  = null;
 let editingItem  = null;
 let filterActive = false;
@@ -338,7 +330,7 @@ let selectionMode = false;
 let selectedItems = new Set();
 let longPressTimer = null;
 
-// Open Cataloghoo state
+// Open TUBUK state
 let ocCatalog = [];
 let ocCatalogOwner = '';
 
@@ -354,15 +346,15 @@ function switchPage(page) {
         add.style.display=''; open.style.display=''; prefs.style.display='';
         open.textContent='↗ Open'; open.onclick=()=>switchPage('open');
         prefs.textContent='⚙ Impostazioni'; prefs.onclick=openSettingsModal;
-        document.getElementById('mainTitle').textContent='Cataloghoo';
+        document.getElementById('mainTitle').textContent='TUBUK';
     } else if(page==='open'){
         add.style.display='none'; prefs.style.display='none'; open.style.display='';
         open.textContent='← Catalogo'; open.onclick=()=>switchPage('catalog');
-        document.getElementById('mainTitle').textContent='Open Cataloghoo';
+        document.getElementById('mainTitle').textContent='Open TUBUK';
     } else {
         add.style.display='none'; open.style.display='none'; prefs.style.display='';
         prefs.textContent='← Catalogo'; prefs.onclick=()=>switchPage('catalog');
-        document.getElementById('mainTitle').textContent='Cataloghoo';
+        document.getElementById('mainTitle').textContent='TUBUK';
         updateSettingsUI();
     }
 }
@@ -784,7 +776,7 @@ function downloadTXT(){
         tracks:'Tracce', durata:'Durata', attori:'Attori', stato:'Stato', note:'Note'
     };
 
-    const nome = 'CATALOGHOO';
+    const nome = 'TUBUK';
     const data  = new Date().toLocaleDateString('it-IT',{day:'2-digit',month:'long',year:'numeric'});
     const LINE  = '═'.repeat(60);
     const line  = '─'.repeat(60);
@@ -909,7 +901,7 @@ function updateSelectionUI(){
 window.addEventListener('keydown', e=>{ if(e.key==='Escape'&&selectionMode) exitSelectionMode(); });
 
 // ═══════════════════════════════════════════════════════════════
-// ─── OPEN CATALOGHOO ──────────────────────────────────────────
+// ─── OPEN TUBUK ──────────────────────────────────────────
 // ═══════════════════════════════════════════════════════════════
 
 function ocHandleDrop(e){
