@@ -356,8 +356,14 @@ function makeRow(item){
         row.querySelector('.catalog-card-title').textContent = title;
     } else {
         const fields = TIPO_FIELDS[item.tipologia] || TIPO_FIELDS.Altro;
-        const values = fields
-            .filter(field => field.key !== 'numeri' && field.key !== 'titolo')
+        // Striscia è volutamente sintetica: titolo + autore/artista/regista.
+        // La modalità Dettaglio continua invece a mostrare tutti i campi compilati.
+        const primaryKeys = detailMode
+            ? fields.filter(field => field.key !== 'numeri' && field.key !== 'titolo').map(field => field.key)
+            : ['autore'];
+        const values = primaryKeys
+            .map(key => fields.find(field => field.key === key))
+            .filter(Boolean)
             .map(field => {
                 let value = item[field.key];
                 if(value === null || value === undefined || value === '') return null;
