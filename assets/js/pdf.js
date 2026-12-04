@@ -333,6 +333,14 @@ function buildCompactPDF(items,title){
     const author=clean(item.autore);
     const id=clean(item.ID);
 
+    // Mantiene sempre visibile la serie/testata e aggiunge i dati del singolo albo.
+    let mainTitle=seriesTitle;
+    if((type==='Fumetto' || type==='Rivista') && issueNumber) mainTitle+=' #'+issueNumber;
+    if((type==='Fumetto' || type==='Rivista') && issueTitle) mainTitle+=(mainTitle?' - ':'')+issueTitle;
+
+    const author=clean(item.autore);
+    const id=clean(item.ID);
+
     // Per fumetti e riviste il campo "titolo" identifica la serie/testata,
     // mentre "titoloAlbo" e "numero" identificano il singolo fascicolo.
     // Nel PDF sintetico il fascicolo deve essere immediatamente riconoscibile.
@@ -345,10 +353,8 @@ function buildCompactPDF(items,title){
     doc.setFont('helvetica','normal');
     doc.setFontSize(7);
     const titleLines=doc.splitTextToSize(mainTitle, widths[1]-4);
-    const seriesLines=seriesLine?doc.splitTextToSize(seriesLine,widths[1]-4):[];
     const authorLines=doc.splitTextToSize(author, widths[2]-4);
-    const titleBlockLines=Math.max(1,titleLines.length)+seriesLines.length;
-    const textLines=Math.max(titleBlockLines,authorLines.length);
+    const textLines=Math.max(1,titleLines.length,authorLines.length);
     const rowH=Math.max(rowMinH, textLines*3.1+3.4);
     if(y+rowH>bottom){
       doc.addPage();
@@ -372,12 +378,6 @@ function buildCompactPDF(items,title){
     doc.setFontSize(7);
     doc.setTextColor(30,35,44);
     doc.text(titleLines,xs[1]+2,y+4.5);
-    if(seriesLines.length){
-      doc.setFont('helvetica','italic');
-      doc.setFontSize(5.8);
-      doc.setTextColor(110,116,126);
-      doc.text(seriesLines,xs[1]+2,y+4.5+titleLines.length*3.1);
-    }
     doc.setFont('helvetica','normal');
     doc.setFontSize(7);
     doc.setTextColor(55,62,72);
