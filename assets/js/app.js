@@ -303,7 +303,7 @@ function refreshTable(items){
     }
 
     const tableHeader = document.getElementById('tableHeader');
-    tableHeader.style.display = settings.viewMode === 'strip' && !settings.groupBy ? 'grid' : 'none';
+    tableHeader.style.display = 'none';
 
     if(!settings.groupBy){
         data.forEach(item => container.appendChild(makeRow(item)));
@@ -399,32 +399,11 @@ function makeRow(item){
     const iconClass = settings.showTypeIcon !== false ? getTypeIcon(item.tipologia) : '';
     const icon = iconClass ? `<i class="bi ${iconClass} type-icon" aria-hidden="true"></i>` : '';
 
-    if(gridMode){
+    if(gridMode || stripMode){
+        // La striscia usa la stessa scheda dei riquadri, semplicemente distesa a tutta larghezza.
         row.innerHTML = `${icon}<span class="catalog-card-title"></span><span class="selection-checkbox"></span>`;
         row.querySelector('.catalog-card-title').textContent = title;
-    } else if(stripMode){
-        // Striscia: stessa struttura tabellare della fonte, con cinque colonne.
-        const anno = (item.anno || '') + (item.ac ? ' a.C.' : '');
-        const cells = [title, item.autore || '', anno, item.casa || '', item.tipologia || 'Altro'];
-        cells.forEach((value,index)=>{
-            const cell=document.createElement('div');
-            cell.className='strip-cell strip-cell-'+['title','author','year','publisher','type'][index];
-            if(index===4 && iconClass){
-                const typeIcon=document.createElement('i');
-                typeIcon.className='bi '+iconClass+' type-icon';
-                typeIcon.setAttribute('aria-hidden','true');
-                cell.appendChild(typeIcon);
-            }
-            const text=document.createElement('span');
-            text.className='strip-cell-text';
-            text.textContent=String(value);
-            cell.appendChild(text);
-            row.appendChild(cell);
-        });
-        const selection=document.createElement('span');
-        selection.className='selection-checkbox';
-        row.appendChild(selection);
-    } else {
+        } else {
         const fields = TIPO_FIELDS[item.tipologia] || TIPO_FIELDS.Altro;
         const values = fields.filter(field => field.key !== 'numeri' && field.key !== 'titolo')
             .map(field => {
