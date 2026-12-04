@@ -1707,3 +1707,96 @@ body:not(.settings-document) #btnSettings {
     #tableHeader { font-size:9px; }
     .catalog-strip .catalog-row.catalog-strip-row { font-size:10px; }
 }
+
+
+/* TUBUK · Striscia allineata al modello Cataloghoo: intestazione unica e righe senza etichette ripetute. */
+#tableHeader {
+    grid-template-columns:30% 22% 13% 22% 13%;
+    align-items:center;
+    gap:0;
+    border-radius:10px;
+    margin:0 10px 8px;
+    padding:10px 14px;
+}
+.catalog-strip {
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+.catalog-strip .catalog-row.catalog-strip-row {
+    display:grid !important;
+    grid-template-columns:30% 22% 13% 22% 13% !important;
+    grid-template-areas:none !important;
+    align-items:center;
+    gap:0;
+    min-width:0;
+    min-height:0;
+    margin:0 0 1px;
+    padding:12px 14px;
+    border:1px solid var(--line);
+    border-radius:14px !important;
+    background:var(--bg-secondary);
+    color:var(--text-primary);
+    box-shadow:var(--surface-shadow);
+    cursor:pointer;
+}
+.catalog-strip .catalog-strip-row > .strip-cell {
+    display:flex !important;
+    align-items:center;
+    gap:5px;
+    min-width:0;
+    padding:0 4px;
+    overflow:hidden;
+}
+.catalog-strip .strip-cell-title {
+    font-weight:750;
+}
+.catalog-strip .strip-cell-text {
+    display:block;
+    min-width:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+.catalog-strip .strip-cell-type {
+    color:var(--accent);
+    font-size:11px;
+    font-weight:750;
+}
+.catalog-strip .strip-cell-type .type-icon {
+    flex:0 0 auto;
+    font-size:15px;
+}
+.catalog-strip .catalog-strip-row > .selection-checkbox {
+    position:absolute;
+    right:10px;
+    top:50%;
+    transform:translateY(-50%);
+}
+.catalog-strip .catalog-strip-row.selected {
+    outline:2px solid var(--accent);
+    outline-offset:-2px;
+}
+@media(max-width:640px) {
+    #tableHeader {
+        grid-template-columns:30% 22% 13% 22% 13%;
+        gap:0;
+        padding:9px 9px;
+        font-size:10px;
+    }
+    .catalog-strip .catalog-row.catalog-strip-row {
+        grid-template-columns:30% 22% 13% 22% 13% !important;
+        gap:0;
+        padding:11px 9px;
+        font-size:11px;
+    }
+    .catalog-strip .catalog-strip-row > .strip-cell {
+        gap:3px;
+        padding:0 2px;
+    }
+    .catalog-strip .strip-cell-type { font-size:10px; }
+}
+@media(max-width:380px) {
+    #tableHeader { font-size:9px; }
+    .catalog-strip .catalog-row.catalog-strip-row { font-size:10px; }
+}
