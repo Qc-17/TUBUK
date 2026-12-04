@@ -302,13 +302,13 @@ function refreshTable(items){
         return;
     }
 
+    const tableHeader = document.getElementById('tableHeader');
+    tableHeader.style.display = settings.viewMode === 'strip' ? 'grid' : 'none';
+
     if(!settings.groupBy){
-        document.getElementById('tableHeader').style.display = 'none';
         data.forEach(item => container.appendChild(makeRow(item)));
         return;
     }
-
-    document.getElementById('tableHeader').style.display='none';
 
     const groups = {};
     const groupOrder = [];
@@ -387,65 +387,72 @@ function makeRow(item){
     const row = document.createElement('div');
     const gridMode = settings.viewMode === 'grid';
     const detailMode = settings.viewMode === 'detail';
-    const tipoClass = settings.colorize && item.tipologia && !isCustomType(item.tipologia) ? 'tipo-'+item.tipologia.toLowerCase() : 'no-color';
+    const stripMode = !gridMode && !detailMode;
+    const tipoClass = settings.colorize && item.tipologia && !isCustomType(item.tipologia)
+        ? 'tipo-'+item.tipologia.toLowerCase() : 'no-color';
+
     row.className = 'catalog-row ' + tipoClass +
         (gridMode ? ' catalog-card' : detailMode ? ' catalog-detail-row' : ' catalog-strip-row');
     if(selectedItems.has(item.ID)) row.classList.add('selected');
 
     const title = getDisplayTitolo(item);
-    const icon = settings.showTypeIcon !== false
-        ? `<i class="bi ${getTypeIcon(item.tipologia)} type-icon" aria-hidden="true"></i>`
-        : '';
+    const iconClass = settings.showTypeIcon !== false ? getTypeIcon(item.tipologia) : '';
+    const icon = iconClass ? `<i class="bi ${iconClass} type-icon" aria-hidden="true"></i>` : '';
 
     if(gridMode){
         row.innerHTML = `${icon}<span class="catalog-card-title"></span><span class="selection-checkbox"></span>`;
         row.querySelector('.catalog-card-title').textContent = title;
+    } else if(stripMode){
+        // Striscia: stessa struttura tabellare della fonte, con cinque colonne.
+        const anno = (item.anno || '') + (item.ac ? ' a.C.' : '');
+        const cells = [title, item.autore || '', anno, item.casa || '', item.tipologia || 'Altro'];
+        cells.forEach((value,index)=>{
+            const cell=document.createElement('div');
+            cell.className='strip-cell strip-cell-'+['title','author','year','publisher','type'][index];
+            if(index===4 && iconClass){
+                const typeIcon=document.createElement('i');
+                typeIcon.className='bi '+iconClass+' type-icon';
+                typeIcon.setAttribute('aria-hidden','true');
+                cell.appendChild(typeIcon);
+            }
+            const text=document.createElement('span');
+            text.className='strip-cell-text';
+            text.textContent=String(value);
+            cell.appendChild(text);
+            row.appendChild(cell);
+        });
+        const selection=document.createElement('span');
+        selection.className='selection-checkbox';
+        row.appendChild(selection);
     } else {
         const fields = TIPO_FIELDS[item.tipologia] || TIPO_FIELDS.Altro;
-        // Striscia: soltanto titolo + secondo campo principale della tipologia.
-        // Per Rivista e Altro, dove il creatore è facoltativo, si usa comunque autore se presente.
-        const secondaryField = detailMode
-            ? null
-            : (fields.find(field => field.key !== 'titolo' && field.required) ||
-               fields.find(field => field.key === 'autore'));
-        const values = detailMode
-            ? fields.filter(field => field.key !== 'numeri' && field.key !== 'titolo')
-                .map(field => {
-                    let value = item[field.key];
-                    if(value === null || value === undefined || value === '') return null;
-                    if(field.key === 'anno' && item.ac) value += ' a.C.';
-                    if(Array.isArray(value)) value = value.join(', ');
-                    else if(typeof value === 'object') value = JSON.stringify(value);
-                    return { label:field.label, value:String(value) };
-                }).filter(Boolean)
-            : (secondaryField && item[secondaryField.key] !== null &&
-               item[secondaryField.key] !== undefined && item[secondaryField.key] !== ''
-                ? [{ label:secondaryField.label, value:String(item[secondaryField.key]) }]
-                : []);
+        const values = fields.filter(field => field.key !== 'numeri' && field.key !== 'titolo')
+            .map(field => {
+                let value = item[field.key];
+                if(value === null || value === undefined || value === '') return null;
+                if(field.key === 'anno' && item.ac) value += ' a.C.';
+                if(Array.isArray(value)) value = value.join(', ');
+                else if(typeof value === 'object') value = JSON.stringify(value);
+                return { label:field.label, value:String(value) };
+            }).filter(Boolean);
 
         const titleLine = document.createElement('div');
-        titleLine.className = detailMode ? 'detail-card-heading' : 'strip-title';
+        titleLine.className = 'detail-card-heading';
         const titleText = document.createElement('span');
         titleText.className = 'row-title-text';
         titleText.textContent = title;
         titleLine.appendChild(titleText);
 
-        if(detailMode){
-            const type = document.createElement('span');
-            type.className = 'detail-type';
-            type.textContent = item.tipologia || 'Altro';
-            titleLine.appendChild(type);
-        }
+        const type = document.createElement('span');
+        type.className = 'detail-type';
+        type.textContent = item.tipologia || 'Altro';
+        titleLine.appendChild(type);
 
         const fieldsWrap = document.createElement('div');
-        fieldsWrap.className = detailMode ? 'catalog-detail-fields' : 'strip-fields';
-        const allValues = detailMode
-            ? [{label:'ID',value:String(item.ID || '—')}, ...values]
-            : values;
-
-        allValues.forEach(field => {
+        fieldsWrap.className = 'catalog-detail-fields';
+        [{label:'ID',value:String(item.ID || '—')}, ...values].forEach(field => {
             const cell = document.createElement('div');
-            cell.className = detailMode ? 'detail-field' : 'strip-field';
+            cell.className = 'detail-field';
             const label = document.createElement('span');
             label.className = 'catalog-field-label';
             label.textContent = field.label;
@@ -462,7 +469,7 @@ function makeRow(item){
             row.appendChild(iconHolder.firstElementChild);
         }
         row.append(titleLine,fieldsWrap);
-        if(detailMode && item.ID){
+        if(item.ID){
             const barcode=document.createElement('div');
             barcode.className='detail-barcode-wrap';
             barcode.innerHTML=createIdBarcode(item.ID);
@@ -486,7 +493,6 @@ function makeRow(item){
     return row;
 }
 
-// ─── DETTAGLI ─────────────────────────────────────────────────
 function showDetail(item){
     currentItem=item;
     const fields=TIPO_FIELDS[item.tipologia]||TIPO_FIELDS.Altro;
