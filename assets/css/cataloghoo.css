@@ -1889,8 +1889,6 @@ body:not(.settings-document) #btnSettings {
     margin:0 !important;
     border:1px solid var(--line) !important;
     border-radius:14px !important;
-    background:var(--bg-secondary) !important;
-    color:var(--text-primary) !important;
     box-shadow:var(--surface-shadow) !important;
 }
 .catalog-strip .catalog-row.catalog-strip-row > .type-icon {
@@ -1932,8 +1930,6 @@ body:not(.settings-document) #btnSettings {
     margin-left:auto !important;
 }
 .catalog-strip .catalog-row.catalog-strip-row.no-color {
-    background:var(--bg-secondary) !important;
-    color:var(--text-primary) !important;
 }
 @media(max-width:760px) {
     .catalog-strip {
