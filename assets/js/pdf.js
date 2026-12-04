@@ -327,14 +327,28 @@ function buildCompactPDF(items,title){
   const sorted=typeof sortCatalog==='function'?sortCatalog(items):items.slice();
   sorted.forEach((item,index)=>{
     const type=clean(item.tipologia)||'Altro';
-    const titleText=clean(item.titolo);
+    const seriesTitle=clean(item.titolo);
+    const issueTitle=clean(item.titoloAlbo);
+    const issueNumber=clean(item.numero);
     const author=clean(item.autore);
     const id=clean(item.ID);
+
+    // Per fumetti e riviste il campo "titolo" identifica la serie/testata,
+    // mentre "titoloAlbo" e "numero" identificano il singolo fascicolo.
+    // Nel PDF sintetico il fascicolo deve essere immediatamente riconoscibile.
+    const mainTitle=issueTitle
+      ? issueTitle+(issueNumber?' (n. '+issueNumber+')':'')
+      : seriesTitle+(issueNumber?' · n. '+issueNumber:'');
+    const seriesLine=issueTitle && seriesTitle && seriesTitle!==issueTitle
+      ? 'Serie: '+seriesTitle : '';
+
     doc.setFont('helvetica','normal');
     doc.setFontSize(7);
-    const titleLines=doc.splitTextToSize(titleText, widths[1]-4);
+    const titleLines=doc.splitTextToSize(mainTitle, widths[1]-4);
+    const seriesLines=seriesLine?doc.splitTextToSize(seriesLine,widths[1]-4):[];
     const authorLines=doc.splitTextToSize(author, widths[2]-4);
-    const textLines=Math.max(1,titleLines.length,authorLines.length);
+    const titleBlockLines=Math.max(1,titleLines.length)+seriesLines.length;
+    const textLines=Math.max(titleBlockLines,authorLines.length);
     const rowH=Math.max(rowMinH, textLines*3.1+3.4);
     if(y+rowH>bottom){
       doc.addPage();
@@ -358,7 +372,14 @@ function buildCompactPDF(items,title){
     doc.setFontSize(7);
     doc.setTextColor(30,35,44);
     doc.text(titleLines,xs[1]+2,y+4.5);
+    if(seriesLines.length){
+      doc.setFont('helvetica','italic');
+      doc.setFontSize(5.8);
+      doc.setTextColor(110,116,126);
+      doc.text(seriesLines,xs[1]+2,y+4.5+titleLines.length*3.1);
+    }
     doc.setFont('helvetica','normal');
+    doc.setFontSize(7);
     doc.setTextColor(55,62,72);
     doc.text(authorLines,xs[2]+2,y+4.5);
 
