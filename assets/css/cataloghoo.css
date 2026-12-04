@@ -1872,3 +1872,104 @@ body:not(.settings-document) #btnSettings {
     .catalog-strip .catalog-strip-row > .type-icon { font-size:19px; }
     .catalog-strip .catalog-strip-row .catalog-card-title { font-size:12px; }
 }
+
+
+/* TUBUK · Striscia essenziale: solo icona a sinistra e titolo, anche su mobile. */
+.catalog-strip .catalog-row.catalog-strip-row {
+    display:flex !important;
+    flex-flow:row nowrap !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    gap:11px !important;
+    width:100% !important;
+    min-width:0 !important;
+    min-height:52px !important;
+    box-sizing:border-box !important;
+    padding:9px 13px !important;
+    margin:0 !important;
+    border:1px solid var(--line) !important;
+    border-radius:14px !important;
+    background:var(--bg-secondary) !important;
+    color:var(--text-primary) !important;
+    box-shadow:var(--surface-shadow) !important;
+}
+.catalog-strip .catalog-row.catalog-strip-row > .type-icon {
+    display:block !important;
+    flex:0 0 22px !important;
+    width:22px !important;
+    min-width:22px !important;
+    margin:0 !important;
+    text-align:center !important;
+    font-size:20px !important;
+    line-height:1 !important;
+}
+.catalog-strip .catalog-row.catalog-strip-row > .catalog-card-title {
+    display:block !important;
+    flex:1 1 auto !important;
+    min-width:0 !important;
+    width:auto !important;
+    margin:0 !important;
+    padding:0 !important;
+    overflow:hidden !important;
+    color:inherit !important;
+    font-size:14px !important;
+    font-weight:700 !important;
+    line-height:1.35 !important;
+    text-overflow:ellipsis !important;
+    white-space:nowrap !important;
+    overflow-wrap:normal !important;
+}
+/* Nessuna colonna, etichetta o campo aggiuntivo nella striscia. */
+.catalog-strip .catalog-row.catalog-strip-row > .strip-cell,
+.catalog-strip .catalog-row.catalog-strip-row > .strip-title,
+.catalog-strip .catalog-row.catalog-strip-row > .strip-fields,
+.catalog-strip .catalog-row.catalog-strip-row .catalog-field-label,
+.catalog-strip .catalog-row.catalog-strip-row .catalog-field-value {
+    display:none !important;
+}
+.catalog-strip .catalog-row.catalog-strip-row > .selection-checkbox {
+    flex:0 0 auto !important;
+    margin-left:auto !important;
+}
+.catalog-strip .catalog-row.catalog-strip-row.no-color {
+    background:var(--bg-secondary) !important;
+    color:var(--text-primary) !important;
+}
+@media(max-width:760px) {
+    .catalog-strip {
+        width:100% !important;
+        padding:6px 2px 28px !important;
+        gap:7px !important;
+    }
+    .catalog-strip .catalog-row.catalog-strip-row {
+        min-height:48px !important;
+        gap:9px !important;
+        padding:8px 10px !important;
+        border-radius:12px !important;
+    }
+    .catalog-strip .catalog-row.catalog-strip-row > .type-icon {
+        flex-basis:20px !important;
+        width:20px !important;
+        min-width:20px !important;
+        font-size:18px !important;
+    }
+    .catalog-strip .catalog-row.catalog-strip-row > .catalog-card-title {
+        font-size:13px !important;
+    }
+}
+@media(max-width:360px) {
+    .catalog-strip .catalog-row.catalog-strip-row {
+        min-height:46px !important;
+        gap:8px !important;
+        padding:7px 8px !important;
+    }
+    .catalog-strip .catalog-row.catalog-strip-row > .type-icon {
+        flex-basis:18px !important;
+        width:18px !important;
+        min-width:18px !important;
+        font-size:17px !important;
+    }
+    .catalog-strip .catalog-row.catalog-strip-row > .catalog-card-title {
+        font-size:12px !important;
+    }
+}
