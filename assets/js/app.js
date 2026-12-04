@@ -303,7 +303,7 @@ function refreshTable(items){
     }
 
     const tableHeader = document.getElementById('tableHeader');
-    tableHeader.style.display = settings.viewMode === 'strip' ? 'grid' : 'none';
+    tableHeader.style.display = settings.viewMode === 'strip' && !settings.groupBy ? 'grid' : 'none';
 
     if(!settings.groupBy){
         data.forEach(item => container.appendChild(makeRow(item)));
