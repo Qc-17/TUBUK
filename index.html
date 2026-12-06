@@ -64,6 +64,17 @@ body.landing{min-height:100vh;background:var(--bg-primary);color:var(--text-prim
   <link rel="manifest" href="manifest.webmanifest">
 </head>
 <body class="landing">
+<script>
+(function(){
+  try {
+    const saved=JSON.parse(localStorage.getItem('catalogatore_settings')||'{}');
+    document.body.classList.toggle('dark-theme',saved.theme==='dark');
+    document.body.classList.toggle('light-theme',saved.theme!=='dark');
+  } catch(e) {
+    document.body.classList.add('light-theme');
+  }
+})();
+</script>
 <header class="landing-header"><img src="assets/images/logo.png" alt="Logo TUBUK"></header>
 <main class="landing-main">
 <section class="hero">
