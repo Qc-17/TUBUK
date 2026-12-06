@@ -333,13 +333,12 @@ function buildCompactPDF(items,title){
     const author=clean(item.autore);
     const id=clean(item.ID);
 
-    // Nei fumetti il campo "titolo" identifica la collana,
-    // mentre "titoloAlbo" e "numero" identificano il singolo albo.
-    // La collana compare per prima, così l'albo resta subito contestualizzato.
+    // Nei fumetti il titolo dell'albo e il suo numero restano in apertura;
+    // il titolo della collana viene aggiunto subito dopo.
     let mainTitle;
     if(type==='Fumetto'){
       const issueLabel=issueTitle+(issueNumber?' (n. '+issueNumber+')':'');
-      mainTitle=[seriesTitle,issueLabel].filter(Boolean).join(' · ');
+      mainTitle=[issueLabel,seriesTitle].filter(Boolean).join(' · ');
       if(!mainTitle) mainTitle=issueNumber?'n. '+issueNumber:'';
     } else {
       // Mantiene invariato il comportamento per le altre tipologie.
