@@ -333,14 +333,20 @@ function buildCompactPDF(items,title){
     const author=clean(item.autore);
     const id=clean(item.ID);
 
-    // Per fumetti e riviste il campo "titolo" identifica la serie/testata,
-    // mentre "titoloAlbo" e "numero" identificano il singolo fascicolo.
-    // Nel PDF sintetico il fascicolo deve essere immediatamente riconoscibile.
-    const mainTitle=issueTitle
-      ? issueTitle+(issueNumber?' (n. '+issueNumber+')':'')
-      : seriesTitle+(issueNumber?' · n. '+issueNumber:'');
-    const seriesLine=issueTitle && seriesTitle && seriesTitle!==issueTitle
-      ? 'Serie: '+seriesTitle : '';
+    // Nei fumetti il campo "titolo" identifica la collana,
+    // mentre "titoloAlbo" e "numero" identificano il singolo albo.
+    // La collana compare per prima, così l'albo resta subito contestualizzato.
+    let mainTitle;
+    if(type==='Fumetto'){
+      const issueLabel=issueTitle+(issueNumber?' (n. '+issueNumber+')':'');
+      mainTitle=[seriesTitle,issueLabel].filter(Boolean).join(' · ');
+      if(!mainTitle) mainTitle=issueNumber?'n. '+issueNumber:'';
+    } else {
+      // Mantiene invariato il comportamento per le altre tipologie.
+      mainTitle=issueTitle
+        ? issueTitle+(issueNumber?' (n. '+issueNumber+')':'')
+        : seriesTitle+(issueNumber?' · n. '+issueNumber:'');
+    }
 
     doc.setFont('helvetica','normal');
     doc.setFontSize(7);
