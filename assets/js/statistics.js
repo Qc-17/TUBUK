@@ -35,6 +35,31 @@
   const genres=top('genere');
   const states=top('stato');
   const languages=top('lingua');
+  const nightingaleColors=['#000080','#526bba','#8295d0','#b05c78','#d18b52','#4d8b78','#8a6bb1','#b5a044','#477d9b','#a66d52','#6d8790','#927c9c'];
+  function nightingale(entries){
+    if(!entries.length)return '<div class="statistics-empty">Dati non disponibili.</div>';
+    const width=360,height=320,cx=180,cy=150,maxRadius=116;
+    const maxValue=Math.max(...entries.map(x=>x[1]),1);
+    const step=Math.PI*2/entries.length;
+    const sectors=entries.map(([label,count],i)=>{
+      const radius=Math.sqrt(count/maxValue)*maxRadius;
+      const gap=Math.min(.035,step*.12);
+      const start=-Math.PI/2+i*step+gap/2;
+      const end=-Math.PI/2+(i+1)*step-gap/2;
+      const x1=cx+radius*Math.cos(start),y1=cy+radius*Math.sin(start);
+      const x2=cx+radius*Math.cos(end),y2=cy+radius*Math.sin(end);
+      let path;
+      if(entries.length===1){
+        path='M '+cx+' '+(cy-radius)+' A '+radius+' '+radius+' 0 1 1 '+cx+' '+(cy+radius)+' A '+radius+' '+radius+' 0 1 1 '+cx+' '+(cy-radius)+' Z';
+      }else{
+        path='M '+cx+' '+cy+' L '+x1.toFixed(2)+' '+y1.toFixed(2)+' A '+radius.toFixed(2)+' '+radius.toFixed(2)+' 0 '+(step>Math.PI?1:0)+' 1 '+x2.toFixed(2)+' '+y2.toFixed(2)+' Z';
+      }
+      return '<path d="'+path+'" fill="'+nightingaleColors[i%nightingaleColors.length]+'" fill-opacity=".88" stroke="var(--bg-secondary)" stroke-width="2"><title>'+esc(label)+': '+count+' ('+percent(count)+'%)</title></path>';
+    }).join('');
+    const rings=[.25,.5,.75,1].map(f=>'<circle cx="'+cx+'" cy="'+cy+'" r="'+(maxRadius*f)+'" fill="none" stroke="var(--line)" stroke-dasharray="3 4"/>').join('');
+    const legend='<div class="nightingale-legend">'+entries.map(([label,count],i)=>'<div class="nightingale-legend-row"><span class="nightingale-swatch" style="background:'+nightingaleColors[i%nightingaleColors.length]+'"></span><span class="nightingale-name" title="'+esc(label)+'">'+esc(label)+'</span><strong>'+count+'</strong><small>'+percent(count)+'%</small></div>').join('')+'</div>';
+    return '<div class="nightingale-layout"><div class="nightingale-plot"><svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Grafico di Nightingale: distribuzione degli elementi per tipologia">'+rings+sectors+'</svg></div>'+legend+'</div><p class="statistics-note">Ogni settore ha la stessa ampiezza; la sua area è proporzionale al numero di elementi della tipologia.</p>';
+  }
   const htmlBars=(entries,total=data.length)=>entries.length?'<div class="statistics-bars">'+entries.map(([label,count])=>'<div class="statistics-bar-row"><span class="statistics-bar-label" title="'+esc(label)+'">'+esc(label)+'</span><div class="statistics-bar-track"><i style="width:'+Math.max(1,Math.round(count/Math.max(1,...entries.map(x=>x[1]))*100))+'%"></i></div><span class="statistics-bar-value">'+count+' · '+(total?Math.round(count/total*100):0)+'%</span></div>').join('')+'</div>':'<div class="statistics-empty">Dati non disponibili.</div>';
   const table=(title,entries)=>'<section class="statistics-section"><h3>'+title+'</h3>'+(entries.length?'<div class="statistics-table-wrap"><table class="statistics-table"><thead><tr><th>Valore</th><th>Elementi</th><th>Percentuale</th></tr></thead><tbody>'+entries.slice(0,10).map(([v,n])=>'<tr><td>'+esc(v)+'</td><td>'+n+'</td><td>'+percent(n)+'%</td></tr>').join('')+'</tbody></table></div>':'<div class="statistics-empty">Nessun dato disponibile.</div>')+'</section>';
   function render(){
@@ -44,6 +69,7 @@
       '<section class="statistics-kpis">'+
       [[''+data.length,'Elementi complessivi'],[types.length,'Tipologie presenti'],[authors.length,'Autori / artisti distinti'],[averageCompleteness+'%','Completezza media dei dati'],[minYear===null?'—':minYear+'–'+maxYear,'Intervallo cronologico'],[avgYear,'Anno medio (senza a.C.)'],[publishers.length,'Editori / etichette'],[data.filter(x=>clean(x.stato)).length,'Elementi con stato indicato']].map(([v,l])=>'<div class="statistics-kpi"><strong>'+esc(v)+'</strong><span>'+esc(l)+'</span></div>').join('')+
       '</section>'+
+      '<section class="statistics-section statistics-nightingale"><h3>Distribuzione per tipologia · Diagramma di Nightingale</h3>'+nightingale(types)+'</section>'+
       '<div class="statistics-grid">'+
       '<section class="statistics-section"><h3>Distribuzione per tipologia</h3>'+htmlBars(types)+'</section>'+
       '<section class="statistics-section"><h3>Distribuzione per stato</h3>'+htmlBars(states)+'</section>'+
