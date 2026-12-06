@@ -333,14 +333,6 @@ function buildCompactPDF(items,title){
     const author=clean(item.autore);
     const id=clean(item.ID);
 
-    // Mantiene sempre visibile la serie/testata e aggiunge i dati del singolo albo.
-    let mainTitle=seriesTitle;
-    if((type==='Fumetto' || type==='Rivista') && issueNumber) mainTitle+=' #'+issueNumber;
-    if((type==='Fumetto' || type==='Rivista') && issueTitle) mainTitle+=(mainTitle?' - ':'')+issueTitle;
-
-    const author=clean(item.autore);
-    const id=clean(item.ID);
-
     // Per fumetti e riviste il campo "titolo" identifica la serie/testata,
     // mentre "titoloAlbo" e "numero" identificano il singolo fascicolo.
     // Nel PDF sintetico il fascicolo deve essere immediatamente riconoscibile.
