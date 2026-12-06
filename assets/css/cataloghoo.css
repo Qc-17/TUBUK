@@ -1969,3 +1969,23 @@ body:not(.settings-document) #btnSettings {
         font-size:12px !important;
     }
 }
+
+
+/* TUBUK · Diagramma di Nightingale per la distribuzione delle tipologie */
+.statistics-nightingale { grid-column:1 / -1; }
+.nightingale-layout { display:grid; grid-template-columns:minmax(230px,1.1fr) minmax(190px,.9fr); align-items:center; gap:20px; }
+.nightingale-plot { width:100%; max-width:410px; margin:0 auto; }
+.nightingale-plot svg { display:block; width:100%; height:auto; overflow:visible; }
+.nightingale-legend { display:flex; flex-direction:column; gap:8px; min-width:0; }
+.nightingale-legend-row { display:grid; grid-template-columns:11px minmax(0,1fr) 34px 38px; align-items:center; gap:9px; font-size:12px; }
+.nightingale-swatch { width:10px; height:10px; border-radius:3px; }
+.nightingale-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.nightingale-legend-row strong,.nightingale-legend-row small { text-align:right; font-variant-numeric:tabular-nums; }
+.nightingale-legend-row small { color:var(--text-secondary); }
+@media(max-width:620px) {
+  .nightingale-layout { grid-template-columns:1fr; gap:12px; }
+  .nightingale-plot { max-width:330px; }
+  .nightingale-legend { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 12px; }
+  .nightingale-legend-row { grid-template-columns:10px minmax(0,1fr) 25px; gap:6px; font-size:11px; }
+  .nightingale-legend-row small { display:none; }
+}
