@@ -80,7 +80,6 @@
       '<section class="statistics-section"><h3>Distribuzione per decennio</h3>'+htmlBars(decades)+'</section>'+
       '<section class="statistics-section"><h3>Completezza dei campi</h3>'+htmlBars(completeness.map(x=>[x.key,x.count]))+'</section>'+
       '</div>'+
-      table('Riepilogo tipologie',types)+table('Autori / artisti',authors)+table('Editori / etichette',publishers)+
       '<section class="statistics-section"><h3>Qualità dei dati</h3><p>In media ogni elemento ha '+averageCompleteness+'% dei campi principali compilati. Sono presenti '+missing+' campi vuoti sui '+(data.length*completenessKeys.length)+' analizzati.</p><p class="statistics-note">La completezza considera titolo, autore, anno, editore/etichetta, genere, lingua, stato e ID. Le statistiche cronologiche escludono gli anni indicati come a.C.</p></section>';
   }
   function exportXls(){
