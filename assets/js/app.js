@@ -966,7 +966,7 @@ function attachAutocomplete(input, key){
     input.addEventListener('blur', ()=> setTimeout(closeDropdown, 150));
 }
 
-function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function escHtml(s){ return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
 function attachAllAutocompletes(){
     const tipo = document.getElementById('inputTipologia').value;
