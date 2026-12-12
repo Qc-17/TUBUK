@@ -579,7 +579,8 @@ document.getElementById('editForm').onsubmit=function(e){
     const fields=TIPO_FIELDS[tipo]||TIPO_FIELDS.Altro;
     const titoloEl=document.getElementById('field_titolo');
     const annoEl=document.getElementById('field_anno');
-    // In modifica consenti di salvare anche schede legacy incomplete (es. fumetti senza titolo albo/serie).\n    for(const field of (editingItem ? [] : fields.filter(f=>f.required))){
+    // In modifica consenti di salvare anche schede legacy incomplete (es. fumetti senza titolo albo/serie).
+    for(const field of (editingItem ? [] : fields.filter(f=>f.required))){
         const fieldEl=document.getElementById('field_'+field.key);
         const value=field.type==='anno' ? (annoEl?.value||'') : (fieldEl?.value||'');
         if(!String(value).trim()){
