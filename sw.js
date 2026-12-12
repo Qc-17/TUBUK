@@ -1,4 +1,4 @@
-const CACHE_NAME = "tubuk-pwa-v9";
+const CACHE_NAME = "tubuk-pwa-v10";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -52,7 +52,7 @@ self.addEventListener("fetch", event => {
   }
 
   event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then(cached => {
+    caches.match(request).then(cached => {
       const network = fetch(request).then(response => {
         if (response && response.ok) {
           const copy = response.clone();
