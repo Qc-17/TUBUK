@@ -530,7 +530,7 @@ function rebuildForm(){
         if(f.type==='numero') inp=`<input type="text" id="field_${f.key}" inputmode="numeric" value="${editingItem?editingItem[f.key]||'':''}">`;
         else if(f.type==='select') inp=`<select id="field_${f.key}">${(f.options||[]).map(o=>`<option${editingItem&&editingItem[f.key]===o?' selected':''}>${o}</option>`).join('')}</select>`;
         else if(f.type==='textarea') inp=`<textarea id="field_${f.key}">${editingItem?editingItem[f.key]||'':''}</textarea>`;
-        else inp=`<input type="text" id="field_${f.key}" value="${editingItem?(editingItem[f.key]||'').replace(/"/g,'&quot;'):''}" ${f.required?'required':''}>`;
+        else inp=`<input type="text" id="field_${f.key}" value="${editingItem?(editingItem[f.key]||'').replace(/"/g,'&quot;'):''}" ${f.required&&!editingItem?'required':''}>`;
         const fetchBtn = (f.key==='isbn' && tipo==='Libro') ?
             `<button type="button" class="isbn-fetch-btn" onclick="fetchByIsbnField()" title="Cerca info libro">🔍 Cerca</button>` : '';
         container.innerHTML+=`<div class="fg"><label>${escHtml(f.label)}${f.required?' *':''}${fetchBtn}</label>${inp}${f.hint&&f.type!=='numeri'?`<div class="hint">${f.hint}</div>`:''}</div>`;
@@ -579,7 +579,7 @@ document.getElementById('editForm').onsubmit=function(e){
     const fields=TIPO_FIELDS[tipo]||TIPO_FIELDS.Altro;
     const titoloEl=document.getElementById('field_titolo');
     const annoEl=document.getElementById('field_anno');
-    for(const field of fields.filter(f=>f.required)){
+    // In modifica consenti di salvare anche schede legacy incomplete (es. fumetti senza titolo albo/serie).\n    for(const field of (editingItem ? [] : fields.filter(f=>f.required))){
         const fieldEl=document.getElementById('field_'+field.key);
         const value=field.type==='anno' ? (annoEl?.value||'') : (fieldEl?.value||'');
         if(!String(value).trim()){
@@ -588,7 +588,7 @@ document.getElementById('editForm').onsubmit=function(e){
             return;
         }
     }
-    if(!titoloEl||!titoloEl.value.trim()){ alert('Il titolo non può essere vuoto.'); return; }
+    if(!editingItem && (!titoloEl||!titoloEl.value.trim())){ alert('Il titolo non può essere vuoto.'); return; }
     if(annoEl&&annoEl.value.trim()&&!/^[0-9?~]*$/.test(annoEl.value.trim())){ alert('Anno non valido.'); return; }
     if(annoEl&&annoEl.value.trim()==='666') openModal('easterEggModal');
 
